@@ -20,3 +20,13 @@ footer{border-bottom:0;border-top:1px solid var(--line);margin-top:28px;padding:
 .blog .brochure{background:#e8e0f2;color:#4d3d6a}.blog .brochure .eyebrow{color:#675384}.blog .features span{color:#765d9c}.blog .project-actions .primary{background:#c9b8e4;color:#382b52}
 @media(min-width:1100px){.project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.brochure{grid-template-columns:1fr 38%;min-height:155px;padding:17px}.brochure h3{font-size:1.3rem}.project-body{padding:18px}.project-body h3{font-size:1.35rem}.project-actions{gap:9px}}
 @media(min-width:621px) and (max-width:1099px){.project.blog{grid-column:1/-1}.blog .brochure{grid-template-columns:1fr minmax(100px,30%)} }
+
+/* Memorial rose: a quiet red accent distinct from orange community support. */
+:root{--memorial-rose-bg:#fbe5e6;--memorial-rose-ink:#a33e4b;--memorial-rose-border:#edbfc4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--memorial-rose-bg:#482b30;--memorial-rose-ink:#f4abb4;--memorial-rose-border:#79505a}}
+:root[data-theme=dark]{--memorial-rose-bg:#482b30;--memorial-rose-ink:#f4abb4;--memorial-rose-border:#79505a}
+nav .memorial-link{background:var(--memorial-rose-bg);color:var(--memorial-rose-ink);border-color:var(--memorial-rose-border)}
+nav .memorial-link:hover{border-color:var(--memorial-rose-ink);box-shadow:inset 0 0 0 1px var(--memorial-rose-ink)}
+nav .memorial-link:focus-visible{outline-color:var(--memorial-rose-ink)}
+
+nav .memorial-link{width:35px;height:35px;border-radius:9px;flex-shrink:0}
