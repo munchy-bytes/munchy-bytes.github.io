@@ -1,10 +1,10 @@
-# Munchy Bytes — Tech Blog & Open Opportunities
+# Munchy Bytes — Open Knowledge & Community Initiatives
 
-The central landing page for the Munchy Bytes Tech Blog and independently maintained community projects.
+Munchy Bytes is an independent community initiative dedicated to open knowledge, accessible learning and professional growth. This landing page presents its community projects, including the Tech Blog as one of its initiatives.
 
 - [FreeDevCertifications](https://munchy-bytes.github.io/FreeDevCertifications/) — professional certifications, scholarships and discounts.
 - [CommunityWriterPrograms](https://munchy-bytes.github.io/CommunityWriterPrograms/) — a **review preview** extending the [original project](https://github.com/malgamves/CommunityWriterPrograms) by Daniel Madalitso Phiri and contributors. Preliminary leads, not approved offers.
-- [Tech Blog](https://medium.com/munchy-bytes).
+- [Tech Blog](https://medium.com/munchy-bytes) — community publication for technical articles, tutorials and knowledge sharing.
 
 In loving memory of Ahmad Traboulsi (1991–2024), founder of Munchy Bytes.
 
