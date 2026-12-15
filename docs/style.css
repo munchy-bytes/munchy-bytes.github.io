@@ -92,30 +92,31 @@ nav .memorial-link{width:35px;height:35px;border-radius:9px;flex-shrink:0}
   :root[data-motion="on"] .primary{transition:transform .18s ease,filter .18s ease}
 }
 
-/* Remembering Ahmad — quiet, visitor-controlled photo gallery. */
-.memorial{grid-template-columns:minmax(210px,300px) minmax(0,1fr);gap:clamp(20px,3vw,36px);border-left-color:var(--memorial-rose-ink);background:var(--panel)}
-.memorial-gallery{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
-.memorial-photo{margin:0;width:100%}
-.memorial-photo-stage{display:grid;place-items:center;position:relative;overflow:hidden;border-radius:14px;background:var(--bg);aspect-ratio:4/3;cursor:zoom-in}
-.memorial-photo-stage img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
-.memorial-enlarge{display:grid;place-items:center;width:29px;height:29px;position:absolute;right:7px;bottom:7px;border-radius:7px;background:#201a17bd;color:#fff;pointer-events:none}
-.memorial-thumbs{display:flex;gap:8px;width:100%;justify-content:center}
-.memorial-thumb{width:min(76px,calc((100% - 16px)/3));min-width:0;aspect-ratio:1.3;padding:2px;display:grid;place-items:center;border:2px solid transparent;border-radius:9px;background:transparent;overflow:hidden}
-.memorial-thumb[aria-pressed="true"]{border-color:var(--memorial-rose-ink);background:var(--memorial-rose-bg)}
-.memorial-thumb img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:4px}
-.memorial-thumb:focus-visible,.memorial-photo-stage:focus-visible{outline-color:var(--memorial-rose-ink)}
+/* Remembering Ahmad — overlapping printed photographs. */
+.memorial{grid-template-columns:minmax(245px,390px) minmax(0,1fr);gap:clamp(20px,3vw,36px);border-left-color:var(--memorial-rose-ink);background:var(--panel)}
+.memorial-gallery{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.memorial-prints{position:relative;isolation:isolate;width:100%;max-width:390px;aspect-ratio:1.14;min-width:0}
+.memorial-print{position:absolute;display:block;box-sizing:border-box;padding:clamp(4px,1vw,9px);padding-bottom:clamp(9px,1.8vw,16px);background:#fffaf1;border:1px solid #d9ccbd;border-radius:3px;box-shadow:0 5px 12px #21170e30,0 1px 3px #21170e24;cursor:zoom-in;transform:rotate(var(--print-angle));transform-origin:center;line-height:0}
+.memorial-print img{display:block;width:100%;height:auto;object-fit:contain;background:#eee6dc;border-radius:1px}
+.print-bookshelf{--print-angle:-11deg;left:4%;top:7%;width:60%;z-index:1}
+.print-outdoors{--print-angle:10deg;right:4%;top:16%;width:50%;z-index:2}
+.print-portrait{--print-angle:-4deg;left:25%;bottom:5%;width:49%;z-index:3}
+.memorial-print:focus-visible{z-index:10;outline:2px solid var(--memorial-rose-ink);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.memorial-print:hover{z-index:10;box-shadow:0 10px 22px #21170e50,0 2px 5px #21170e26}}
+:root[data-motion="on"] .memorial-print{transition:transform .28s ease,box-shadow .28s ease}
+:root[data-motion="on"] .memorial-print:focus-visible{transform:rotate(0deg) translateY(-3px) scale(1.035)}
+@media(hover:hover) and (pointer:fine){:root[data-motion="on"] .memorial-print:hover{transform:rotate(0deg) translateY(-3px) scale(1.035)}}
 .memorial-years{font-size:.78rem;letter-spacing:.07em;font-weight:650;color:var(--muted);font-variant-numeric:tabular-nums}
 .memorial-copy .eyebrow{color:var(--memorial-rose-ink)}
 .memorial-copy blockquote{border-color:var(--memorial-rose-ink);background:var(--bg);border-radius:0 9px 9px 0;padding:11px 14px}
-.memorial-lightbox{width:min(900px,calc(100% - 28px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);overflow:auto}
+.memorial-lightbox{width:min(960px,calc(100% - 28px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);overflow:auto}
 .memorial-lightbox::backdrop{background:#151210de}
 .memorial-lightbox-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:40px 12px 10px}
 .memorial-lightbox-inner>img{display:block;width:auto;max-width:100%;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);object-fit:contain}
 .memorial-lightbox-close,.memorial-lightbox-controls button{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:1.65rem;line-height:1}
 .memorial-lightbox-close{position:absolute;top:5px;right:7px;width:32px;height:32px}
 .memorial-lightbox-controls{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:2px}
-.memorial-lightbox-controls p{font-size:.85rem;flex:1;max-width:360px;text-align:center;margin:0}
-:root[data-motion="on"] .memorial-photo-stage img.memorial-reveal{animation:memorial-reveal .3s ease-out}
+:root[data-motion="on"] .memorial-lightbox-inner>img.memorial-reveal{animation:memorial-reveal .26s ease-out}
 @keyframes memorial-reveal{from{opacity:.35}to{opacity:1}}
-@media(hover:hover) and (pointer:fine){:root[data-motion="on"] .memorial-thumb{transition:transform .18s ease,border-color .18s ease}:root[data-motion="on"] .memorial-thumb:hover{transform:translateY(-2px);border-color:var(--memorial-rose-ink)}}
+@media(max-width:850px){.memorial{grid-template-columns:minmax(210px,310px) minmax(0,1fr)}}
 @media(max-width:620px){.memorial{grid-template-columns:minmax(0,1fr)}.memorial-gallery{width:min(100%,360px);justify-self:center}}

@@ -22,45 +22,29 @@
   paint();
 })();
 
-/* Memorial gallery: no automatic rotation; unavailable images are not shown. */
+/* Printed memories: each photograph opens directly at its original aspect ratio. */
 (function(){
   "use strict";
-  var main=document.getElementById("memorial-photo-main"), opener=document.getElementById("memorial-photo-open"), thumbs=document.getElementById("memorial-thumbs"), dialog=document.getElementById("memorial-lightbox");
-  if(!main||!opener||!thumbs||!dialog)return;
-  var buttons=Array.from(thumbs.querySelectorAll(".memorial-thumb")), current=buttons[0], large=document.getElementById("memorial-lightbox-image"), largeCaption=document.getElementById("memorial-lightbox-caption"), prev=document.getElementById("memorial-prev"), next=document.getElementById("memorial-next");
-  function available(){return buttons.filter(function(b){return !b.hidden})}
-  function refreshControls(){var multiple=available().length>1;thumbs.hidden=!multiple;prev.hidden=!multiple;next.hidden=!multiple}
-  function select(button){
-    if(!button||button.hidden)return;
-    current=button;
-    buttons.forEach(function(b){b.setAttribute("aria-pressed",String(b===button))});
-    var photo=button.dataset.photo, alt=button.dataset.alt, label=button.dataset.caption;
-    main.classList.remove("memorial-reveal");
-    main.src=photo;main.alt=alt;opener.href=photo;opener.setAttribute("aria-label","Enlarge photograph: "+label);
-    if(document.documentElement.dataset.motion==="on"){void main.offsetWidth;main.classList.add("memorial-reveal")}
-    if(dialog.open){large.src=photo;large.alt=alt;largeCaption.textContent=label}
+  var collection=document.getElementById("memorial-prints"),dialog=document.getElementById("memorial-lightbox");
+  if(!collection||!dialog)return;
+  var prints=Array.from(collection.querySelectorAll(".memorial-print")),large=document.getElementById("memorial-lightbox-image"),prev=document.getElementById("memorial-prev"),next=document.getElementById("memorial-next"),current=0,opener=null;
+  function show(index){
+    current=(index+prints.length)%prints.length;
+    var photo=prints[current];
+    large.classList.remove("memorial-reveal");
+    large.src=photo.href;large.alt=photo.dataset.caption;
+    if(document.documentElement.dataset.motion==="on"){void large.offsetWidth;large.classList.add("memorial-reveal")}
   }
-  buttons.forEach(function(button,index){
-    button.addEventListener("click",function(){select(button)});
-    if(index===0)return;
-    var img=new Image();
-    img.alt="";
-    img.onload=function(){button.appendChild(img);button.hidden=false;refreshControls()};
-    img.onerror=function(){button.hidden=true;refreshControls()};
-    img.src=button.dataset.photo;
-  });
-  function step(delta){var all=available();if(all.length<2)return;select(all[(all.indexOf(current)+delta+all.length)%all.length])}
-  opener.addEventListener("click",function(event){
-    if(typeof dialog.showModal!=="function")return;
-    event.preventDefault();
-    large.src=current.dataset.photo;large.alt=current.dataset.alt;largeCaption.textContent=current.dataset.caption;
-    dialog.showModal();
+  prints.forEach(function(photo,index){
+    photo.addEventListener("click",function(event){
+      if(typeof dialog.showModal!=="function")return;
+      event.preventDefault();opener=photo;show(index);dialog.showModal();
+    });
   });
   dialog.querySelector(".memorial-lightbox-close").addEventListener("click",function(){dialog.close()});
-  prev.addEventListener("click",function(){step(-1)});
-  next.addEventListener("click",function(){step(1)});
-  dialog.addEventListener("keydown",function(event){if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();step(event.key==="ArrowLeft"?-1:1)}});
+  prev.addEventListener("click",function(){show(current-1)});
+  next.addEventListener("click",function(){show(current+1)});
+  dialog.addEventListener("keydown",function(event){if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();show(current+(event.key==="ArrowLeft"?-1:1))}});
   dialog.addEventListener("click",function(event){if(event.target===dialog)dialog.close()});
-  dialog.addEventListener("close",function(){opener.focus()});
-  refreshControls();
+  dialog.addEventListener("close",function(){if(opener)opener.focus()});
 })();
