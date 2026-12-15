@@ -17,3 +17,7 @@ Add future brochures as another article in the project grid in docs/index.html. 
 ## Privacy
 
 No analytics, cookies or external JavaScript are loaded by the hub. The browser stores only a color-theme preference. Sharing copies the public URL, with a manual fallback.
+
+
+### Profile Compass
+A free professional online profile checklist, learning lab and career development guide for students and graduates. [Website](https://munchy-bytes.github.io/ProfileCompass/) · [Repository](https://github.com/munchy-bytes/ProfileCompass).

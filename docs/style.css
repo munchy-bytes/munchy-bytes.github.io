@@ -41,3 +41,6 @@ nav .memorial-link{width:35px;height:35px;border-radius:9px;flex-shrink:0}
 .github-star-count{padding:2px 5px;border:1px solid #34241b42;border-radius:4px;background:#34241b12;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
 @media(min-width:1001px){.github-star-corner{width:142px;height:142px}.github-star-ribbon{top:40px;right:-46px;width:192px;gap:4px}}
 .site-header{position:relative}.site-header .header-inner{padding-right:85px}.github-star-count[hidden]{display:none!important}@media(max-width:1000px){.site-header .header-inner{padding-right:0}}
+
+/* Four community initiatives: balanced 2-by-2 desktop layout. */
+.compass .brochure{background:#dcebf0;color:#244957}.compass .brochure .eyebrow{color:#395f6d}.compass .project-actions .primary{background:#a9cbd5;color:#203e4a}@media(min-width:621px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project.blog{grid-column:auto}.brochure,.blog .brochure{grid-template-columns:1fr minmax(100px,43%)}}
