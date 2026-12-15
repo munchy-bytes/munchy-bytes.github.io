@@ -25,11 +25,11 @@
 /* Memorial gallery: no automatic rotation; unavailable images are not shown. */
 (function(){
   "use strict";
-  var main=document.getElementById("memorial-photo-main"), opener=document.getElementById("memorial-photo-open"), caption=document.getElementById("memorial-photo-caption"), thumbs=document.getElementById("memorial-thumbs"), hint=document.getElementById("memorial-gallery-hint"), dialog=document.getElementById("memorial-lightbox");
-  if(!main||!opener||!caption||!thumbs||!dialog)return;
+  var main=document.getElementById("memorial-photo-main"), opener=document.getElementById("memorial-photo-open"), thumbs=document.getElementById("memorial-thumbs"), dialog=document.getElementById("memorial-lightbox");
+  if(!main||!opener||!thumbs||!dialog)return;
   var buttons=Array.from(thumbs.querySelectorAll(".memorial-thumb")), current=buttons[0], large=document.getElementById("memorial-lightbox-image"), largeCaption=document.getElementById("memorial-lightbox-caption"), prev=document.getElementById("memorial-prev"), next=document.getElementById("memorial-next");
   function available(){return buttons.filter(function(b){return !b.hidden})}
-  function refreshControls(){var multiple=available().length>1;thumbs.hidden=!multiple;hint.hidden=!multiple;prev.hidden=!multiple;next.hidden=!multiple}
+  function refreshControls(){var multiple=available().length>1;thumbs.hidden=!multiple;prev.hidden=!multiple;next.hidden=!multiple}
   function select(button){
     if(!button||button.hidden)return;
     current=button;
@@ -37,7 +37,6 @@
     var photo=button.dataset.photo, alt=button.dataset.alt, label=button.dataset.caption;
     main.classList.remove("memorial-reveal");
     main.src=photo;main.alt=alt;opener.href=photo;opener.setAttribute("aria-label","Enlarge photograph: "+label);
-    caption.textContent=label;
     if(document.documentElement.dataset.motion==="on"){void main.offsetWidth;main.classList.add("memorial-reveal")}
     if(dialog.open){large.src=photo;large.alt=alt;largeCaption.textContent=label}
   }
