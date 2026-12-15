@@ -14,7 +14,7 @@
 footer{border-bottom:0;border-top:1px solid var(--line);margin-top:28px;padding:20px 0}.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}.footer-inner .brand strong{font-size:.85rem}.footer-inner .inline-links a{color:var(--muted)}
 @media(max-width:850px){.wrap{width:calc(100% - 36px)}.hero{padding:29px 28px;grid-template-columns:1.4fr .8fr}.hero-visual{transform:scale(.85);transform-origin:center}.project-body{padding:17px}.brochure{padding:17px;min-height:145px}.support-actions{grid-template-columns:1fr}.about,.memorial,.support{padding:22px}}
 @media(max-width:620px){.wrap{width:calc(100% - 26px)}.header-inner{gap:9px}.brand img{width:38px;height:38px}nav{gap:4px}nav>a:not(.icon-button){padding:6px 7px;font-size:.76rem}.icon-button{width:34px;height:34px}.hero{grid-template-columns:1fr;gap:0;margin:17px 0 26px;padding:25px 21px;border-radius:19px;min-height:0}.hero-visual{display:none}.hero h1{font-size:clamp(2.35rem,10vw,3.2rem)}.hero-content>p:not(.eyebrow){font-size:.9rem}.hero-actions{gap:12px}.project-grid,.about{grid-template-columns:1fr}.project-body{padding:17px}.section-meta{display:none}.brochure{grid-template-columns:1fr 40%}.about,.memorial,.support{padding:17px;gap:16px}.memorial{grid-template-columns:1fr}.memorial-portrait{width:150px;justify-self:center}.memorial-copy .eyebrow{justify-content:center}.memorial-copy h2,.memorial-role,.memorial-titles{text-align:center}.support-heading{align-items:flex-start}.support-icon{width:39px;height:39px}.support-heading h2{font-size:1.4rem}.support-actions{gap:8px}.footer-inner .brand img{width:32px;height:32px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.primary:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){:root:not([data-motion="on"]){scroll-behavior:auto}:root:not([data-motion="on"]) *{transition:none!important;animation:none!important}:root:not([data-motion="on"]) .primary:hover{transform:none}}
 
 /* Three peer community initiatives; the Tech Blog is a publication, not the umbrella identity. */
 .blog .brochure{background:#e8e0f2;color:#4d3d6a}.blog .brochure .eyebrow{color:#675384}.blog .features span{color:#765d9c}.blog .project-actions .primary{background:#c9b8e4;color:#382b52}
@@ -44,3 +44,50 @@ nav .memorial-link{width:35px;height:35px;border-radius:9px;flex-shrink:0}
 
 /* Four community initiatives: balanced 2-by-2 desktop layout. */
 .compass .brochure{background:#dcebf0;color:#244957}.compass .brochure .eyebrow{color:#395f6d}.compass .project-actions .primary{background:#a9cbd5;color:#203e4a}@media(min-width:621px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project.blog{grid-column:auto}.brochure,.blog .brochure{grid-template-columns:1fr minmax(100px,43%)}}
+
+/* Motion is opt-in/out via the header, following the OS by default. */
+.motion-control{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 7px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--muted);font-size:.76rem;font-weight:650;white-space:nowrap}
+.motion-control svg{flex:none;color:var(--accent)}
+.motion-control select{font:inherit;color:var(--ink);background:var(--panel);border:0;max-width:76px;cursor:pointer;padding:5px 0}
+.motion-control:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.motion-control select:focus-visible{outline:none}
+@media(max-width:620px){.motion-control{min-height:34px;font-size:.73rem}}
+/* Off disables decorative motion, including hover movement and smooth scrolling. */
+:root[data-motion="off"]{scroll-behavior:auto}
+:root[data-motion="off"] *,:root[data-motion="off"] *::before,:root[data-motion="off"] *::after{animation:none!important;transition:none!important}
+:root[data-motion="off"] .primary:hover{transform:none}
+
+/* Hero: independent slow-moving orbit, floating icons, and soft glow. */
+:root[data-motion="on"] .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 82% 45%,#ffad701b 0%,transparent 57%);animation:mb-glow 8s ease-in-out infinite}
+:root[data-motion="on"] .orbit-one{animation:mb-orbit 42s linear infinite}
+:root[data-motion="on"] .orbit-two{animation:mb-orbit-tilt 16s ease-in-out infinite}
+:root[data-motion="on"] .hub-mark{animation:mb-hub 7s ease-in-out infinite}
+:root[data-motion="on"] .byte{animation:mb-float 6s ease-in-out infinite}
+.b1{--byte-angle:-9deg;--byte-delay:-1s}.b2{--byte-angle:10deg;--byte-delay:-3s}.b3{--byte-angle:8deg;--byte-delay:-4s}.b4{--byte-angle:-8deg;--byte-delay:-2s}
+:root[data-motion="on"] .byte{animation-delay:var(--byte-delay)}
+:root[data-motion="on"] .hero .dot{animation:mb-dot 4s ease-in-out infinite}
+@keyframes mb-glow{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes mb-orbit{from{transform:rotate(-20deg)}to{transform:rotate(340deg)}}
+@keyframes mb-orbit-tilt{0%,100%{transform:rotate(-32deg)}50%{transform:rotate(-13deg)}}
+@keyframes mb-hub{0%,100%{transform:rotate(-8deg);box-shadow:0 0 0 10px #ffad7010}50%{transform:translateY(-4px) rotate(-5deg);box-shadow:0 0 0 15px #ffad7015}}
+@keyframes mb-float{0%,100%{transform:translateY(0) rotate(var(--byte-angle))}50%{transform:translateY(-8px) rotate(var(--byte-angle))}}
+@keyframes mb-dot{0%,100%{box-shadow:0 0 0 4px #ffad7024}50%{box-shadow:0 0 0 7px #ffad7010}}
+
+/* Each initiative has its own motion language, not a moving text card. */
+.motion-seal,.motion-pen,.motion-code{transform-box:fill-box;transform-origin:center}
+.motion-needle{transform-box:view-box;transform-origin:136px 75px}
+:root[data-motion="on"] .motion-seal{animation:mb-seal 6s ease-in-out infinite}
+:root[data-motion="on"] .motion-pen{animation:mb-pen 7s ease-in-out infinite}
+:root[data-motion="on"] .motion-needle{animation:mb-compass 9s ease-in-out infinite}
+:root[data-motion="on"] .motion-blog-lines{animation:mb-lines 6s ease-in-out infinite}
+:root[data-motion="on"] .motion-code{animation:mb-code 6s ease-in-out infinite}
+@keyframes mb-seal{0%,100%,65%{transform:scale(1)}15%{transform:scale(1.13) rotate(-5deg)}32%{transform:scale(1)}}
+@keyframes mb-pen{0%,100%,75%{transform:translate(0,0)}20%{transform:translate(-7px,3px) rotate(-3deg)}38%{transform:translate(-2px,-2px) rotate(2deg)}52%{transform:translate(-6px,2px)}}
+@keyframes mb-compass{0%,100%{transform:rotate(0)}28%{transform:rotate(23deg)}58%{transform:rotate(-16deg)}78%{transform:rotate(5deg)}}
+@keyframes mb-lines{0%,100%,72%{stroke-dasharray:100 0;stroke-dashoffset:0;opacity:1}10%{stroke-dasharray:0 100;opacity:.5}45%{stroke-dasharray:100 0;opacity:1}}
+@keyframes mb-code{0%,100%{transform:scale(1);opacity:1}45%{transform:scale(1.08);opacity:.7}}
+@media(hover:hover) and (pointer:fine){
+  :root[data-motion="on"] .project{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+  :root[data-motion="on"] .project:hover{transform:translateY(-3px);box-shadow:0 12px 28px #00000012;border-color:var(--accent)}
+  :root[data-motion="on"] .primary{transition:transform .18s ease,filter .18s ease}
+}

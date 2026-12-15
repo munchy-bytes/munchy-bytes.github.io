@@ -16,7 +16,7 @@ Add future brochures as another article in the project grid in docs/index.html. 
 
 ## Privacy
 
-No analytics, cookies or external JavaScript are loaded by the hub. The browser stores only a color-theme preference. Sharing copies the public URL, with a manual fallback.
+No analytics, cookies or external JavaScript are loaded by the hub. The browser stores only color-theme and motion preferences. Motion follows the operating system’s reduced-motion setting by default; visitors can explicitly choose On or Off from the header. Sharing copies the public URL, with a manual fallback.
 
 
 ### Profile Compass
