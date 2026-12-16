@@ -2,7 +2,11 @@
 
 The memorial page is `docs/memorial.html`. Approved public testimonials are stored in `docs/data/testimonials.json`.
 
-## Initial delivery test
+## Deployment status
+
+Public submissions were enabled on December 16, 2026, after the maintainer confirmed receipt of the test email. New submissions use the subject **New memory of Ahmad Traboulsi**. All submissions remain subject to manual review.
+
+## Initial delivery test (completed; retained for future maintenance)
 
 1. Open https://munchy-bytes.github.io/memorial.html?test-memory=1#words after GitHub Pages publishes the changes.
 2. Choose **Share a Memory**. Use clearly labeled test details and a contact email you control. Enter a short test message, choose a publication preference and check consent for the test.
