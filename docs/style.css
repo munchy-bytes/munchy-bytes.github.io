@@ -143,3 +143,7 @@ nav .memorial-link{width:35px;height:35px;border-radius:9px;flex-shrink:0}
 @keyframes story-glimmer{0%,100%{opacity:.7}50%{opacity:1}}
 @keyframes story-needle{0%,100%{transform:rotate(0deg)}33%{transform:rotate(12deg)}66%{transform:rotate(-8deg)}}
 @media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.story-illustration{max-width:390px}}
+
+/* One brief tulip sway on entry; follows the site's effective motion preference. */
+@keyframes mb-memorial-flower-sway{0%,100%{transform:rotate(0)}20%{transform:rotate(-10deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}
+:root[data-motion="on"] nav .memorial-link>svg{transform-origin:50% 88%;animation:mb-memorial-flower-sway .85s ease-in-out .45s 1 both}
