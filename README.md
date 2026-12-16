@@ -6,7 +6,7 @@ Munchy Bytes is an independent community initiative dedicated to open knowledge,
 - [CommunityWriterPrograms](https://munchy-bytes.github.io/CommunityWriterPrograms/) — a **review preview** extending the [original project](https://github.com/malgamves/CommunityWriterPrograms) by Daniel Madalitso Phiri and contributors. Preliminary leads, not approved offers.
 - [Tech Blog](https://medium.com/munchy-bytes) — community publication for technical articles, tutorials and knowledge sharing.
 
-In loving memory of Ahmad Traboulsi (1991–2024), founder of Munchy Bytes.
+In loving memory of Ahmad Traboulsi (1991–2024), co-founder of Munchy Bytes.
 
 ## Hosting and maintenance
 
