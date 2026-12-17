@@ -82,10 +82,11 @@
       };
       menu.onclose=()=>trigger.focus();
     }
-    const tribute = document.querySelector('#memorial-tribute');
-    const seen = () => {try{sessionStorage.setItem('munchy-bytes-memorial-seen-v1','1')}catch{}};
-    if (document.querySelector('.mem-hero')) seen();
-    if (tribute) new MutationObserver(()=>{if(tribute.open) seen()}).observe(tribute,{attributes:true,attributeFilter:['open']});
+    const story = document.querySelector('#memorial-tribute .memorial-tribute-remembrance a[href="/memorial.html"]');
+    if (story) {
+      story.classList.add('memorial-story-button');
+      story.innerHTML='Remembering Ahmad <span aria-hidden="true">↗</span>';
+    }
 
     const toggle=document.querySelector('#mb-color');
     if (!toggle) return;
