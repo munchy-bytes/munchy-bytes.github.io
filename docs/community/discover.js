@@ -34,10 +34,13 @@
     let count=0;
     for(const [provider,name,,type,,url,,offer={}] of data.active){
       const o=offer||{};
-      if(o.opens>day || o.examBy<day) continue;
-      const closed=o.claimClosesAt ? Date.now()>=Date.parse(o.claimClosesAt) : o.claimBy<day;
-      if(type==='Existing vouchers only'||closed) continue;
+      // Match the directory's live listing rules; existing vouchers remain listed until exam expiry.
+      const closed=o.claimClosesAt ? Date.now()>=Date.parse(o.claimClosesAt) : !!o.claimBy && o.claimBy<day;
+      if(type==='Full scholarship' && (o.opens>day || closed)) continue;
+      if(o.examBy<day) continue;
       count++;
+      // Discovery feeds only promote opportunities still open to new applicants.
+      if(type==='Existing vouchers only'||closed||o.opens>day) continue;
       const added=data.addedOn?.[provider+'|'+name];
       if(!/^https:\/\//i.test(url)) continue;
       const title=name.toLowerCase().includes(provider.toLowerCase())?name:provider+' · '+name;
