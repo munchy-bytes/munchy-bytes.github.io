@@ -1,0 +1,84 @@
+name: Community quality
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 6 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'quality/**'
+      - '.github/workflows/community-quality.yml'
+permissions:
+  contents: read
+concurrency:
+  group: community-quality
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: munchy-bytes/FreeDevCertifications
+          path: sources/certifications
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: munchy-bytes/CommunityWriterPrograms
+          path: sources/writers
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: munchy-bytes/ProfileCompass
+          path: sources/profile
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Assemble Pages folders
+        run: |
+          mkdir -p reports site/ProfileCompass
+          cp -R docs/. site/
+          cp -R sources/certifications/docs site/FreeDevCertifications
+          cp -R sources/writers/docs site/CommunityWriterPrograms
+          cp -R sources/profile/{index.html,assets} site/ProfileCompass/
+          for dir in . sources/*; do echo "$dir $(git -C "$dir" rev-parse HEAD)"; done >reports/revisions.txt
+      - name: Install browser checks
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+          npm install --no-save --ignore-scripts --no-audit axe-core@4.10.3
+      - name: Check catalogs, pages, media, metadata and accessibility
+        run: |
+          python quality/audit.py | tee reports/summary.txt
+        shell: bash
+      - name: Check original writing records against published data
+        if: always()
+        working-directory: sources/writers
+        run: python tools/build_preview.py --check
+      - name: Check external destinations
+        if: always() && hashFiles('reports/urls.json') != ''
+        run: python quality/links.py | tee -a reports/summary.txt
+        shell: bash
+      - name: Summarize findings
+        if: always()
+        run: |
+          echo '## Community quality report' >> "$GITHUB_STEP_SUMMARY"
+          cat reports/summary.txt >> "$GITHUB_STEP_SUMMARY" || true
+          for file in errors review external; do
+            if [ -s "reports/$file.txt" ]; then
+              echo "### $file" >> "$GITHUB_STEP_SUMMARY"
+              sed -n '1,20p' "reports/$file.txt" | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: community-quality
+          path: reports/
+          retention-days: 30
