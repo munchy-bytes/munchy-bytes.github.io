@@ -333,16 +333,22 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 /* Equal-width columns and equal-height rows in both learning galleries. */
 #learning .learning-album{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:15px;align-items:stretch}
 #learning #circles-album figure{display:flex;flex-direction:column}
-#learning #circles-album .memory-link{flex:none;aspect-ratio:16/9;width:100%;background:var(--panel)}
-#learning #circles-album .memory-link img{width:100%;height:100%;object-fit:contain}
+#learning #circles-album .memory-link{position:relative;isolation:isolate;flex:none;aspect-ratio:16/9;width:100%;background:var(--panel)}
+#learning #circles-album .memory-link img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain}
 #learning #circles-album figcaption{flex:1}
 #learning #wids-album figure{box-sizing:border-box}
 #learning #wids-album .memory-link{position:relative;isolation:isolate;flex:none;width:100%;height:var(--learning-card-height,clamp(220px,27vw,330px));box-sizing:border-box;background:var(--panel)}
-/* Soft, photo-derived backdrop fills the space around the uncropped portrait. */
-#learning #wids-album .memory-link::before{content:"";position:absolute;inset:-24px;z-index:0;pointer-events:none;background-image:var(--wids-backdrop);background-position:center;background-size:cover;filter:blur(22px) saturate(.65);opacity:.34}
-#learning #wids-album .memory-link[href$="wids2019.webp"]{--wids-backdrop:url("assets/memorial/wids2019.webp")}
-#learning #wids-album .memory-link[href$="wids2019_2.webp"]{--wids-backdrop:url("assets/memorial/wids2019_2.webp")}
-#learning #wids-album .memory-link[href$="wids2019_3.webp"]{--wids-backdrop:url("assets/memorial/wids2019_3.webp")}
+/* Soft, photo-derived backdrops fill the space around uncropped photographs. */
+#learning .learning-album .memory-link::before{content:"";position:absolute;inset:-24px;z-index:0;pointer-events:none;background-image:var(--learning-backdrop);background-position:center;background-size:cover;filter:blur(22px) saturate(.65);opacity:.34}
+#learning #circles-album .memory-link[href$="circles-2018.png"]{--learning-backdrop:url("assets/memorial/circles-2018.png")}
+#learning #circles-album .memory-link[href$="circles-2018-original.png"]{--learning-backdrop:url("assets/memorial/circles-2018-original.png")}
+#learning #circles-album .memory-link[href$="circles-june.png"]{--learning-backdrop:url("assets/memorial/circles-june.png")}
+#learning #circles-album .memory-link[href$="circles-june-original.webp"]{--learning-backdrop:url("assets/memorial/circles-june-original.webp")}
+#learning #circles-album .memory-link[href$="circles-july.png"]{--learning-backdrop:url("assets/memorial/circles-july.png")}
+#learning #circles-album .memory-link[href$="circles-july-original.webp"]{--learning-backdrop:url("assets/memorial/circles-july-original.webp")}
+#learning #wids-album .memory-link[href$="wids2019.webp"]{--learning-backdrop:url("assets/memorial/wids2019.webp")}
+#learning #wids-album .memory-link[href$="wids2019_2.webp"]{--learning-backdrop:url("assets/memorial/wids2019_2.webp")}
+#learning #wids-album .memory-link[href$="wids2019_3.webp"]{--learning-backdrop:url("assets/memorial/wids2019_3.webp")}
 #learning #wids-album .memory-link img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain}
 #learning .learning-album figure{margin:0;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;box-shadow:0 5px 16px #4326080d}
 #learning .learning-album .memory-link{display:block;line-height:0;cursor:zoom-in;overflow:hidden}
