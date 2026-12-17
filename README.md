@@ -4,6 +4,7 @@ Munchy Bytes is an independent community initiative dedicated to open knowledge,
 
 - [FreeDevCertifications](https://munchy-bytes.github.io/FreeDevCertifications/) — professional certifications, scholarships and discounts.
 - [CommunityWriterPrograms](https://munchy-bytes.github.io/CommunityWriterPrograms/) — a **review preview** extending the [original project](https://github.com/malgamves/CommunityWriterPrograms) by Daniel Madalitso Phiri and contributors. Preliminary leads, not approved offers.
+- [Profile Compass](https://munchy-bytes.github.io/ProfileCompass/) — a free, interactive guide to building a stronger online professional presence, showcasing skills and improving career readiness for students, graduates and early-career professionals. [Repository](https://github.com/munchy-bytes/ProfileCompass).
 - [Tech Blog](https://medium.com/munchy-bytes) — community publication for technical articles, tutorials and knowledge sharing.
 
 In loving memory of Ahmad Traboulsi (1991–2024), co-founder of Munchy Bytes.
@@ -17,10 +18,6 @@ Add future brochures as another article in the project grid in docs/index.html. 
 ## Privacy
 
 No analytics, cookies or external JavaScript are loaded by the hub. The browser stores only color-theme and motion preferences. Motion follows the operating system’s reduced-motion setting by default; visitors can explicitly choose On or Off from the header. Sharing copies the public URL, with a manual fallback.
-
-
-### Profile Compass
-A free professional online profile checklist, learning lab and career development guide for students and graduates. [Website](https://munchy-bytes.github.io/ProfileCompass/) · [Repository](https://github.com/munchy-bytes/ProfileCompass).
 
 ### Memorial gallery
 The original portrait remains the default. To enable the two additional photographs, place the original WebP images at `docs/assets/ahmad-sharing-knowledge.webp` and `docs/assets/ahmad-outdoors.webp`. The gallery displays three overlapping printed photographs with hover and focus foreground effects, direct enlarged viewing, keyboard navigation and the hub's motion setting. Do not add the excluded classroom/chair photo.
