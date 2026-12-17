@@ -8,6 +8,7 @@ on:
     paths:
       - 'docs/**'
       - 'quality/**'
+      - 'tests/**'
       - '.github/workflows/community-quality.yml'
 permissions:
   contents: read
@@ -54,6 +55,10 @@ jobs:
           echo "CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"
           google-chrome --version
           npm install --no-save --ignore-scripts --no-audit axe-core@4.10.3
+      - name: Check shared analytics consent and event behavior
+        run: node --test tests/community-analytics.test.cjs
+      - name: Browser-test community analytics without sending real events
+        run: python quality/analytics_browser.py
       - name: Check catalogs, pages, media, metadata and accessibility
         run: |
           python quality/audit.py | tee reports/summary.txt
