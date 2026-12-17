@@ -332,7 +332,12 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 .learning-bar .learning-event-date{font-size:.84rem;color:var(--muted)}
 #learning .learning-album{gap:15px;align-items:stretch}
 #learning #circles-album{grid-template-columns:minmax(0,1.328fr) minmax(0,1.696fr) minmax(0,1.778fr)}
-#learning #wids-album{grid-template-columns:minmax(0,.925fr) minmax(0,.328fr) minmax(0,.820fr)}
+#learning #wids-album{grid-template-columns:minmax(0,1.328fr) minmax(0,1.696fr) minmax(0,1.778fr)}
+/* Match the workshop card and photo heights without cropping the portrait images. */
+#learning #wids-album figure{display:flex;flex-direction:column;box-sizing:border-box;min-height:var(--learning-card-height,0px)}
+#learning #wids-album .memory-link{flex:none;width:100%;height:var(--learning-photo-height,clamp(145px,19vw,240px));background:var(--panel)}
+#learning #wids-album .memory-link img{width:100%;height:100%;object-fit:contain}
+#learning #wids-album figcaption{flex:1}
 #learning .learning-album figure{margin:0;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;box-shadow:0 5px 16px #4326080d}
 #learning .learning-album .memory-link{display:block;line-height:0;cursor:zoom-in;overflow:hidden}
 #learning .learning-album .memory-link:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
@@ -345,7 +350,7 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 #learning .wids-description{margin:0 0 15px;color:var(--muted);font-size:.95rem;line-height:1.7}
 @media(max-width:760px){
   #learning #circles-album,#learning #wids-album{grid-template-columns:minmax(0,1fr);max-width:500px;margin:auto}
-  #learning #wids-album img{max-height:440px;object-fit:contain}
+  #learning #wids-album .memory-link{height:var(--learning-photo-height,clamp(180px,60vw,375px))}
   .learning-bar{justify-content:center;flex-direction:column;gap:3px;text-align:center}
   .learning-bar strong{justify-content:center}
   #learning .wids-description{text-align:center;max-width:500px;margin:0 auto 15px}
@@ -480,7 +485,7 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
     <strong id="wids-title"><img class="learning-brand-icon wids-logo" src="assets/memorial/wids-2019-logo.webp" alt="" loading="lazy" decoding="async" width="225" height="225">Women in Data Science (WiDS) 2019</strong>
     <span class="learning-event-date">American University of Beirut (AUB) · <time datetime="2019-03-01">March 1, 2019</time></span>
   </header>
-  <p class="wids-description">Ahmad attended the Women in Data Science conference at AUB, where he met <a href="https://en.wikipedia.org/wiki/Cassie_Kozyrkov">Cassie Kozyrkov</a>, former Chief Decision Scientist at Google.</p>
+  <p class="wids-description">Ahmad attended the Women in Data Science conference at AUB, where he met keynote speaker <a href="https://en.wikipedia.org/wiki/Cassie_Kozyrkov">Cassie Kozyrkov</a>, who was then Chief Decision Scientist at Google Cloud.</p>
   <div class="album learning-album" id="wids-album">
     <figure><a class="memory-link" href="assets/memorial/wids2019.webp" data-show-caption="true" data-caption="Ahmad with Cassie Kozyrkov · WiDS 2019"><img src="assets/memorial/wids2019.webp" alt="Ahmad with Cassie Kozyrkov at WiDS 2019" loading="lazy" decoding="async" width="666" height="720"></a><figcaption><h3>Ahmad with Cassie Kozyrkov</h3></figcaption></figure>
     <figure><a class="memory-link" href="assets/memorial/wids2019_2.webp" data-show-caption="true" data-caption="Ahmad at WiDS 2019 · AUB"><img src="assets/memorial/wids2019_2.webp" alt="Full-length photograph of Ahmad at the conference" loading="lazy" decoding="async" width="389" height="1186"></a><figcaption><h3>At the conference</h3></figcaption></figure>
@@ -524,6 +529,28 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
    },{threshold:.12});
    document.querySelectorAll('#learning .learning-album figure').forEach(card=>observer.observe(card));
  }
+ // Mirror the existing Developer Circles dimensions, including responsive changes.
+ const circleCards=Array.from(document.querySelectorAll('#circles-album figure'));
+ const widsCards=Array.from(document.querySelectorAll('#wids-album figure'));
+ function matchLearningCardHeights(){
+   circleCards.forEach((card,index)=>{
+     const target=widsCards[index], photo=card.querySelector('.memory-link');
+     if(!target||!photo||!card.offsetHeight||!photo.offsetHeight)return;
+     target.style.setProperty('--learning-card-height',card.offsetHeight+'px');
+     target.style.setProperty('--learning-photo-height',photo.offsetHeight+'px');
+   });
+ }
+ matchLearningCardHeights();
+ if('ResizeObserver' in window){
+   const heightObserver=new ResizeObserver(matchLearningCardHeights);
+   circleCards.forEach(card=>{
+     heightObserver.observe(card);
+     heightObserver.observe(card.querySelector('.memory-link'));
+   });
+ }
+ window.addEventListener('resize',matchLearningCardHeights);
+ window.addEventListener('load',matchLearningCardHeights);
+ window.addEventListener('pageshow',matchLearningCardHeights);
  label.hidden=false;
  toggle.addEventListener('change',changeView);
  window.addEventListener('pageshow',changeView);
