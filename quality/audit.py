@@ -80,12 +80,16 @@ def check_page(page,file,theme):
                 terms=(row[7] or {}) if len(row)>7 else {}
                 closed=(datetime.fromisoformat(terms['claimClosesAt'])<=now if terms.get('claimClosesAt')
                         else (terms.get('claimBy') or day)<day)
-                if (terms.get('opens') or day)<=day<=(terms.get('examBy') or day) and row[3]!='Existing vouchers only' and not closed:
+                # Existing vouchers remain listed until exam expiry. Only full
+                # scholarships leave the directory at the application deadline.
+                if row[3]=='Full scholarship' and ((terms.get('opens') or day)>day or closed):
+                    continue
+                if (terms.get('examBy') or day)>=day:
                     available+=1
             writer=json.loads((site/'CommunityWriterPrograms/catalog.json').read_text())
             leads=sum((e.get('review') or {}).get('observation') not in ('paused','redirected') for e in writer['entries'])
             for id,count in [('mb-certs',available),('mb-writers',leads)]:
-                if page.locator('#'+id).inner_text().split()[0]!=str(count):error('Inconsistent landing statistic '+id)
+                if page.locator('#'+id).inner_text().split()[0]!=str(count):error(f"Landing statistic {id}: expected {count}, found {page.locator('#'+id).inner_text()}")
             for id in ['mb-certs','mb-skills','mb-writers']:
                 if not re.search(r'\d',page.locator('#'+id).inner_text()):error('Missing landing statistic '+id)
         if page.locator('#memorial-tribute[open]').count():error(name+': unexpected popup')
@@ -138,4 +142,6 @@ if 'Sitemap: '+base+'sitemap.xml' not in (site/'robots.txt').read_text():error('
 (reports/'errors.txt').write_text('\n'.join(sorted(issues))+'\n')
 print(summary)
 print(f'{len(pages)} pages in two themes, {len(external)} external links, {len(issues)} errors, {len(warnings)} review items.')
+for finding in sorted(issues):
+    print('  '+finding.replace('\n',' '))
 sys.exit(bool(issues))
