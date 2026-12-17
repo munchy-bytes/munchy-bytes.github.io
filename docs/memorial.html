@@ -330,10 +330,12 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 .learning-bar label{cursor:pointer;font-size:.84rem;min-height:36px}
 .learning-bar input{margin:0;accent-color:var(--accent);width:16px;height:16px}
 .learning-bar .learning-event-date{font-size:.84rem;color:var(--muted)}
-#learning .learning-album{gap:15px;align-items:stretch}
-#learning #circles-album{grid-template-columns:minmax(0,1.328fr) minmax(0,1.696fr) minmax(0,1.778fr)}
-#learning #wids-album{grid-template-columns:minmax(0,1.328fr) minmax(0,1.696fr) minmax(0,1.778fr)}
-/* Match the workshop card and photo heights without cropping the portrait images. */
+/* Equal-width columns and equal-height rows in both learning galleries. */
+#learning .learning-album{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:15px;align-items:stretch}
+#learning #circles-album figure{display:flex;flex-direction:column}
+#learning #circles-album .memory-link{flex:none;aspect-ratio:16/9;width:100%;background:var(--panel)}
+#learning #circles-album .memory-link img{width:100%;height:100%;object-fit:contain}
+#learning #circles-album figcaption{flex:1}
 #learning #wids-album figure{box-sizing:border-box}
 #learning #wids-album .memory-link{position:relative;isolation:isolate;flex:none;width:100%;height:var(--learning-card-height,clamp(220px,27vw,330px));box-sizing:border-box;background:var(--panel)}
 /* Soft, photo-derived backdrop fills the space around the uncropped portrait. */
@@ -353,7 +355,7 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 #learning #wids-2019{margin-top:32px;padding-top:25px;border-top:1px solid var(--line)}
 #learning .wids-description{margin:0 0 15px;color:var(--muted);font-size:.95rem;line-height:1.7}
 @media(max-width:760px){
-  #learning #circles-album,#learning #wids-album{grid-template-columns:minmax(0,1fr);max-width:500px;margin:auto}
+  #learning .learning-album{grid-template-columns:minmax(0,1fr);max-width:500px;margin:auto}
   #learning #wids-album .memory-link{height:var(--learning-card-height,clamp(240px,74vw,450px))}
   .learning-bar{justify-content:center;flex-direction:column;gap:3px;text-align:center}
   .learning-bar strong{justify-content:center}
@@ -533,15 +535,12 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
    },{threshold:.12});
    document.querySelectorAll('#learning .learning-album figure').forEach(card=>observer.observe(card));
  }
- // Mirror the existing Developer Circles dimensions, including responsive changes.
+ // Match every WiDS card to the tallest workshop card, even in the stacked layout.
  const circleCards=Array.from(document.querySelectorAll('#circles-album figure'));
- const widsCards=Array.from(document.querySelectorAll('#wids-album figure'));
+ const learning=document.getElementById('learning');
  function matchLearningCardHeights(){
-   circleCards.forEach((card,index)=>{
-     const target=widsCards[index];
-     if(!target||!card.clientHeight)return;
-     target.style.setProperty('--learning-card-height',card.clientHeight+'px');
-   });
+   const height=Math.max(0,...circleCards.map(card=>card.clientHeight));
+   if(height)learning.style.setProperty('--learning-card-height',height+'px');
  }
  matchLearningCardHeights();
  if('ResizeObserver' in window){
