@@ -82,6 +82,7 @@
       };
       menu.onclose=()=>trigger.focus();
     }
+    document.getElementById('memorial-tribute-continue')?.remove();
     const story = document.querySelector('#memorial-tribute .memorial-tribute-remembrance a[href="/memorial.html"]');
     if (story) {
       story.classList.add('memorial-story-button');
