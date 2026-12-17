@@ -94,3 +94,14 @@ body header.mb-header{position:relative;top:auto;padding:0;background:var(--mb-p
  #mb-bar nav a{padding-inline:6px;font-size:12px}
 }
 }
+
+/* Match the community landing page tribute across cards and dialogs. */
+.memorial-card .memorial-message a.memorial-story-button,
+#memorial-tribute .memorial-tribute-remembrance a[href="/memorial.html"] {
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:14px;padding:11px 15px;border:1px solid transparent;border-radius:10px;
+  background:#ffad70;color:#34241b;text-decoration:none;
+  font:750 .85rem/1.4 system-ui;letter-spacing:normal;
+}
+:is(.memorial-card,#memorial-tribute) a.memorial-story-button:hover{filter:brightness(1.06)}
+:is(.memorial-card,#memorial-tribute) a.memorial-story-button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
