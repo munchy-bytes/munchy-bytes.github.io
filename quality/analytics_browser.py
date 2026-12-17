@@ -45,6 +45,11 @@ def check(browser, width):
     assert not tag_requests, "Tag loaded before consent"
     assert page.evaluate("window.dataLayer === undefined"), "Analytics queues created before consent"
     assert panel.get_by_role("button", name="Decline").is_visible()
+    rect = panel.bounding_box()
+    assert abs(rect["x"]) < 2 and abs(rect["width"] - width) < 2, "Consent bar must span viewport"
+    assert abs(rect["y"] + rect["height"] - 850) < 2, "Consent bar must sit at viewport bottom"
+    assert rect["height"] < (90 if width > 600 else 145), f"Consent bar too tall: {rect}"
+    assert panel.get_by_role("button", name="Allow").bounding_box()["width"] == panel.get_by_role("button", name="Decline").bounding_box()["width"], "Choices must have equal prominence"
     panel.get_by_role("button", name="Allow").click()
     page.wait_for_function("window.dataLayer?.some(x => x[0] === 'event' && x[1] === 'page_view')")
     page.wait_for_function("document.querySelector('script[src*=googletagmanager]') !== null")

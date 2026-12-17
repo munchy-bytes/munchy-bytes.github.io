@@ -101,9 +101,9 @@
     const panel=document.createElement("section");
     panel.id="mb-analytics-consent";panel.className="mb-analytics-consent";panel.hidden=true;
     panel.setAttribute("aria-label","Optional community analytics");
-    const copy=document.createElement("div");
+    const copy=document.createElement("div");copy.className="mb-analytics-copy";
     const message=document.createElement("p");
-    message.textContent="Allow optional Google Analytics cookies to measure visits across Munchy Bytes community websites? You can change your choice anytime.";
+    message.textContent="Allow Google Analytics cookies to measure visits across Munchy Bytes?";
     const info=document.createElement("a");info.href="https://policies.google.com/technologies/partner-sites";
     info.target="_blank";info.rel="noopener noreferrer";info.textContent="Privacy details ↗";
     copy.append(message,info);
@@ -116,7 +116,10 @@
     const footer=document.querySelector("footer");
     const group=footer?.querySelector(".footer-meta,.footer-bottom,.inline-links,.footer-nav,.mb-links")||footer||document.body;
     group.append(settings);
-    const show=open=>{panel.hidden=!open;settings.setAttribute("aria-expanded",String(open));document.body.classList.toggle("mb-analytics-open",open);};
+    const syncBarSpace=()=>{if(!panel.hidden&&panel.offsetHeight)document.body.style.setProperty("--mb-analytics-height",panel.offsetHeight+"px");};
+    const show=open=>{panel.hidden=!open;settings.setAttribute("aria-expanded",String(open));document.body.classList.toggle("mb-analytics-open",open);if(open)syncBarSpace();};
+    if(typeof ResizeObserver==="function"){const barObserver=new ResizeObserver(syncBarSpace);barObserver.observe(panel);}
+    window.addEventListener("resize",syncBarSpace);
     ui={show,settings};
     allow.addEventListener("click",()=>choose("granted"));
     decline.addEventListener("click",()=>choose("denied"));
