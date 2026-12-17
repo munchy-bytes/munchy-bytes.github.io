@@ -96,6 +96,7 @@ body header.mb-header{position:relative;top:auto;padding:0;background:var(--mb-p
 }
 
 /* Match the community landing page tribute across cards and dialogs. */
+#view .memorial-card .memorial-message a.memorial-story-button,
 .memorial-card .memorial-message a.memorial-story-button,
 #memorial-tribute .memorial-tribute-remembrance a[href="/memorial.html"] {
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
@@ -105,3 +106,21 @@ body header.mb-header{position:relative;top:auto;padding:0;background:var(--mb-p
 }
 :is(.memorial-card,#memorial-tribute) a.memorial-story-button:hover{filter:brightness(1.06)}
 :is(.memorial-card,#memorial-tribute) a.memorial-story-button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+@media screen {
+  body :where(a,button,select,input,textarea,summary,[tabindex]):focus-visible{
+    outline:3px solid var(--accent,currentColor);outline-offset:3px;
+  }
+  #mb-bar :is(button,.mb-flower,label,nav a){min-height:38px}
+  #mb-bar :is(button,.mb-flower,label):focus-within{outline:2px solid var(--accent);outline-offset:2px}
+}
+@media (prefers-reduced-motion:reduce) {
+  html:not([data-motion=on]) *,html:not([data-motion=on]) *::before,html:not([data-motion=on]) *::after,html:not([data-motion=on]){
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important;
+  }
+}
+html[data-motion=off],html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *::after{
+  animation-duration:.01ms!important;animation-iteration-count:1!important;
+  transition-duration:.01ms!important;scroll-behavior:auto!important;
+}
