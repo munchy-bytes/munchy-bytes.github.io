@@ -20,11 +20,58 @@
     }
   } catch {} // Site controls remain usable without persistent storage.
 
+
+  // Reuse each site's controls so existing handlers and preferences stay intact.
+  function arrangeHeader(trigger) {
+    const bar = trigger.closest('.mb-tools').parentElement;
+    const nav = bar.querySelector('nav');
+    const color = bar.querySelector('#mb-color,#theme-toggle,#tribute-theme,button#theme');
+    const system = bar.querySelector('#mb-system,#theme-system,#tribute-theme-system');
+    const motion = bar.querySelector('select[id*=motion]');
+    if (!nav || !color || !system || !motion) return;
+    const controls = document.createElement('div');
+    controls.className='mb-settings';
+    const flower = bar.querySelector('.memorial-nav,.memorial-link') || document.createElement('a');
+    if (!flower.parentNode) {
+      flower.href='#main';
+      flower.setAttribute('aria-current','page');
+    }
+    flower.title='Remembering Ahmad';
+    flower.setAttribute('aria-label',flower.title);
+    flower.classList.add('mb-flower');
+    flower.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12M5 4q7 8 14 0v3a7 7 0 0 1-14 0ZM9 7l3-5 3 5M12 21Q4 21 3 15q7 0 9 6M12 21q8 0 9-6-7 0-9 6"/></svg>';
+    color.classList.add('mb-mode');
+    system.classList.add('mb-auto');
+    system.title='Use system theme';
+    system.setAttribute('aria-label',system.title);
+    const label = document.createElement('label');
+    label.htmlFor=motion.id;
+    label.append('Motion',motion);
+    controls.append(flower,color,system,label);
+    bar.prepend(trigger);
+    bar.querySelectorAll('.mb-tools,.tribute-settings,.theme-controls,.theme-switch,label').forEach(el=>{
+      const preference=el.querySelector('select#theme');
+      if(preference) { preference.hidden=true; controls.append(preference); }
+      el.remove();
+    });
+    for (const link of nav.querySelectorAll('a')) {
+      link.querySelectorAll('svg,img').forEach(icon=>icon.remove());
+      if (link.textContent.includes('↗')) link.textContent=link.textContent.replace('↗','').trim();
+    }
+    const compact = matchMedia("(max-width: 1260px)");
+    const placeSettings = () => compact.matches ? nav.before(controls) : nav.after(controls);
+    placeSettings();
+    compact.addEventListener("change",placeSettings);
+    bar.id='mb-bar';
+    bar.closest('header').classList.add('mb-header');
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const menu = document.querySelector('#mb-explore');
     const trigger = document.querySelector('#mb-open');
     if (menu && trigger && menu.showModal) {
       trigger.hidden=false;
+      arrangeHeader(trigger);
       trigger.onclick=()=>menu.showModal();
       menu.querySelector('button').onclick=()=>menu.close();
       menu.onclick=e=>{
