@@ -1,0 +1,48 @@
+:root{--mb-paper:var(--panel,var(--paper,#fff));--mb-type:var(--ink,var(--text,#262323))}
+body .mb-button{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--mb-paper);color:var(--mb-type);padding:0;cursor:pointer;font:600 17px/1 system-ui}
+body .mb-button[hidden]{display:none}
+body .mb-button:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--accent);border-color:var(--accent)}
+#mb-open{margin-inline-start:0}
+#mb-explore{box-sizing:border-box;margin:auto;padding:clamp(16px,4vw,28px);width:min(570px,94vw);max-height:90dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;background:var(--mb-paper);color:var(--mb-type);box-shadow:0 18px 70px #100c0830;font:15px/1.45 system-ui}
+#mb-explore::backdrop{background:#12121488}
+#mb-explore .mb-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+#mb-title{font:700 1.15rem/1.25 system-ui;margin:0;letter-spacing:-.02em}
+.mb-destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#mb-explore a,.mb-next a{display:flex;flex-direction:column;align-items:start;justify-content:center;padding:14px;gap:5px;background:var(--bg);color:var(--mb-type);border:1px solid var(--line);border-radius:12px;text-decoration:none;line-height:1.4}
+#mb-explore a:is(:hover,:focus-visible),.mb-next a:is(:hover,:focus-visible){border-color:var(--accent)}
+#mb-explore small,.mb-next small{color:var(--muted);font-size:.8rem}
+#mb-explore svg,.mb-next b{color:var(--accent)}
+body .mb-next{width:min(1040px,calc(100% - 40px));margin:32px auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;font:15px/1.5 system-ui}
+.mb-next a{background:var(--mb-paper);padding:18px 22px}
+body .mb-links{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;padding:16px 20px;border-top:1px solid var(--line);font:600 .8rem/1.5 system-ui}
+body .mb-links a{color:var(--muted);text-decoration:none}
+body .mb-links a:hover{color:var(--accent);text-decoration:underline}
+body .mb-links a:last-child{color:var(--accent)}
+.mb-tools{display:inline-flex;align-items:center;gap:5px;flex:none}
+@media(max-width:540px){body .mb-next,.mb-destinations{grid-template-columns:1fr}#mb-explore a{display:grid;grid-template-columns:24px 1fr;gap:1px 10px;padding:10px}#mb-explore a svg{grid-row:1/3;align-self:center}#mb-explore small{grid-column:2}}
+#discover{margin:38px 0 10px;scroll-margin-top:100px}
+#discover .mb-intro{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:18px}
+#discover h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;letter-spacing:-.04em;margin:0}
+.mb-intro a,.mb-plan{font-size:.87rem}
+.mb-paths,.mb-feed{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mb-paths a{border-radius:15px;background:var(--soft);color:var(--ink);padding:18px 20px;display:grid;gap:4px;text-decoration:none}
+.mb-paths a:first-child{background:var(--green-soft)}
+.mb-paths a:last-child{background:color-mix(in srgb,var(--panel),#9682d3 18%)}
+.mb-paths a:hover strong{text-decoration:underline;text-underline-offset:4px}
+.mb-paths small,.mb-paths span,.mb-feed time{font-size:.8rem;color:var(--muted)}
+.mb-paths strong{font-size:1.08rem}
+.mb-feed{grid-template-columns:1fr 1fr;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px;gap:28px}
+.mb-feed h3{font-size:1rem;margin:0 0 8px}
+.mb-feed a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:.86rem;line-height:1.5;border-top:1px solid var(--line);padding:9px 0;text-decoration:none}
+.mb-feed a:hover{text-decoration:underline}
+.mb-feed time{flex:none}
+.mb-plan{margin-top:14px;color:var(--muted)}
+.mb-plan summary{cursor:pointer;font-weight:600}
+@media(max-width:710px){.mb-paths,.mb-feed{grid-template-columns:1fr}.mb-paths a{padding:13px 16px}.mb-feed a{flex-wrap:wrap;gap:4px 10px}}
+@media(max-width:740px){
+  .site-header .header-inner,.site-header .shell.top,header .wrap.nav{gap:10px;flex-wrap:wrap}
+  body .mb-tools{max-width:100%;flex-wrap:wrap}
+  body .mb-button{width:34px;height:34px}
+  body .mb-links{font-size:.78rem}
+}
+@media print{.mb-tools,.mb-links,.mb-next{display:none!important}}
