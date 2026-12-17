@@ -192,13 +192,16 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 @media(max-width:640px){.footer-inner.memorial-footer-row{grid-template-columns:minmax(0,1fr) auto;gap:12px}.memorial-footer-row>.inline-links{grid-column:1/-1;justify-self:center;justify-content:center}.memorial-footer-signature{gap:9px}.signature-thread{width:16px}.signature-avatar{width:58px;height:58px}}
 @media(max-width:360px){.signature-thread{display:none}.memorial-footer-row>.brand small{font-size:.65rem}}
 
-/* Graph Theory workshop: keep the original photo album beside the portrait clip. */
-.graph-workshop-media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22%);align-items:start;gap:14px}
-.graph-workshop-media .workshop-photo-grid{min-width:0}
-.graph-workshop-video{min-width:0;margin:0}
-.graph-workshop-video .conference-video{aspect-ratio:480/854}
-.graph-workshop-video figcaption{color:var(--muted);font-size:.78rem;line-height:1.45;margin-top:8px;text-align:center}
-@media(max-width:900px){.graph-workshop-media{grid-template-columns:1fr;gap:18px}.graph-workshop-video{width:min(100%,270px);justify-self:center}}
+/* Graph Theory workshop: align photo mosaic and portrait video. */
+.graph-workshop-media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15%);align-items:stretch;gap:10px;padding-bottom:34px}
+.graph-workshop-media .workshop-photo-grid{min-width:0;grid-template-rows:repeat(2,minmax(0,1fr));align-items:stretch}
+.graph-workshop-media .workshop-photo-grid .memory-frame.group .memory-link{height:100%;aspect-ratio:auto}
+.graph-workshop-media .workshop-photo-grid .memory-frame.group img{height:100%;object-fit:contain}
+.graph-workshop-video{min-width:0;min-height:0;margin:0;position:relative}
+.graph-workshop-video .conference-video{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border:1px solid var(--line);border-radius:8px;padding:4px;background:var(--panel);object-fit:contain}
+.graph-workshop-video figcaption{position:absolute;top:100%;left:0;right:0;color:var(--muted);font-size:.72rem;line-height:1.35;margin-top:6px;text-align:center}
+@media(max-width:900px){.graph-workshop-media{grid-template-columns:1fr;gap:12px;padding-bottom:0}.graph-workshop-video{width:min(100%,270px);justify-self:center}.graph-workshop-video .conference-video{position:static;height:auto;aspect-ratio:480/854}.graph-workshop-video figcaption{position:static}}
+@media(max-width:660px){.graph-workshop-media .workshop-photo-grid{grid-template-rows:auto}.graph-workshop-media .workshop-photo-grid .memory-frame.group .memory-link{height:auto}.graph-workshop-media .workshop-photo-grid .memory-frame.group img{height:auto}}
 /* MENACOMM 2025: a dedication in Ahmad's memory. */
 .conference-tribute{display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,1.55fr);align-items:center;gap:clamp(18px,3vw,36px);max-width:1010px;margin:auto;padding:clamp(16px,3vw,30px);border:1px solid var(--tribute-line);border-radius:18px;background:var(--tribute-cream)}
 .conference-copy{min-width:0;color:var(--tribute-ink)}
