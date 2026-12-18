@@ -10,3 +10,9 @@ All public community pages load `/community/analytics.js?v=1` and `/community/an
 - Verify Realtime/DebugView after GitHub Pages deploys: test fresh profile, decline, allow, navigation to each project, and revoke. Existing analytics history is retained; new community-scoped cookies may create new client identifiers. Confirm the public certification visitor-metrics endpoint's report filter if project-only statistics are desired.
 
 Run `node --test tests/community-analytics.test.cjs` for offline consent and event behavior tests.
+
+## Footer reports
+
+The homepage displays the property report for the community host. Project pages require their exact reports key (the repository name), never the property fallback. The memorial has no public counters. Counts are GA4 totalUsers, screenPageViews and distinct known country codes. One person can visit several projects. Never sum project user counts. Profile Compass hash navigation does not generate additional page views.
+
+The read-only Apps Script endpoint returns version 2 with a reports object containing community, FreeDevCertifications, CommunityWriterPrograms and ProfileCompass. Per-report fields are visitors, page_views, countries, start_date, first_view, through and updated_at. Each daily refresh preserves the last successful report independently. The legacy endpoint is supported only on the homepage. Never expose credentials or per-user data. Deploy new versions to the existing URL.
