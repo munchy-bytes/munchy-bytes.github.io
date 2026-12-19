@@ -176,12 +176,13 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 .usal-gap-figure img{display:block;width:100%;height:auto;object-fit:contain}
 .usal-gap-figure .memory-link:focus-visible{outline:2px solid var(--tribute-accent);outline-offset:3px}
 @media(max-width:620px){.usal-teaching-gap{grid-template-columns:minmax(0,1fr)}.usal-gap-figure{width:min(100%,300px);justify-self:center}}
-.usal-remembrance{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:22px 0 0;padding:clamp(16px,3vw,24px);border:1px solid var(--tribute-line);border-radius:12px;background:var(--tribute-cream)}
-.usal-remembrance>div{flex:1 1 260px;min-width:0}.usal-remembrance h3{font-family:var(--tribute-serif);font-weight:400;font-size:1.3rem;margin:0 0 5px;color:var(--ink)}.usal-remembrance p{font-size:.88rem;color:var(--muted);margin:0;line-height:1.6}
-.usal-remembrance>.usal-remembrance-info{display:flex;align-items:center;gap:clamp(12px,2vw,18px);flex:1 1 350px;min-width:0;text-align:left}
+.usal-remembrance{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(16px,3vw,30px);margin:22px 0 0;padding:clamp(16px,3vw,24px);border:1px solid var(--tribute-line);border-radius:12px;background:var(--tribute-cream)}
+.usal-remembrance h3{font-family:var(--tribute-serif);font-weight:400;font-size:1.3rem;margin:0 0 5px;color:var(--ink)}.usal-remembrance p{font-size:.88rem;color:var(--muted);margin:0;line-height:1.6}
+.usal-remembrance>.usal-remembrance-info{display:flex;align-items:center;gap:clamp(12px,2vw,18px);min-width:0;text-align:left}
 .usal-remembrance-logo{display:block;flex:0 0 auto;width:clamp(60px,7vw,84px);height:clamp(60px,7vw,84px);object-fit:contain;border-radius:50%;background:#fff;border:1px solid var(--tribute-line)}
 .usal-remembrance-copy{min-width:0}
-.usal-remembrance-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.usal-remembrance-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px;min-width:0}
+@media(max-width:720px){.usal-remembrance{grid-template-columns:minmax(0,1fr);gap:14px}.usal-remembrance-actions{justify-content:flex-start}}
 .usal-remembrance-link{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid var(--tribute-line);border-radius:8px;background:var(--panel);color:var(--tribute-accent);font-weight:650;font-size:.85rem;text-decoration:none}.usal-remembrance-link:hover{border-color:var(--tribute-accent)}.usal-remembrance-link:focus-visible{outline:2px solid var(--tribute-accent);outline-offset:3px}
 .workshop-details{min-width:0}.workshop-details .workshop-meta,.workshop-details h3,.workshop-details .workshop-intro{text-align:left}
 .workshop-details h3{font-size:1.13rem;color:var(--ink);margin:4px 0 5px}
