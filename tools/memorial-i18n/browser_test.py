@@ -68,6 +68,7 @@ try:
                     expect(page.locator("#menacomm-translation summary")).to_have_text("اقرأ ترجمة المنشور")
                     expect(page.locator("#research")).to_contain_text("كود المصدر")
                     expect(page.locator("#cv-translation")).to_contain_text("عشر سنوات من الخبرة")
+                    expect(page.locator("#cv-translation .cv-proverb")).to_contain_text("العلم كنز يرافق صاحبه أينما ذهب")
                     expect(page.locator("#journey-cv img")).to_have_attribute("src", "/FreeDevCertifications/assets/ahmad-traboulsi-cv-preview.png")
                     expect(page.locator(".conference-post img")).to_have_attribute("src", "assets/memorial/menacomm-hadi-tribute.jpg")
                 else:

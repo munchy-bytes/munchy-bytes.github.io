@@ -124,7 +124,10 @@ def build():
         quote='<blockquote>'+paras+'</blockquote>'
         if collapsible:
             return '<details class="archived-translation" id="menacomm-translation" lang="ar" dir="rtl"><summary>'+title+'</summary>'+quote+'</details>'
-        return '<div class="archived-translation" id="cv-translation" lang="ar" dir="rtl"><h4>'+title+'</h4>'+quote+'</div>'
+        proverb=''
+        if item.get('proverb'):
+            proverb='<blockquote class="cv-proverb"><p>«'+html.escape(item['proverb'])+'»</p><cite>'+html.escape(item['proverb_attribution'])+'</cite></blockquote>'
+        return '<div class="archived-translation" id="cv-translation" lang="ar" dir="rtl"><h4>'+title+'</h4>'+proverb+quote+'</div>' 
     cv_end='</figure>\n</div></section>\n<script>(function(){\n var documentPreview'
     assert result.count(cv_end)==1
     result=result.replace(cv_end,'</figure>'+archived_block('cv')+'\n</div></section>\n<script>(function(){\n var documentPreview',1)
