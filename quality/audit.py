@@ -60,6 +60,12 @@ def check_page(page,file,theme):
             expected='English' if name.startswith('ar/') else 'عربي'
             if switch.count()!=1 or switch.inner_text().strip()!=expected:
                 error(name+': incorrect destination-language button')
+            elif not switch.evaluate("""el=>{const s=getComputedStyle(el);return s.borderTopStyle==='solid' && s.borderTopWidth==='1px' && s.height==='38px'}"""):
+                error(name+': missing language-button border or wrong control height')
+            if name.startswith('ar/'):
+                gap=page.locator('#mb-bar').evaluate("el=>el.getBoundingClientRect().right-el.querySelector('#mb-open').getBoundingClientRect().right")
+                if gap>25:error(name+': excessive right-side header gutter')
+
 
         if name=='ar/memorial.html':
             page.wait_for_selector('#words-grid .words-card footer',state='attached')

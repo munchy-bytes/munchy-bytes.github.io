@@ -69,3 +69,7 @@ html[lang="ar"] #words #words-grid .words-card footer{direction:rtl;text-align:r
 html[lang="ar"] #words .words-attribution,
 html[lang="ar"] #words .words-attribution :is(strong,small,.words-source){text-align:right}
 html[lang="ar"] #words .words-name-row,html[lang="ar"] #words .words-source{direction:rtl;justify-content:flex-start}
+
+/* The memorial has no GitHub star ribbon, so do not reserve its empty
+   desktop gutter beside the rightmost RTL navigator button. */
+@media(min-width:1001px){html[lang="ar"] #mb-bar{padding-inline:24px}}

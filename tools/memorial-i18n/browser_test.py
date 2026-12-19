@@ -31,6 +31,13 @@ try:
                 page.evaluate("document.fonts.ready")
                 switch = page.locator("#memorial-language-switch")
                 expect(switch).to_have_text("English" if lang == "ar" else "عربي")
+                expect(switch).to_have_css("border-top-width","1px")
+                expect(switch).to_have_css("border-top-style","solid")
+                expect(switch).to_have_css("height","38px")
+                if lang == "ar":
+                    gap=page.locator("#mb-bar").evaluate("el=>el.getBoundingClientRect().right-el.querySelector('#mb-open').getBoundingClientRect().right")
+                    assert gap <= 25, f"Unexpected RTL header gutter: {gap}"
+
                 expect(page.locator("#mb-bar .mb-settings #memorial-language-switch")).to_have_count(1)
                 if lang == "ar":
                     expect(page.locator("#mb-bar nav")).to_have_css("justify-content", "flex-start")
