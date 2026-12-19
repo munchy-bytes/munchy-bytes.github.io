@@ -63,3 +63,9 @@ html[lang="ar"] #mb-bar .mb-settings{justify-self:start;justify-content:flex-sta
 html[lang="ar"] #cv-translation .cv-proverb{text-align:center;margin:0 0 16px;padding:12px 6px;border-block-end:1px solid var(--tribute-line);color:var(--tribute-accent);font-weight:700}
 html[lang="ar"] #cv-translation .cv-proverb p{margin:0}
 html[lang="ar"] #cv-translation .cv-proverb cite{font-size:.78rem;font-style:normal;font-weight:400;color:var(--muted)}
+
+/* Author metadata follows the page language, independently of the original quote. */
+html[lang="ar"] #words #words-grid .words-card footer{direction:rtl;text-align:right;font-family:"Noto Kufi Arabic",Tahoma,Arial,sans-serif}
+html[lang="ar"] #words .words-attribution,
+html[lang="ar"] #words .words-attribution :is(strong,small,.words-source){text-align:right}
+html[lang="ar"] #words .words-name-row,html[lang="ar"] #words .words-source{direction:rtl;justify-content:flex-start}

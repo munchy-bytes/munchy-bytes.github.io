@@ -51,6 +51,15 @@ try:
                     for brand in page.locator(".site-header .brand, .footer-inner .brand").all():
                         assert brand.evaluate("el=>el.querySelector('img').getBoundingClientRect().left >= el.querySelector('strong').getBoundingClientRect().right")
                     expect(page.locator("#words-grid .words-card footer strong").filter(has_text="علي حامض")).to_have_count(1)
+                    for footer in page.locator("#words-grid .words-card footer").all():
+                        expect(footer).to_have_attribute("dir","rtl")
+                        expect(footer.locator(".words-attribution")).to_have_css("text-align","right")
+                        for detail in footer.locator("strong, small, .words-source").all():
+                            expect(detail).to_have_css("text-align","right")
+                    zahraa = page.locator("#words-grid .words-card").filter(has=page.locator("footer strong", has_text="زهراء سويدان"))
+                    expect(zahraa).to_have_count(1)
+                    expect(zahraa.locator("blockquote")).to_have_css("text-align","left")
+
                     page.locator("#research").screenshot(path=OUT / f"ar-{width}-research.png", animations="disabled")
                 if lang == "ar":
                     # Font is real and loaded from the local preview, not a fallback.

@@ -55,6 +55,17 @@ def check_page(page,file,theme):
     page.goto(url,wait_until='networkidle')
     page.add_script_tag(path=os.environ.get('AXE','node_modules/axe-core/axe.min.js'))
     if theme=='light':
+
+        if name=='ar/memorial.html':
+            page.wait_for_selector('#words-grid .words-card footer',state='attached')
+            alignment=page.locator('#words-grid .words-card footer').evaluate_all("""els=>els.map(footer=>({
+                author:footer.querySelector('strong')?.textContent,
+                direction:getComputedStyle(footer).direction,
+                details:[...footer.querySelectorAll('.words-attribution,strong,small,.words-source')].map(el=>getComputedStyle(el).textAlign)
+            }))""")
+            for item in alignment:
+                if item['direction']!='rtl' or any(value!='right' for value in item['details']):
+                    error(f"{name}: testimonial attribution not right-aligned: {item['author']}")
         anchors[file].update(page.locator('[id]').evaluate_all('els=>els.map(e=>e.id)'))
         for target in page.locator('a[href],img[src],script[src],link[href],video[poster],source[src]').evaluate_all('els=>els.map(e=>e.href||e.src||e.poster).filter(u=>typeof u==="string"&&!u.startsWith("data:"))'):
             link(target,name)
