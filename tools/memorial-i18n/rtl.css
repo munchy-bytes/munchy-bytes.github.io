@@ -1,0 +1,36 @@
+/* Arabic-only layout adjustments; media itself is never mirrored. */
+html[lang="ar"]{font-family:Tahoma,Arial,sans-serif}
+html[lang="ar"] .tribute{--tribute-serif:Tahoma,Arial,sans-serif;line-height:1.85}
+html[lang="ar"] .tribute h1,html[lang="ar"] .tribute h2,html[lang="ar"] .tribute h3{letter-spacing:normal;line-height:1.5}
+html[lang="ar"] .tribute h1{font-size:clamp(2.6rem,5vw,4.4rem)}
+html[lang="ar"] .hero-words .eyebrow{letter-spacing:normal}
+html[lang="ar"] .hero-words blockquote{font-style:normal;line-height:1.85}
+html[lang="ar"] .hero-dates,html[lang="ar"] .road-date,html[lang="ar"] .publication-title,html[lang="ar"] .flair-code textarea{direction:ltr;unicode-bidi:isolate}
+html[lang="ar"] .roadmap{padding-left:0;padding-right:25px}
+html[lang="ar"] .roadmap:before{left:auto;right:6px}
+html[lang="ar"] .milestone:before{left:auto;right:-23px}
+html[lang="ar"] .road-title{border-left:0;border-right:1px solid var(--line);padding-left:0;padding-right:12px}
+html[lang="ar"] .workshop-details .workshop-meta,html[lang="ar"] .workshop-details h3,html[lang="ar"] .workshop-details .workshop-intro,html[lang="ar"] .achievement-info,html[lang="ar"] .encouragement,html[lang="ar"] .usal-teaching-gap,html[lang="ar"] .usal-remembrance-info,html[lang="ar"] .legacy-copy{text-align:start}
+html[lang="ar"] .legacy-motif{margin-right:0;margin-left:clamp(25px,5vw,54px)}
+html[lang="ar"] .legacy h2,html[lang="ar"] .legacy .remembrance{font-style:normal}
+html[lang="ar"] .tribute-progress span{transform-origin:right}
+html[lang="ar"] #words .words-card blockquote[dir="rtl"]{text-align:start;line-height:1.95}
+html[lang="ar"] #words .words-card blockquote[dir="ltr"]{text-align:left}
+html[lang="ar"] #words .words-avatar svg{flex:none}
+html[lang="ar"] .publication-logo-entry h3{text-align:left;direction:ltr;unicode-bidi:isolate}
+html[lang="ar"] .publication-logo-entry .publication-authors{text-align:left;direction:ltr;unicode-bidi:isolate}
+html[lang="ar"] .words-original{display:block;margin:0 0 12px;padding:8px 12px;border:1px solid var(--tribute-line);border-radius:8px;background:var(--panel);color:var(--tribute-accent);font:inherit;font-size:.85rem;font-weight:650;cursor:pointer}
+html[lang="ar"] .words-translation-note{display:block;font-size:.75rem;color:var(--muted);margin-bottom:8px}
+html[lang="ar"] #memorial-video-dialog video{direction:ltr}
+html[lang="ar"] .memorial-lightbox-controls{direction:ltr}
+html[lang="ar"] .site-header .brand,html[lang="ar"] .footer-inner .brand{direction:ltr;text-align:left}
+html[lang="ar"] .mb-settings label{white-space:nowrap}
+@media(max-width:660px){
+ html[lang="ar"] .roadmap{padding-right:21px}
+ html[lang="ar"] .roadmap:before{right:4px}
+ html[lang="ar"] .milestone:before{right:-21px}
+ html[lang="ar"] .road-title{padding-right:8px}
+ html[lang="ar"] .legacy .legacy-motif{margin-right:0;margin-left:clamp(20px,4vw,32px)}
+}
+html[lang="ar"] body{font-family:Tahoma,Arial,sans-serif}
+html[lang="ar"] #words .words-slide-arrow svg{transform:scaleX(-1)}

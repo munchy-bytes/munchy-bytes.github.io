@@ -1,0 +1,32 @@
+name: Arabic memorial review (no deployment)
+on:
+  push:
+    branches: [feature/arabic-memorial]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check generated page
+        run: python tools/memorial-i18n/generate.py --check
+      - name: Install browser test
+        run: pip install playwright==1.51.0
+      - name: Check responsive layouts and interactions
+        run: CHROME="$(command -v google-chrome)" python tools/memorial-i18n/browser_test.py
+      - name: Upload screenshots for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arabic-memorial-review-screenshots
+          path: review/
+      - name: Upload local preview (no deployment)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arabic-memorial-local-preview
+          path: docs/
