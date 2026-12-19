@@ -136,6 +136,12 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 .achievement-info .achievement-credit{font-weight:650;color:var(--ink)}
 .achievement-info .achievement-source{margin-top:auto!important;padding-top:6px}
 .achievement-info .source-link{color:var(--tribute-accent)}
+.achievement-grid:has(.achievement-post[open]){align-items:start}
+.achievement-post{margin-top:8px;border-top:1px solid var(--tribute-line);padding-top:10px}
+.achievement-post summary{cursor:pointer;color:var(--tribute-accent);font-weight:650;font-size:.86rem;line-height:1.5}
+.achievement-post summary:focus-visible{outline:2px solid var(--tribute-accent);outline-offset:4px;border-radius:3px}
+.achievement-post-body{display:grid;gap:10px;margin-top:11px}
+.achievement-post-body p{color:var(--ink);font-size:.85rem;line-height:1.65}
 @media(max-width:760px){.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:510px){.achievement-grid{grid-template-columns:minmax(0,1fr)}.achievement-preview{aspect-ratio:5/4}}
 .usal-remembrance{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:22px 0 0;padding:clamp(16px,3vw,24px);border:1px solid var(--tribute-line);border-radius:12px;background:var(--tribute-cream)}
@@ -415,11 +421,28 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 /* A manual memory carousel, using the memorial palette and the About Me navigation pattern. */
 #words .words-collection-head{gap:12px}
 #words .words-collection-head::after{order:1}
-#words .words-slide-count{order:2;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+#words .words-slide-count{order:2;font-size:.91rem;color:var(--tribute-accent);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+#words .words-directory{margin:0 0 14px;text-align:right}
+#words .words-directory summary{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--tribute-line);border-radius:8px;padding:9px 13px;background:var(--tribute-cream);color:var(--tribute-accent);font-size:.85rem;font-weight:700;cursor:pointer;list-style:none}
+#words .words-directory summary::-webkit-details-marker{display:none}
+#words .words-directory summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 1px 3px 2px}
+#words .words-directory[open] summary::after{transform:rotate(225deg);margin:4px 1px 0 2px}
+#words .words-directory-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px;padding:12px;margin-top:8px;border:1px solid var(--tribute-line);border-radius:12px;background:var(--panel);text-align:left}
+#words .words-directory-list button{border:1px solid transparent;background:transparent;color:var(--ink);padding:9px 10px;border-radius:8px;font:inherit;font-size:.86rem;cursor:pointer;overflow-wrap:anywhere;text-align:start}
+#words .words-directory-list button:hover,#words .words-directory-list button[aria-current="true"]{background:var(--tribute-cream);color:var(--tribute-accent);border-color:var(--tribute-line)}
+#words .words-directory summary:focus-visible,#words .words-directory-list button:focus-visible,#words .words-next-footer:focus-visible{outline:2px solid var(--tribute-accent);outline-offset:3px}
+#words .words-bottom-nav{display:flex;justify-content:flex-end;margin-top:14px}
+#words .words-next-footer{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--tribute-accent);border-radius:9px;background:var(--tribute-cream);color:var(--tribute-accent);font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}
+#words .words-next-footer:hover{background:var(--panel)}
 #words .words-carousel{max-width:880px;min-width:0;margin-inline:auto;position:relative}
-#words .words-carousel-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center;margin-bottom:14px}
+#words .words-carousel-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"prev names next";gap:12px;align-items:center;margin-bottom:14px}
+#words #words-prev{grid-area:prev}
+#words #words-next{grid-area:next}
+#words .words-slide-tabs{grid-area:names}
 #words .words-carousel [hidden],#words .words-slide-count[hidden]{display:none!important}
-#words .words-slide-arrow{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--tribute-line);border-radius:50%;background:var(--panel);color:var(--tribute-accent);cursor:pointer;padding:0}
+#words .words-slide-arrow{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--tribute-line);border-radius:9px;background:var(--panel);color:var(--tribute-accent);cursor:pointer;padding:8px 10px;font:inherit;font-weight:700;font-size:.8rem;white-space:nowrap}
+#words #words-next{background:var(--tribute-cream);border-color:var(--tribute-accent)}
+#words .words-slide-arrow svg{flex:none}
 #words .words-slide-arrow:hover{border-color:var(--tribute-accent);background:var(--tribute-cream)}
 #words .words-slide-tabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:5px 10px;min-width:0}
 #words .words-slide-tab{display:grid;justify-items:center;align-content:center;gap:6px;min-width:0;min-height:44px;padding:5px 8px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.82rem;line-height:1.35;text-align:center;cursor:pointer;overflow-wrap:anywhere}
@@ -450,7 +473,9 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 :root[data-motion="on"] #words .words-card.words-slide-enter{animation:words-slide-enter .34s ease-out}
 @keyframes words-slide-enter{from{opacity:.45;transform:translateX(var(--words-slide-offset,8px))}to{opacity:1;transform:translateX(0)}}
 @media(max-width:560px){
- #words .words-carousel-nav{grid-template-columns:44px minmax(0,1fr) 44px;gap:5px}
+ #words .words-carousel-nav{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"names names" "prev next";gap:9px}
+ #words .words-directory{text-align:center}
+ #words .words-directory-list{grid-template-columns:repeat(2,minmax(0,1fr))}
  #words .words-slide-tabs{gap:3px 5px}
  #words .words-slide-tab{font-size:.73rem;padding:5px 3px}
  #words #words-grid .words-card{padding:20px;gap:14px}
@@ -521,15 +546,15 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 <div class="achievement-grid">
 <article class="achievement-card">
 <a class="memory-link achievement-preview" href="assets/memorial/student-project-zahraa-swaidan.jpg" aria-label="Enlarge screenshot from Zahraa Swaidan’s LinkedIn post" data-caption="Zahraa Swaidan · June 6, 2024" data-show-caption="true"><img src="assets/memorial/student-project-zahraa-swaidan.jpg" alt="Screenshot from Zahraa Swaidan’s LinkedIn post about MathletiX, acknowledging Dr. Ahmad Traboulsi’s guidance" loading="lazy" decoding="async"></a>
-<div class="achievement-info"><h4>MathletiX</h4><p>First website project</p><p class="achievement-credit">Zahraa Swaidan with Zahraa Zalzali and Fatima Fadlallah</p><p class="achievement-source"><time datetime="2024-06-06">June 6, 2024</time> · Source: <a class="source-link" href="https://www.linkedin.com/posts/zahraaswaidan_webabrdevelopment-website-softwareabrengineering-ugcPost-7204428931775533058-L94K/" target="_blank" rel="noopener noreferrer">LinkedIn post ↗</a></p></div>
+<div class="achievement-info"><h4>MathletiX</h4><p>First website project</p><p class="achievement-credit">Zahraa Swaidan with Zahraa Zalzali and Fatima Fadlallah</p><p class="achievement-source"><time datetime="2024-06-06">June 6, 2024</time> · Source: <a class="source-link" href="https://www.linkedin.com/posts/zahraaswaidan_webabrdevelopment-website-softwareabrengineering-ugcPost-7204428931775533058-L94K/" target="_blank" rel="noopener noreferrer">LinkedIn post ↗</a></p><details class="achievement-post"><summary>Read post summary</summary><div class="achievement-post-body"><p>Zahraa celebrated completing her team's first website with full marks. She credited teammates Zahraa Zalzali and Fatima Fadlallah, and thanked Dr. Ahmad Traboulsi for his encouragement and constructive course feedback.</p><p>She attributed the achievement to the team's commitment and effort, also expressing appreciation for the friends who supported them. The original post shows the MathletiX mathematics-learning site and mentions front-end and back-end web development, HTML, CSS, JavaScript, MySQL and Flask.</p></div></details></div>
 </article>
 <article class="achievement-card">
 <a class="memory-link achievement-preview" href="assets/memorial/student-project-hassan-shahrour.jpg" aria-label="Enlarge screenshot from Hassan Shahrour’s LinkedIn post" data-caption="Hassan Shahrour · June 8, 2024" data-show-caption="true"><img src="assets/memorial/student-project-hassan-shahrour.jpg" alt="Screenshot from Hassan Shahrour’s LinkedIn post about Social media platform, acknowledging Dr. Ahmad Traboulsi’s guidance" loading="lazy" decoding="async"></a>
-<div class="achievement-info"><h4>Social media platform</h4><p>First web development project</p><p class="achievement-credit">Hassan Shahrour with Dana Khalil and Zeinab Mansour</p><p class="achievement-source"><time datetime="2024-06-08">June 8, 2024</time> · Source: <a class="source-link" href="https://www.linkedin.com/posts/hassan-shahrour-88347927b_thrilled-to-share-our-very-first-web-project-ugcPost-7205185244679843840-mDMN/" target="_blank" rel="noopener noreferrer">LinkedIn post ↗</a></p></div>
+<div class="achievement-info"><h4>Social media platform</h4><p>First web development project</p><p class="achievement-credit">Hassan Shahrour with Dana Khalil and Zeinab Mansour</p><p class="achievement-source"><time datetime="2024-06-08">June 8, 2024</time> · Source: <a class="source-link" href="https://www.linkedin.com/posts/hassan-shahrour-88347927b_thrilled-to-share-our-very-first-web-project-ugcPost-7205185244679843840-mDMN/" target="_blank" rel="noopener noreferrer">LinkedIn post ↗</a></p><details class="achievement-post"><summary>Read post summary</summary><div class="achievement-post-body"><p>Hassan celebrated his first web project: a social networking application created alongside Dana Khalil and Zeinab Mansour. He described the experience as demanding but worthwhile, from developing initial ideas to spending long evenings programming together.</p><p>He expressed pride in their teamwork and thanked Dr. Ahmad Traboulsi for his support and technical guidance throughout the semester. The original post includes a video demonstration of the platform.</p></div></details></div>
 </article>
 <article class="achievement-card">
 <a class="memory-link achievement-preview" href="assets/memorial/student-project-hadi-soufan.jpg" aria-label="Enlarge screenshot from Hadi Soufan’s LinkedIn post" data-caption="Hadi Soufan · June 26, 2024" data-show-caption="true"><img src="assets/memorial/student-project-hadi-soufan.jpg" alt="Screenshot from Hadi Soufan’s LinkedIn post about Patient Management System, acknowledging Dr. Ahmad Traboulsi’s guidance" loading="lazy" decoding="async"></a>
-<div class="achievement-info"><h4>Patient Management System</h4><p>Final year project</p><p class="achievement-credit">Hadi Soufan</p><p class="achievement-source"><time datetime="2024-06-26">June 26, 2024</time> · Source: <a class="source-link" href="https://www.linkedin.com/posts/hadi-soufan-b6011919a_reactjs-dotnet-postgresql-ugcPost-7211790832239071233-SsgG/" target="_blank" rel="noopener noreferrer">LinkedIn post ↗</a></p></div>
+<div class="achievement-info"><h4>Patient Management System</h4><p>Final year project</p><p class="achievement-credit">Hadi Soufan</p><p class="achievement-source"><time datetime="2024-06-26">June 26, 2024</time> · Source: <a class="source-link" href="https://www.linkedin.com/posts/hadi-soufan-b6011919a_reactjs-dotnet-postgresql-ugcPost-7211790832239071233-SsgG/" target="_blank" rel="noopener noreferrer">LinkedIn post ↗</a></p><details class="achievement-post"><summary>Read post summary</summary><div class="achievement-post-body"><p>Hadi celebrated presenting his final year project to a panel of ten doctors, receiving encouraging feedback and an A. The system was designed to simplify patient administration, make workflows more efficient and improve patient care.</p><p><strong>Technology:</strong> React.js, ASP.NET Core Web API with Onion Architecture, PostgreSQL, DevExtreme, Cloudinary, Docker and Postman.</p><p><strong>Project features:</strong> a metrics dashboard, patient medical records, management of medical facilities and rooms, appointment scheduling and modification, and tests for backend functions and API endpoints.</p><p>He thanked his supervisors Ahmad Traboulsi, Yasser Fadlallah and Ahmad Fadlallah for their mentorship throughout his three university years. He also shared a GitHub link, project photographs and screenshots in his original post.</p></div></details></div>
 </article>
 </div></section>
 <article id="usal-tribute" class="usal-remembrance" aria-labelledby="usal-tribute-title">
@@ -617,12 +642,14 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 <section class="mem-section" id="words" aria-labelledby="words-title"><div class="section-head"><svg class="section-motif" viewBox="0 0 64 64" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h46v32H29L17 54V44H9z"/><path d="M20 24h8v8h-8zM36 24h8v8h-8zM24 24v-5m16 5v-5"/></g></svg><div class="heading-rule"><span></span><h2 id="words-title">In Their Words</h2><span></span></div></div><div class="words-journal"><article class="personal-remembrance" id="personal-remembrance" aria-labelledby="remembrance-title" lang="en"><header class="remembrance-heading"><span class="remembrance-kicker">A personal remembrance</span><h3 id="remembrance-title">Remembering Ahmad</h3><svg class="remembrance-ornament" viewBox="0 0 72 72" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M13 50c8-4 16-4 23 1 7-5 15-5 23-1V21c-8-4-16-4-23 1-7-5-15-5-23-1zM36 22v29M18 29c5-1 10 0 13 2m-13 5c5-1 10 0 13 2m10-7c3-2 8-3 13-2m-13 9c3-2 8-3 13-2M8 26v29c10-4 20-3 28 1 8-4 18-5 28-1V26M36 11v4M29 13l2 3M43 13l-2 3"/></g></svg><div class="remembrance-byline"><span class="remembrance-byline-rule" aria-hidden="true"></span><div><strong><a href="https://hadifadl.github.io/aboutme/">Hadi Fadlallah</a></strong><small>Friend, colleague and co-founder of Munchy Bytes</small></div></div></header><div class="remembrance-letter"><span class="remembrance-quote-mark" aria-hidden="true">“</span><p>I knew Ahmad for over 10 years, during which we worked together on many projects at Munchy Bytes. He was an exceptional developer and team leader with an endless passion for learning. What I always admired about Ahmad was that he was not only eager to learn new things himself, but also made a genuine effort to encourage everyone around him to learn and grow.</p><p>We also worked together at the university, where I witnessed his dedication to teaching and his sincere commitment to his students. Without exaggeration, Ahmad spent sleepless nights preparing high-quality course materials and finding ways to share his knowledge and experience with his students. He regularly attended meetups and workshops, took online courses and kept learning so he could give his students the best possible education. They loved and respected him and often turned to him for advice on both professional and academic matters.</p><p>On a personal level, Ahmad was someone you could always count on. Whenever you needed him, he was there, and he never hesitated to help, even in matters unrelated to work. He was a kind and generous person. He was a gentle and loving father, and it was always clear how much his wife, daughter, parents, and entire family meant to him. He was eagerly awaiting the birth of his second daughter, who was born shortly after his martyrdom.</p><p>I will always be grateful for the years we spent together and the memories we shared. He truly was a great colleague and a dear friend.</p></div></article><aside class="words-invite"><span class="words-invite-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h22v17H15l-6 5v-5H5zM12 11h-2v4h4v-4l-1-2m9 2h-2v4h4v-4l-1-2"/></svg></span><div class="words-invite-copy"><h3>Share your memories of Ahmad</h3><p>For his students, colleagues, friends and loved ones.</p><small id="words-availability" class="words-note">All submissions are reviewed before publication.</small></div><button class="words-action" id="words-open" type="button" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m4 20 4-1 12-12-3-3L5 16zM14 7l3 3"/></svg>Share a Memory</button></aside><p id="words-load-status" class="words-note words-load-status" role="status" hidden></p><section class="words-collection" id="words-collection" aria-labelledby="words-collection-title" hidden>
  <div class="words-collection-head"><h3 id="words-collection-title">Memories from others</h3><span class="words-slide-count" id="words-slide-count" hidden></span></div>
  <div class="words-carousel" id="words-carousel" role="region" aria-roledescription="carousel" aria-labelledby="words-collection-title">
+  <details class="words-directory" id="words-directory" hidden><summary id="words-directory-title">Browse all testimonials</summary><div class="words-directory-list" id="words-directory-list" role="group" aria-label="Choose a testimonial"></div></details>
   <div class="words-carousel-nav" id="words-carousel-nav" hidden>
-   <button type="button" class="words-slide-arrow" id="words-prev" aria-controls="words-grid" aria-label="Previous memory"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+   <button type="button" class="words-slide-arrow" id="words-prev" aria-controls="words-grid" aria-label="Previous testimonial"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Previous</span></button>
    <div class="words-slide-tabs" id="words-slide-tabs" role="group" aria-label="Select a memory"></div>
-   <button type="button" class="words-slide-arrow" id="words-next" aria-controls="words-grid" aria-label="Next memory"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+   <button type="button" class="words-slide-arrow" id="words-next" aria-controls="words-grid" aria-label="Next testimonial"><span>Next testimonial</span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
   </div>
   <div id="words-grid" class="words-grid"></div>
+  <div class="words-bottom-nav" id="words-bottom-nav" hidden><button type="button" class="words-next-footer" id="words-next-footer" aria-controls="words-grid">Read next testimonial <span aria-hidden="true">→</span></button></div>
   <span id="words-slide-announcement" class="words-slide-announcement" aria-live="polite" aria-atomic="true"></span>
  </div>
 </section><noscript><p class="words-note">Enable JavaScript to read submitted memories or share your own.</p></noscript></div></section>
@@ -702,7 +729,8 @@ var grid=document.getElementById("words-grid"), dialog=document.getElementById("
 var submissionsOpen=true; // Email delivery confirmed by the maintainer on 2026-12-16.
 var testing=!submissionsOpen&&new URLSearchParams(location.search).get("test-memory")==="1";
 var busy=false;
-var collection=document.getElementById("words-collection"),loadStatus=document.getElementById("words-load-status"),carousel=document.getElementById("words-carousel"),nav=document.getElementById("words-carousel-nav"),tabs=document.getElementById("words-slide-tabs"),counter=document.getElementById("words-slide-count"),announcement=document.getElementById("words-slide-announcement"),prev=document.getElementById("words-prev"),next=document.getElementById("words-next"),memoryCards=[],memoryTabs=[],selected=0;
+var collection=document.getElementById("words-collection"),loadStatus=document.getElementById("words-load-status"),carousel=document.getElementById("words-carousel"),nav=document.getElementById("words-carousel-nav"),tabs=document.getElementById("words-slide-tabs"),counter=document.getElementById("words-slide-count"),announcement=document.getElementById("words-slide-announcement"),prev=document.getElementById("words-prev"),next=document.getElementById("words-next"),memoryCards=[],memoryTabs=[],directoryTabs=[],selected=0;
+var directory=document.getElementById("words-directory"),directoryTitle=document.getElementById("words-directory-title"),directoryList=document.getElementById("words-directory-list"),bottomNav=document.getElementById("words-bottom-nav"),nextFooter=document.getElementById("words-next-footer");
 function showMemory(n,animate,direction){
   if(!memoryCards.length)return;
   var previous=selected;
@@ -711,6 +739,7 @@ function showMemory(n,animate,direction){
     card.hidden=i!==selected;
     card.classList.remove("words-slide-enter");
     memoryTabs[i].setAttribute("aria-current",i===selected?"true":"false");
+    directoryTabs[i].setAttribute("aria-current",i===selected?"true":"false");
   });
   var focusedTab=memoryTabs.indexOf(document.activeElement)!==-1;
   var count=memoryCards.length, visible=count>2?[(selected+count-1)%count,selected,(selected+1)%count]:count===2?[selected,(selected+1)%count]:[selected];
@@ -721,7 +750,7 @@ function showMemory(n,animate,direction){
     active.style.setProperty("--words-slide-offset",(direction|| (selected>previous?1:-1))>0?"10px":"-10px");
     active.classList.add("words-slide-enter");
   }
-  counter.textContent=(selected+1)+" / "+memoryCards.length;
+  counter.textContent="Testimonial "+(selected+1)+" of "+memoryCards.length;
   if(animate)announcement.textContent=memoryTabs[selected].textContent+", "+(selected+1)+" of "+memoryCards.length;
 }
 function initMemories(){
@@ -735,19 +764,24 @@ function initMemories(){
     tab.setAttribute("aria-controls",card.id);
     tab.addEventListener("click",function(){showMemory(i,true)});
     tabs.appendChild(tab);memoryTabs.push(tab);grid.appendChild(card);
+    var choice=node("button","",name);choice.type="button";choice.dir="auto";choice.setAttribute("aria-controls",card.id);
+    choice.addEventListener("click",function(){directory.open=false;showMemory(i,true);memoryTabs[selected].focus({preventScroll:true})});
+    directoryList.appendChild(choice);directoryTabs.push(choice);
   });
   showMemory(0,false);
   collection.hidden=false;
   var multiple=memoryCards.length>1;
-  nav.hidden=counter.hidden=!multiple;
+  nav.hidden=counter.hidden=directory.hidden=bottomNav.hidden=!multiple;
+  directoryTitle.textContent="Browse all "+memoryCards.length+" testimonials";
   if(!multiple)return;
   grid.tabIndex=0;
   grid.setAttribute("role","group");
   grid.setAttribute("aria-label","Memory. Use left and right arrow keys to change memory.");
   prev.addEventListener("click",function(){showMemory(selected-1,true,-1)});
   next.addEventListener("click",function(){showMemory(selected+1,true,1)});
+  nextFooter.addEventListener("click",function(){showMemory(selected+1,true,1);grid.focus({preventScroll:true});grid.scrollIntoView({block:"start",behavior:document.documentElement.dataset.motion==="on"?"smooth":"auto"})});
   carousel.addEventListener("keydown",function(event){
-    if(event.target!==grid&&!event.target.closest(".words-slide-arrow,.words-slide-tab"))return;
+    if(event.target!==grid&&!event.target.closest(".words-slide-arrow,.words-slide-tab,.words-next-footer"))return;
     if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
     if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();var step=event.key==="ArrowRight"?1:-1;showMemory(selected+step,true,step)}
     else if(event.key==="Home"||event.key==="End"){event.preventDefault();showMemory(event.key==="Home"?0:memoryCards.length-1,true)}
