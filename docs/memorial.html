@@ -231,23 +231,32 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 @media(max-width:900px){.graph-workshop-media{grid-template-columns:1fr;gap:12px;padding-bottom:0}.graph-workshop-video{width:min(100%,270px);justify-self:center}.graph-workshop-video .conference-video{position:static;height:auto;aspect-ratio:480/854}.graph-workshop-video figcaption{position:static}}
 @media(max-width:660px){.graph-workshop-media .workshop-photo-grid{grid-template-rows:auto}.graph-workshop-media .workshop-photo-grid .memory-frame.group .memory-link{height:auto}.graph-workshop-media .workshop-photo-grid .memory-frame.group img{height:auto}}
 /* MENACOMM 2025: a dedication in Ahmad's memory. */
-.conference-tribute{display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,1.55fr);align-items:center;gap:clamp(18px,3vw,36px);max-width:1010px;margin:auto;padding:clamp(16px,3vw,30px);border:1px solid var(--tribute-line);border-radius:18px;background:var(--tribute-cream)}
-.conference-copy .conference-post{max-width:360px;margin:14px auto 6px;cursor:zoom-in}
-.conference-copy .conference-post img{display:block;width:100%;height:auto}
-.conference-copy{min-width:0;color:var(--tribute-ink)}
-.conference-logo{display:block;width:min(100%,190px);height:auto;max-height:100px;object-fit:contain;background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:8px;margin:0 0 18px;box-sizing:border-box}
-.conference-copy p{font-size:.96rem;line-height:1.75;margin:0}
-.conference-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;min-width:0}
+#research-legacy-title{text-wrap:balance}
+.conference-tribute{max-width:1010px;margin:auto;padding:clamp(14px,2.4vw,26px);border:1px solid var(--tribute-line);border-radius:18px;background:var(--tribute-cream)}
+.conference-copy{display:flex;align-items:center;gap:clamp(16px,2.5vw,30px);color:var(--tribute-ink);padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid var(--tribute-line)}
+.conference-logo{display:block;width:156px;height:auto;max-height:78px;object-fit:contain;background:white;border:1px solid #e5e5e5;border-radius:10px;padding:6px;box-sizing:border-box}
+.conference-copy p{font-size:1rem;line-height:1.65;margin:0;text-wrap:pretty}
+.conference-media{display:grid;grid-template-columns:1fr 1fr 2.288fr;align-items:start;gap:clamp(12px,1.6vw,20px)}
 .conference-media figure{min-width:0;margin:0}
-.conference-photo,.conference-video{display:block;width:100%;aspect-ratio:9/16;box-sizing:border-box;border:1px solid var(--tribute-line);border-radius:10px;background:#161413;overflow:hidden}
-.conference-photo img,.conference-video{object-fit:contain}
-.conference-video{height:auto}
-.conference-photo img{width:100%;height:100%;display:block}
-.conference-media figcaption{color:var(--tribute-sub);font-size:.78rem;line-height:1.45;margin-top:8px;text-align:center}
+.conference-media .memory-link,.conference-media .conference-video{display:block;width:100%;height:auto;padding:0;aspect-ratio:480/803;box-sizing:border-box;border:1px solid var(--tribute-line);border-radius:12px;background:var(--panel);overflow:hidden;box-shadow:0 3px 10px #54301810}
+.conference-media .memory-link{cursor:zoom-in}
+.conference-media .conference-post{aspect-ratio:547/400;background:white}
+.conference-media img{width:100%;height:100%;display:block;object-fit:contain}
+.conference-media figcaption{color:var(--tribute-sub);font-size:.85rem;line-height:1.45;margin-top:10px;text-align:center}
+.conference-media .source-link{font-size:inherit;color:var(--tribute-accent);text-underline-offset:3px}
 :root[data-motion="on"] #research-legacy.in-view .conference-tribute{animation:tribute-enter .65s ease-out both}
 @media(prefers-reduced-motion:reduce){:root[data-motion="on"] #research-legacy.in-view .conference-tribute{animation:none}}
-@media(max-width:800px){.conference-tribute{grid-template-columns:1fr;max-width:650px}.conference-copy{text-align:center}.conference-logo{margin-inline:auto}.conference-media{max-width:550px;width:100%;margin:auto}}
-@media(max-width:460px){.conference-media{grid-template-columns:1fr;max-width:280px;gap:20px}}
+@media(max-width:820px){
+  .conference-tribute{max-width:600px}
+  .conference-media{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
+  .conference-media figure:last-child{grid-column:1/-1}
+  .conference-logo{width:130px}
+}
+@media(max-width:560px){
+  .conference-copy{flex-direction:column;text-align:center;gap:12px;padding-bottom:14px;margin-bottom:16px}
+  .conference-copy p{font-size:.94rem}
+  .conference-media figcaption{font-size:.8rem;margin-top:7px}
+}
 /* Portable memorial flairs: fixed SVG palettes, independent of the page theme. */
 .flair-appearance{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;border:0}
 .flair-appearance legend{float:left;margin:0 10px 0 0;padding:0;font-size:.85rem;font-weight:650;color:var(--ink)}
@@ -648,8 +657,6 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
     <div class="conference-copy">
       <img class="conference-logo" src="assets/memorial/menacomm-2025.webp" alt="IEEE MENACOMM Lebanon 2025 logo" loading="lazy" decoding="async">
       <p>At IEEE MENACOMM 2025, Lynn El Moussaoui presented Ahmad’s research and dedicated the work to his memory, honoring his academic contributions and continuing his research legacy.</p>
-      <a class="memory-link conference-post" href="assets/memorial/menacomm-hadi-tribute.jpg" data-caption="Hadi Fadlallah’s tribute to Ahmad · IEEE MENACOMM 2025" data-show-caption="true" aria-label="Enlarge Hadi Fadlallah’s LinkedIn tribute to Ahmad"><img src="assets/memorial/menacomm-hadi-tribute.jpg" width="547" height="400" alt="Hadi Fadlallah remembers Ahmad’s courage and the pride he took in his first paper as lead author." loading="lazy" decoding="async"></a>
-      <p><a class="source-link" href="https://lnkd.in/p/dAEypvVe" target="_blank" rel="noopener noreferrer">Read Hadi Fadlallah’s tribute on LinkedIn</a></p>
     </div>
     <div class="conference-media">
       <figure>
@@ -660,7 +667,11 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
       </figure>
       <figure>
         <a class="conference-video video-preview" href="assets/memorial/menacomm-2025-tribute.mp4" data-video="assets/memorial/menacomm-2025-tribute.mp4" aria-label="Play Video of Lynn honoring Ahmad’s memory at IEEE MENACOMM 2025"><img src="assets/memorial/menacomm-2025-tribute.webp" alt="" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.5"/><path d="M19 14l15 10-15 10z" fill="currentColor"/></svg></span></a>
-        <figcaption>Lynn’s words in Ahmad’s memory</figcaption>
+        <figcaption>Lynn’s tribute to Ahmad</figcaption>
+      </figure>
+      <figure>
+        <a class="memory-link conference-post" href="assets/memorial/menacomm-hadi-tribute.jpg" data-caption="Hadi Fadlallah’s tribute to Ahmad · IEEE MENACOMM 2025" data-show-caption="true" aria-label="Enlarge Hadi Fadlallah’s LinkedIn tribute to Ahmad"><img src="assets/memorial/menacomm-hadi-tribute.jpg" width="547" height="400" alt="Hadi Fadlallah remembers Ahmad’s courage and the pride he took in his first paper as lead author." loading="lazy" decoding="async"></a>
+        <figcaption><a class="source-link" href="https://lnkd.in/p/dAEypvVe" target="_blank" rel="noopener noreferrer">Hadi Fadlallah’s tribute on LinkedIn</a></figcaption>
       </figure>
     </div>
   </div>
