@@ -98,20 +98,31 @@
   });
   function init() {
     if (ui) return;
+    const arabic = document.documentElement.lang.toLowerCase().split("-")[0] === "ar";
+    const labels = arabic ? {
+      region:"خيارات إحصاءات الزيارات الاختيارية",
+      message:"هل تسمح باستخدام ملفات تعريف الارتباط الخاصة بخدمة Google Analytics لقياس الزيارات عبر مواقع Munchy Bytes؟",
+      details:"تفاصيل الخصوصية ↖", allow:"سماح", decline:"رفض", settings:"خيارات الخصوصية"
+    } : {
+      region:"Optional community analytics",
+      message:"Allow Google Analytics cookies to measure visits across Munchy Bytes?",
+      details:"Privacy details ↗", allow:"Allow", decline:"Decline", settings:"Privacy settings"
+    };
     const panel=document.createElement("section");
     panel.id="mb-analytics-consent";panel.className="mb-analytics-consent";panel.hidden=true;
-    panel.setAttribute("aria-label","Optional community analytics");
+    panel.lang=arabic?"ar":"en";panel.dir=arabic?"rtl":"ltr";
+    panel.setAttribute("aria-label",labels.region);
     const copy=document.createElement("div");copy.className="mb-analytics-copy";
     const message=document.createElement("p");
-    message.textContent="Allow Google Analytics cookies to measure visits across Munchy Bytes?";
+    message.textContent=labels.message;
     const info=document.createElement("a");info.href="https://policies.google.com/technologies/partner-sites";
-    info.target="_blank";info.rel="noopener noreferrer";info.textContent="Privacy details ↗";
+    info.target="_blank";info.rel="noopener noreferrer";info.textContent=labels.details;
     copy.append(message,info);
     const controls=document.createElement("div");controls.className="mb-analytics-actions";
     const button=(label,cls)=>{const el=document.createElement("button");el.type="button";el.className=cls;el.textContent=label;return el;};
-    const allow=button("Allow","mb-analytics-choice"),decline=button("Decline","mb-analytics-choice");
+    const allow=button(labels.allow,"mb-analytics-choice"),decline=button(labels.decline,"mb-analytics-choice");
     controls.append(allow,decline);panel.append(copy,controls);document.body.append(panel);
-    const settings=button("Privacy settings","mb-analytics-settings");
+    const settings=button(labels.settings,"mb-analytics-settings");
     settings.setAttribute("aria-controls",panel.id);
     const footer=document.querySelector("footer");
     const group=footer?.querySelector(".footer-meta,.footer-bottom,.inline-links,.footer-nav,.mb-links")||footer||document.body;

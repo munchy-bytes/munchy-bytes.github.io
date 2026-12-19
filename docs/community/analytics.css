@@ -16,3 +16,8 @@ body.mb-analytics-open{padding-bottom:var(--mb-analytics-height,70px)}
   .mb-analytics-actions{justify-self:end}
   body.mb-analytics-open{padding-bottom:var(--mb-analytics-height,125px)}
 }
+
+/* Follow the page language without changing the English layout. */
+.mb-analytics-consent[dir="rtl"]{text-align:right;font-family:"Noto Kufi Arabic",Tahoma,Arial,sans-serif;line-height:1.8}
+.mb-analytics-consent[dir="rtl"] .mb-analytics-choice{font-family:inherit}
+html[lang="ar"] .mb-analytics-settings{font-family:"Noto Kufi Arabic",Tahoma,Arial,sans-serif}

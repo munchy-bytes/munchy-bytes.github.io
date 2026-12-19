@@ -62,9 +62,19 @@ def check_page(page,file,theme):
                 error(name+': incorrect destination-language button')
             elif not switch.evaluate("""el=>{const s=getComputedStyle(el);return s.borderTopStyle==='solid' && s.borderTopWidth==='1px' && s.height==='38px'}"""):
                 error(name+': missing language-button border or wrong control height')
-            if name.startswith('ar/'):
-                gap=page.locator('#mb-bar').evaluate("el=>el.getBoundingClientRect().right-el.querySelector('#mb-open').getBoundingClientRect().right")
-                if gap>25:error(name+': excessive right-side header gutter')
+            padding=page.locator('#mb-bar').evaluate("el=>[getComputedStyle(el).paddingLeft,getComputedStyle(el).paddingRight].map(parseFloat)")
+            if any(value>25 for value in padding):error(name+': excessive header gutter')
+            arabic=name.startswith('ar/')
+            settings=page.locator('.mb-analytics-settings')
+            panel=page.locator('#mb-analytics-consent')
+            if settings.count()!=1 or settings.inner_text() != ('خيارات الخصوصية' if arabic else 'Privacy settings'):
+                error(name+': privacy settings language mismatch')
+            if panel.count()!=1 or panel.get_attribute('dir')!=('rtl' if arabic else 'ltr'):
+                error(name+': privacy panel direction mismatch')
+            else:
+                expected_choices=['سماح','رفض'] if arabic else ['Allow','Decline']
+                if panel.locator('.mb-analytics-choice').all_text_contents()!=expected_choices:
+                    error(name+': privacy choices language mismatch')
 
 
         if name=='ar/memorial.html':
