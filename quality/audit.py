@@ -93,7 +93,10 @@ def check_page(page,file,theme):
             for id in ['mb-certs','mb-skills','mb-writers']:
                 if not re.search(r'\d',page.locator('#'+id).inner_text()):error('Missing landing statistic '+id)
         if page.locator('#memorial-tribute[open]').count():error(name+': unexpected popup')
-        if not page.locator('a.skip[href="#main"]').count() or not page.locator('#main').count():error(name+': missing skip link')
+        # Resolve against the displayed page rather than requiring a literal fragment.
+        # The Arabic page uses a base URL for shared assets and an explicit local target.
+        valid_skip=page.locator('a.skip[href]').evaluate_all('els=>els.some(el=>el.href===new URL("#main",location.href).href)')
+        if not valid_skip or not page.locator('#main').count():error(name+': missing skip link')
         page.locator('#mb-open').focus()
         page.keyboard.press('Enter')
         if not page.locator('#mb-explore[open]').count():error(name+': keyboard navigation unavailable')
