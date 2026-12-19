@@ -74,10 +74,10 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 :root[data-theme="dark"] .pubs .tribute-entry:nth-child(3) .paper-motif{background:#41334c;color:#dcc5e9}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pubs .tribute-entry:nth-child(3) .paper-motif{background:#41334c;color:#dcc5e9}}
 .paper-motif circle{fill:currentColor;fill-opacity:.19}
-.legacy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;min-height:0;padding:0;gap:0;background:linear-gradient(110deg,var(--tribute-cream),var(--tribute-peach));border:1px solid var(--tribute-line);border-radius:14px 14px 40px 14px;color:var(--tribute-ink);overflow:hidden}
+.legacy{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;min-height:0;padding:0;gap:0;background:linear-gradient(110deg,var(--tribute-cream),var(--tribute-peach));border:1px solid var(--tribute-line);border-radius:14px 14px 40px 14px;color:var(--tribute-ink);overflow:hidden}
 .legacy-copy{grid-column:1;grid-row:1;max-width:none;padding:clamp(25px,5vw,54px);z-index:1}
-.legacy-art{position:relative;grid-column:2;grid-row:1;align-self:end;justify-self:end;width:108%;max-width:none;height:auto;opacity:1;right:auto;bottom:auto;z-index:0;color:var(--art-outline)}
-@media(min-width:781px) and (max-width:850px){.legacy .legacy-art{width:104%}}
+.legacy-art{position:relative;grid-column:2;grid-row:1;align-self:end;justify-self:end;width:100%;max-width:none;height:auto;opacity:1;right:auto;bottom:auto;z-index:0;color:var(--art-outline)}
+@media(min-width:781px) and (max-width:850px){.legacy{grid-template-columns:minmax(0,48fr) minmax(0,52fr)}}
 .legacy h2{font-style:normal;display:block;line-height:1.14;color:var(--tribute-ink);font-size:clamp(2rem,3.7vw,3.4rem)}
 .legacy-motif{display:block;width:48px;height:48px;color:var(--tribute-accent);margin:0 0 10px;background:var(--soft);padding:7px;border-radius:50%}
 .legacy p{color:var(--tribute-sub);font-size:.95rem;line-height:1.75;max-width:60ch}
