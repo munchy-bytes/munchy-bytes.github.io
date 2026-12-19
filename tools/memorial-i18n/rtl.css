@@ -55,3 +55,7 @@ html[lang="ar"] .words-card blockquote[lang="en"]{font-family:Arial,sans-serif}
 html[lang="ar"] button,html[lang="ar"] select,html[lang="ar"] input,html[lang="ar"] textarea{font-family:inherit}
 
 html[lang="ar"] #student-achievements-title{text-align:right}
+
+/* Shared navigation flows from the right in the Arabic edition. */
+html[lang="ar"] #mb-bar nav{justify-content:flex-start;text-align:right}
+html[lang="ar"] #mb-bar .mb-settings{justify-self:start;justify-content:flex-start}
