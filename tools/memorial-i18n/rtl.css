@@ -1,0 +1,55 @@
+/* Locally served, OFL-licensed fonts. Latin text uses the fallback stack. */
+@font-face{font-family:"Noto Kufi Arabic";src:url("assets/fonts/noto-kufi-arabic-regular.woff2") format("woff2");font-style:normal;font-weight:400 500;font-display:swap}
+@font-face{font-family:"Noto Kufi Arabic";src:url("assets/fonts/noto-kufi-arabic-bold.woff2") format("woff2");font-style:normal;font-weight:600 900;font-display:swap}
+/* Arabic-only layout adjustments; media itself is never mirrored. */
+html[lang="ar"]{font-family:"Noto Kufi Arabic",Tahoma,Arial,sans-serif}
+html[lang="ar"] .tribute{--tribute-serif:"Noto Kufi Arabic",Tahoma,Arial,sans-serif;line-height:1.85}
+html[lang="ar"] .tribute h1,html[lang="ar"] .tribute h2,html[lang="ar"] .tribute h3{letter-spacing:normal;line-height:1.65}
+html[lang="ar"] .tribute h1{font-size:clamp(2.3rem,4.5vw,4rem)}
+html[lang="ar"] .hero-words .eyebrow{letter-spacing:normal}
+html[lang="ar"] .hero-words blockquote{font-style:normal;line-height:1.85}
+html[lang="ar"] .hero-dates,html[lang="ar"] .road-date,html[lang="ar"] .publication-title,html[lang="ar"] .flair-code textarea{direction:ltr;unicode-bidi:isolate}
+html[lang="ar"] .roadmap{padding-left:0;padding-right:25px}
+html[lang="ar"] .roadmap:before{left:auto;right:6px}
+html[lang="ar"] .milestone:before{left:auto;right:-23px}
+html[lang="ar"] .road-title{border-left:0;border-right:1px solid var(--line);padding-left:0;padding-right:12px}
+html[lang="ar"] .workshop-details .workshop-meta,html[lang="ar"] .workshop-details h3,html[lang="ar"] .workshop-details .workshop-intro,html[lang="ar"] .achievement-info,html[lang="ar"] .encouragement,html[lang="ar"] .usal-teaching-gap,html[lang="ar"] .usal-remembrance-info,html[lang="ar"] .legacy-copy{text-align:start}
+html[lang="ar"] .legacy-motif{margin-right:0;margin-left:clamp(25px,5vw,54px)}
+html[lang="ar"] .legacy h2,html[lang="ar"] .legacy .remembrance{font-style:normal}
+html[lang="ar"] .tribute-progress span{transform-origin:right}
+html[lang="ar"] #words .words-card blockquote[dir="rtl"]{text-align:start;line-height:1.95}
+html[lang="ar"] #words .words-card blockquote[dir="ltr"]{text-align:left}
+html[lang="ar"] #words .words-avatar svg{flex:none}
+html[lang="ar"] #research .pubs .publication-logo-entry > :is(.publication-title,.publication-authors){text-align:left;direction:ltr;unicode-bidi:isolate;align-self:stretch;justify-self:stretch;width:100%;font-family:Arial,sans-serif}
+html[lang="ar"] .words-original{display:block;margin:0 0 12px;padding:8px 12px;border:1px solid var(--tribute-line);border-radius:8px;background:var(--panel);color:var(--tribute-accent);font:inherit;font-size:.85rem;font-weight:650;cursor:pointer}
+html[lang="ar"] .words-translation-note{display:block;font-size:.75rem;color:var(--muted);margin-bottom:8px}
+html[lang="ar"] #memorial-video-dialog video{direction:ltr}
+html[lang="ar"] .memorial-lightbox-controls{direction:ltr}
+html[lang="ar"] .site-header .brand,html[lang="ar"] .footer-inner .brand{direction:rtl;text-align:right;flex-direction:row}
+html[lang="ar"] .brand strong{direction:ltr;unicode-bidi:isolate}
+html[lang="ar"] .mb-settings label{white-space:nowrap}
+@media(max-width:660px){
+ html[lang="ar"] .roadmap{padding-right:21px}
+ html[lang="ar"] .roadmap:before{right:4px}
+ html[lang="ar"] .milestone:before{right:-21px}
+ html[lang="ar"] .road-title{padding-right:8px}
+ html[lang="ar"] .legacy .legacy-motif{margin-right:0;margin-left:clamp(20px,4vw,32px)}
+}
+html[lang="ar"] body{font-family:"Noto Kufi Arabic",Tahoma,Arial,sans-serif}
+html[lang="ar"] #words .words-slide-arrow svg{transform:scaleX(-1)}
+/* The shared LTR skip link is positioned at left:-9999px; in RTL that
+   enlarges the scrollable canvas. Keep it focusable without moving it offscreen. */
+html[lang="ar"] .skip:not(:focus){left:auto;right:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0}
+html[lang="ar"] .skip:focus{left:auto;right:12px}
+
+/* Original screenshot remains available directly above each translation. */
+html[lang="ar"] .archived-translation{margin-block-start:18px;text-align:start;background:var(--panel);border:1px solid var(--tribute-line);border-radius:10px;padding:clamp(16px,2.5vw,26px);min-width:0;overflow-wrap:anywhere}
+html[lang="ar"] .archived-translation h4{font-size:.95rem;margin:0 0 12px;color:var(--tribute-accent);font-weight:700}
+html[lang="ar"] .archived-translation blockquote{margin:0;padding:0;border:0;font:inherit;font-size:.89rem;line-height:2;color:var(--ink)}
+html[lang="ar"] .archived-translation p{margin:0 0 12px}
+html[lang="ar"] .archived-translation p:last-child{margin-bottom:0}
+html[lang="ar"] .archived-translation summary{cursor:pointer;font-weight:700;color:var(--tribute-accent)}
+html[lang="ar"] .archived-translation[open] summary{margin-bottom:14px}
+html[lang="ar"] .archived-translation summary:focus-visible{outline:2px solid var(--tribute-accent);outline-offset:4px}
+html[lang="ar"] .words-card blockquote[lang="en"]{font-family:Arial,sans-serif}
+html[lang="ar"] button,html[lang="ar"] select,html[lang="ar"] input,html[lang="ar"] textarea{font-family:inherit}
