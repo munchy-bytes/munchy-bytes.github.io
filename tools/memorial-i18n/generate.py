@@ -15,7 +15,7 @@ TEXT=table(HERE/'ar-text.tsv')
 UI=table(HERE/'ar-ui.tsv')
 WORDS={**TEXT,**UI}
 # Keep official project names, technical names and authors in their original form.
-KEEP=set('Munchy Bytes|LinkedIn|ResearchGate|Google Scholar|ORCID|GitHub|Stack Overflow|Stack Exchange|Top Web Development Voice|MUC|USAL|MathletiX|Yala Tour|Facebook Developer Circles Beirut|Women in Data Science (WiDS) 2019|Cassie Kozyrkov|Free Dev. Certifications|Community Writer Programs|Profile Compass|Tech Blog|Web3Forms|English|العربية|DOI ↗|PDF ↗|f|↗|◐|“|×|‹|›|*|,'.split('|'))
+KEEP=set('Munchy Bytes|LinkedIn|ResearchGate|Google Scholar|ORCID|GitHub|Stack Overflow|Stack Exchange|Top Web Development Voice|MUC|USAL|MathletiX|Yala Tour|Facebook Developer Circles Beirut|Women in Data Science (WiDS) 2019|Cassie Kozyrkov|Free Dev. Certifications|Community Writer Programs|Profile Compass|Tech Blog|Web3Forms|English|en|العربية|DOI ↗|PDF ↗|f|↗|◐|“|×|‹|›|*|,'.split('|'))
 missing=set()
 def tr(s):
     if s in WORDS:return WORDS[s]
@@ -108,7 +108,8 @@ def build():
     result=result.replace('id="personal-remembrance" aria-labelledby="remembrance-title" lang="en"','id="personal-remembrance" aria-labelledby="remembrance-title" lang="ar"')
     result=result.replace('<link rel="canonical" href="https://munchy-bytes.github.io/memorial.html">','<link rel="canonical" href="https://munchy-bytes.github.io/ar/memorial.html">')
     result=result.replace('<meta property="og:url" content="https://munchy-bytes.github.io/memorial.html">','<meta property="og:url" content="https://munchy-bytes.github.io/ar/memorial.html">\n<meta property="og:locale" content="ar_LB">')
-    result=result.replace('<a id="memorial-language-switch" class="memorial-language-switch" href="ar/memorial.html" hreflang="ar" lang="ar" aria-label="Read this memorial in Arabic">العربية</a>','<a id="memorial-language-switch" class="memorial-language-switch" href="memorial.html" hreflang="en" lang="en" aria-label="Read this memorial in English">English</a>')
+    assert result.count('<a id="memorial-language-switch" class="memorial-language-switch" href="ar/memorial.html" hreflang="ar" aria-label="Read this memorial in Arabic" dir="ltr">')==1
+    result=result.replace('<a id="memorial-language-switch" class="memorial-language-switch" href="ar/memorial.html" hreflang="ar" aria-label="Read this memorial in Arabic" dir="ltr">','<a id="memorial-language-switch" class="memorial-language-switch" href="memorial.html" hreflang="en" aria-label="Read this memorial in English" dir="ltr">',1)
     result=result.replace('id="words-prev"','id="words-prev"').replace('aria-label="الشهادة السابقة">‹','aria-label="الشهادة السابقة">›').replace('aria-label="الشهادة التالية">›','aria-label="الشهادة التالية">‹')
     # Translate the two archived screenshots as separate, clearly labelled text.
     # The exact image and source link are retained in the shared English template.

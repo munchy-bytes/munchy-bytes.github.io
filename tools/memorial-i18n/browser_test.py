@@ -29,6 +29,25 @@ try:
                 expect(page.locator("#words-next")).to_be_visible()
                 expect(page.locator("#words-form")).to_have_attribute("action", "#")
                 page.evaluate("document.fonts.ready")
+                switch = page.locator("#memorial-language-switch")
+                expect(switch).to_have_text("en/ع")
+                expect(switch).to_have_attribute("hreflang", "en" if lang == "ar" else "ar")
+                assert switch.bounding_box()["width"] < 100
+                active = switch.locator(".memorial-lang-" + lang)
+                inactive = switch.locator(".memorial-lang-" + ("en" if lang == "ar" else "ar"))
+                assert active.evaluate("el=>getComputedStyle(el).backgroundColor") != inactive.evaluate("el=>getComputedStyle(el).backgroundColor")
+                research = page.locator("#research .publication-title, #research .publication-authors")
+                expect(research).to_have_count(6)
+                for entry in research.all():
+                    expect(entry).to_have_attribute("lang","en")
+                    expect(entry).to_have_attribute("dir","ltr")
+                if lang == "ar":
+                    for entry in research.all():
+                        assert entry.evaluate("el=>getComputedStyle(el).textAlign") == "left"
+                    for brand in page.locator(".site-header .brand, .footer-inner .brand").all():
+                        assert brand.evaluate("el=>el.querySelector('img').getBoundingClientRect().left >= el.querySelector('strong').getBoundingClientRect().right")
+                    expect(page.locator("#words-grid .words-card footer strong").filter(has_text="علي حامض")).to_have_count(1)
+                    page.locator("#research").screenshot(path=OUT / f"ar-{width}-research.png", animations="disabled")
                 if lang == "ar":
                     # Font is real and loaded from the local preview, not a fallback.
                     result=page.evaluate("""async () => {
@@ -48,6 +67,7 @@ try:
                 overflow = page.evaluate("""() => ({width: innerWidth, scroll: document.documentElement.scrollWidth, elements: [...document.querySelectorAll('body *')].map(el=>({tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'svg',l:Math.round(el.getBoundingClientRect().left),r:Math.round(el.getBoundingClientRect().right),w:Math.round(el.getBoundingClientRect().width)})).filter(el=>el.w>0&&(el.l<-2||el.r>innerWidth+2)).slice(0,30)})""")
                 print("Layout:", lang, width, json.dumps(overflow), flush=True)
                 assert overflow["scroll"] <= width + 2, f"{lang} {width}: horizontal overflow"
+                page.evaluate("window.scrollTo(0,0)")
                 page.screenshot(path=OUT / f"{lang}-{width}-hero.png", animations="disabled")
                 page.locator("#words").scroll_into_view_if_needed()
                 if lang == "ar":

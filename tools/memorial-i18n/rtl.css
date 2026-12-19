@@ -20,13 +20,13 @@ html[lang="ar"] .tribute-progress span{transform-origin:right}
 html[lang="ar"] #words .words-card blockquote[dir="rtl"]{text-align:start;line-height:1.95}
 html[lang="ar"] #words .words-card blockquote[dir="ltr"]{text-align:left}
 html[lang="ar"] #words .words-avatar svg{flex:none}
-html[lang="ar"] .publication-logo-entry h3{text-align:left;direction:ltr;unicode-bidi:isolate}
-html[lang="ar"] .publication-logo-entry .publication-authors{text-align:left;direction:ltr;unicode-bidi:isolate}
+html[lang="ar"] #research .pubs .publication-logo-entry > :is(.publication-title,.publication-authors){text-align:left;direction:ltr;unicode-bidi:isolate;align-self:stretch;justify-self:stretch;width:100%;font-family:Arial,sans-serif}
 html[lang="ar"] .words-original{display:block;margin:0 0 12px;padding:8px 12px;border:1px solid var(--tribute-line);border-radius:8px;background:var(--panel);color:var(--tribute-accent);font:inherit;font-size:.85rem;font-weight:650;cursor:pointer}
 html[lang="ar"] .words-translation-note{display:block;font-size:.75rem;color:var(--muted);margin-bottom:8px}
 html[lang="ar"] #memorial-video-dialog video{direction:ltr}
 html[lang="ar"] .memorial-lightbox-controls{direction:ltr}
-html[lang="ar"] .site-header .brand,html[lang="ar"] .footer-inner .brand{direction:ltr;text-align:left}
+html[lang="ar"] .site-header .brand,html[lang="ar"] .footer-inner .brand{direction:rtl;text-align:right;flex-direction:row}
+html[lang="ar"] .brand strong{direction:ltr;unicode-bidi:isolate}
 html[lang="ar"] .mb-settings label{white-space:nowrap}
 @media(max-width:660px){
  html[lang="ar"] .roadmap{padding-right:21px}
