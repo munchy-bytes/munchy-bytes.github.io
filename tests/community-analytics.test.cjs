@@ -5,7 +5,7 @@ const fs=require("node:fs");
 const path=require("node:path");
 const code=fs.readFileSync(path.join(__dirname,"../docs/community/analytics.js"),"utf8");
 const KEY="mb-community-analytics-consent-v1", LEGACY="fdc-analytics-consent-v1", OFF="ga-disable-G-KPLMJVE136";
-function setup(route="/",initial={},host="munchy-bytes.github.io"){
+function setup(route="/",initial={},host="munchy-bytes.github.io",lang="en"){
  const handlers={}, storage=new Map(Object.entries(initial)), cookies=[], inserted=[];
  let reloads=0;
  class Node{
@@ -18,7 +18,7 @@ function setup(route="/",initial={},host="munchy-bytes.github.io"){
    click(){this.events.click?.();}
  }
  const body=new Node("body"),head=new Node("head"),footer=new Node("footer");body.dataset.page="archive";
- const document={readyState:"complete",body,head,createElement:t=>new Node(t),querySelector:s=>s==="footer"?footer:null,referrer:"https://example.com/source?private=email@example.com#fragment"};
+ const document={readyState:"complete",documentElement:{lang},body,head,createElement:t=>new Node(t),querySelector:s=>s==="footer"?footer:null,referrer:"https://example.com/source?private=email@example.com#fragment"};
  Object.defineProperty(document,"cookie",{get:()=>"",set:v=>cookies.push(v)});
  const location={hostname:host,origin:"https://"+host,pathname:route,search:"?secret=private",hash:"#sensitive",reload(){reloads++}};
  const window={addEventListener:(k,f)=>handlers[k]=f};
@@ -41,3 +41,11 @@ test("revocation stops future events and clears scoped GA cookies",()=>{const p=
 test("cross-tab preferences work without duplicate initialization",()=>{const p=setup("/");p.change("granted");assert.equal(p.events().length,1);p.change("denied");assert.equal(p.window[OFF],true);assert.equal(p.events().length,1);});
 test("memorial and Profile Compass cannot send catalog events",()=>{for(const route of ["/memorial.html","/ProfileCompass/"]){const p=setup(route,{[KEY]:"granted"});p.window.MBAnalytics.trackCatalog("certification_click",{credential_name:"Example"});assert.equal(p.events().length,1);}});
 test("local and preview hosts never send analytics",()=>{const p=setup("/",{[KEY]:"granted"},"localhost");assert.equal(p.window.MBAnalytics,undefined);assert.equal(p.inserted.length,0);});
+
+test("privacy settings and consent labels follow Arabic or English without resetting the choice",()=>{
+ const en=setup("/memorial.html");assert.equal(en.settings.textContent,"Privacy settings");assert.equal(en.panel.dir,"ltr");
+ const ar=setup("/ar/memorial.html",{},"munchy-bytes.github.io","ar");assert.equal(ar.settings.textContent,"خيارات الخصوصية");assert.equal(ar.panel.dir,"rtl");assert.equal(ar.panel.lang,"ar");
+ assert.match(ar.panel.children[0].children[0].textContent,/هل تسمح/);assert.equal(ar.panel.children[0].children[1].textContent,"تفاصيل الخصوصية ↖");
+ assert.deepEqual(ar.panel.children[1].children.map(button=>button.textContent),["سماح","رفض"]);assert.equal(ar.inserted.length,0);ar.decline();assert.equal(ar.storage.get(KEY),"denied");
+ const switched=setup("/memorial.html",{[KEY]:ar.storage.get(KEY)});assert.equal(switched.panel.hidden,true);assert.equal(switched.inserted.length,0);
+});
