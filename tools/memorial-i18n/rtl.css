@@ -34,3 +34,7 @@ html[lang="ar"] .mb-settings label{white-space:nowrap}
 }
 html[lang="ar"] body{font-family:Tahoma,Arial,sans-serif}
 html[lang="ar"] #words .words-slide-arrow svg{transform:scaleX(-1)}
+/* The shared LTR skip link is positioned at left:-9999px; in RTL that
+   enlarges the scrollable canvas. Keep it focusable without moving it offscreen. */
+html[lang="ar"] .skip:not(:focus){left:auto;right:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0}
+html[lang="ar"] .skip:focus{left:auto;right:12px}
