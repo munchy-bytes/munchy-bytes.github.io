@@ -431,26 +431,18 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 #words .words-directory-list button{border:1px solid transparent;background:transparent;color:var(--ink);padding:9px 10px;border-radius:8px;font:inherit;font-size:.86rem;cursor:pointer;overflow-wrap:anywhere;text-align:center}
 #words .words-directory-list button:hover,#words .words-directory-list button[aria-current="true"]{background:var(--tribute-cream);color:var(--tribute-accent);border-color:var(--tribute-line)}
 #words .words-directory summary:focus-visible,#words .words-directory-list button:focus-visible{outline:2px solid var(--tribute-accent);outline-offset:3px}
-#words .words-carousel{max-width:880px;min-width:0;margin-inline:auto;position:relative}
-#words .words-carousel-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-areas:"prev names next";gap:12px;align-items:center;margin-bottom:14px}
+#words .words-carousel{max-width:990px;min-width:0;margin-inline:auto;position:relative}
+#words .words-carousel-body{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-areas:"prev card next";gap:12px;align-items:center}
+#words .words-carousel-body.words-single{grid-template-columns:minmax(0,1fr);grid-template-areas:"card";gap:0}
 #words #words-prev{grid-area:prev}
 #words #words-next{grid-area:next}
-#words .words-slide-tabs{grid-area:names}
+#words #words-grid{grid-area:card}
 #words .words-carousel [hidden],#words .words-slide-count[hidden]{display:none!important}
 #words .words-slide-arrow{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--tribute-line);border-radius:50%;background:var(--panel);color:var(--tribute-accent);cursor:pointer;padding:0}
 #words .words-slide-arrow svg{flex:none}
 #words .words-slide-arrow:hover{border-color:var(--tribute-accent);background:var(--tribute-cream)}
-#words .words-slide-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:stretch;text-align:center;gap:5px 10px;min-width:0}
-#words .words-slide-tab{display:grid;justify-items:center;justify-content:center;align-content:center;gap:6px;width:100%;min-width:0;min-height:44px;padding:5px 8px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.82rem;line-height:1.35;text-align:center;cursor:pointer;overflow-wrap:anywhere}
-#words .words-slide-tab::before{content:"";display:block;width:8px;height:8px;border-radius:99px;background:var(--tribute-line)}
-#words .words-slide-tab{opacity:.58}
-:root[data-motion="on"] #words .words-slide-tab{transition:opacity .2s ease}
-#words .words-slide-tab[aria-current="true"]{color:var(--tribute-accent);font-weight:700;opacity:1}
-#words .words-slide-tab:hover,#words .words-slide-tab:focus-visible{opacity:1}
 #words .words-screenshot{color:var(--tribute-accent);text-underline-offset:3px;cursor:zoom-in}
-@media(prefers-reduced-motion:reduce){#words .words-slide-tab{transition:none}}
-#words .words-slide-tab[aria-current="true"]::before{width:24px;background:currentColor}
-#words .words-slide-arrow:focus-visible,#words .words-slide-tab:focus-visible,#words #words-grid:focus-visible{outline:2px solid var(--tribute-accent);outline-offset:3px;border-radius:8px}
+#words .words-slide-arrow:focus-visible,#words #words-grid:focus-visible{outline:2px solid var(--tribute-accent);outline-offset:3px;border-radius:8px}
 #words #words-grid{display:block;touch-action:pan-y pinch-zoom;min-width:0}
 #words #words-grid .words-card{width:100%;max-width:none;margin:0;padding:clamp(22px,4vw,40px);gap:18px;box-shadow:0 8px 24px #70472416;min-height:0}
 #words #words-grid .words-card blockquote{font-size:clamp(.95rem,1.1vw,1.05rem);line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -464,16 +456,15 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 #words .words-linkedin:hover{background:#004182;color:#fff}
 #words .words-linkedin:focus-visible{outline:2px solid var(--tribute-accent);outline-offset:3px}
 #words .words-slide-announcement{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-:root[data-motion="on"] #words .words-slide-tab::before{transition:width .2s ease,background-color .2s ease}
 :root[data-motion="on"] #words .words-slide-arrow{transition:background .2s ease,border-color .2s ease}
 :root[data-motion="on"] #words .words-card.words-slide-enter{animation:words-slide-enter .34s ease-out}
 @keyframes words-slide-enter{from{opacity:.45;transform:translateX(var(--words-slide-offset,8px))}to{opacity:1;transform:translateX(0)}}
 @media(max-width:560px){
- #words .words-carousel-nav{grid-template-columns:44px minmax(0,1fr) 44px;grid-template-areas:"prev names next";gap:5px}
+ #words .words-carousel-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"card card" "prev next";gap:12px}
+ #words #words-prev{justify-self:end;margin-right:4px}
+ #words #words-next{justify-self:start;margin-left:4px}
  #words .words-directory{text-align:center}
  #words .words-directory-list{grid-template-columns:repeat(2,minmax(0,1fr))}
- #words .words-slide-tabs{gap:3px 5px}
- #words .words-slide-tab{font-size:.73rem;padding:5px 3px}
  #words #words-grid .words-card{padding:20px;gap:14px}
 }
 </style>
@@ -638,13 +629,12 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 <section class="mem-section" id="words" aria-labelledby="words-title"><div class="section-head"><svg class="section-motif" viewBox="0 0 64 64" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h46v32H29L17 54V44H9z"/><path d="M20 24h8v8h-8zM36 24h8v8h-8zM24 24v-5m16 5v-5"/></g></svg><div class="heading-rule"><span></span><h2 id="words-title">In Their Words</h2><span></span></div></div><div class="words-journal"><article class="personal-remembrance" id="personal-remembrance" aria-labelledby="remembrance-title" lang="en"><header class="remembrance-heading"><span class="remembrance-kicker">A personal remembrance</span><h3 id="remembrance-title">Remembering Ahmad</h3><svg class="remembrance-ornament" viewBox="0 0 72 72" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M13 50c8-4 16-4 23 1 7-5 15-5 23-1V21c-8-4-16-4-23 1-7-5-15-5-23-1zM36 22v29M18 29c5-1 10 0 13 2m-13 5c5-1 10 0 13 2m10-7c3-2 8-3 13-2m-13 9c3-2 8-3 13-2M8 26v29c10-4 20-3 28 1 8-4 18-5 28-1V26M36 11v4M29 13l2 3M43 13l-2 3"/></g></svg><div class="remembrance-byline"><span class="remembrance-byline-rule" aria-hidden="true"></span><div><strong><a href="https://hadifadl.github.io/aboutme/">Hadi Fadlallah</a></strong><small>Friend, colleague and co-founder of Munchy Bytes</small></div></div></header><div class="remembrance-letter"><span class="remembrance-quote-mark" aria-hidden="true">“</span><p>I knew Ahmad for over 10 years, during which we worked together on many projects at Munchy Bytes. He was an exceptional developer and team leader with an endless passion for learning. What I always admired about Ahmad was that he was not only eager to learn new things himself, but also made a genuine effort to encourage everyone around him to learn and grow.</p><p>We also worked together at the university, where I witnessed his dedication to teaching and his sincere commitment to his students. Without exaggeration, Ahmad spent sleepless nights preparing high-quality course materials and finding ways to share his knowledge and experience with his students. He regularly attended meetups and workshops, took online courses and kept learning so he could give his students the best possible education. They loved and respected him and often turned to him for advice on both professional and academic matters.</p><p>On a personal level, Ahmad was someone you could always count on. Whenever you needed him, he was there, and he never hesitated to help, even in matters unrelated to work. He was a kind and generous person. He was a gentle and loving father, and it was always clear how much his wife, daughter, parents, and entire family meant to him. He was eagerly awaiting the birth of his second daughter, who was born shortly after his martyrdom.</p><p>I will always be grateful for the years we spent together and the memories we shared. He truly was a great colleague and a dear friend.</p></div></article><aside class="words-invite"><span class="words-invite-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h22v17H15l-6 5v-5H5zM12 11h-2v4h4v-4l-1-2m9 2h-2v4h4v-4l-1-2"/></svg></span><div class="words-invite-copy"><h3>Share your memories of Ahmad</h3><p>For his students, colleagues, friends and loved ones.</p><small id="words-availability" class="words-note">All submissions are reviewed before publication.</small></div><button class="words-action" id="words-open" type="button" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m4 20 4-1 12-12-3-3L5 16zM14 7l3 3"/></svg>Share a Memory</button></aside><p id="words-load-status" class="words-note words-load-status" role="status" hidden></p><section class="words-collection" id="words-collection" aria-labelledby="words-collection-title" hidden>
  <div class="words-collection-head"><h3 id="words-collection-title">Memories from others</h3><span class="words-slide-count" id="words-slide-count" hidden></span></div>
  <div class="words-carousel" id="words-carousel" role="region" aria-roledescription="carousel" aria-labelledby="words-collection-title">
-  <details class="words-directory" id="words-directory" hidden><summary id="words-directory-title">Browse all testimonials</summary><div class="words-directory-list" id="words-directory-list" role="group" aria-label="Choose a testimonial"></div></details>
-  <div class="words-carousel-nav" id="words-carousel-nav" hidden>
-   <button type="button" class="words-slide-arrow" id="words-prev" aria-controls="words-grid" aria-label="Previous testimonial"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-   <div class="words-slide-tabs" id="words-slide-tabs" role="group" aria-label="Select a memory"></div>
-   <button type="button" class="words-slide-arrow" id="words-next" aria-controls="words-grid" aria-label="Next testimonial"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  <details class="words-directory" id="words-directory" hidden><summary id="words-directory-title">Show all testimonials</summary><div class="words-directory-list" id="words-directory-list" role="group" aria-label="Choose a testimonial"></div></details>
+  <div class="words-carousel-body" id="words-carousel-body">
+   <button type="button" class="words-slide-arrow" id="words-prev" hidden aria-controls="words-grid" aria-label="Previous testimonial"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+   <div id="words-grid" class="words-grid"></div>
+   <button type="button" class="words-slide-arrow" id="words-next" hidden aria-controls="words-grid" aria-label="Next testimonial"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
   </div>
-  <div id="words-grid" class="words-grid"></div>
   <span id="words-slide-announcement" class="words-slide-announcement" aria-live="polite" aria-atomic="true"></span>
  </div>
 </section><noscript><p class="words-note">Enable JavaScript to read submitted memories or share your own.</p></noscript></div></section>
@@ -724,7 +714,7 @@ var grid=document.getElementById("words-grid"), dialog=document.getElementById("
 var submissionsOpen=true; // Email delivery confirmed by the maintainer on 2026-12-16.
 var testing=!submissionsOpen&&new URLSearchParams(location.search).get("test-memory")==="1";
 var busy=false;
-var collection=document.getElementById("words-collection"),loadStatus=document.getElementById("words-load-status"),carousel=document.getElementById("words-carousel"),nav=document.getElementById("words-carousel-nav"),tabs=document.getElementById("words-slide-tabs"),counter=document.getElementById("words-slide-count"),announcement=document.getElementById("words-slide-announcement"),prev=document.getElementById("words-prev"),next=document.getElementById("words-next"),memoryCards=[],memoryTabs=[],directoryTabs=[],selected=0;
+var collection=document.getElementById("words-collection"),loadStatus=document.getElementById("words-load-status"),carousel=document.getElementById("words-carousel"),body=document.getElementById("words-carousel-body"),counter=document.getElementById("words-slide-count"),announcement=document.getElementById("words-slide-announcement"),prev=document.getElementById("words-prev"),next=document.getElementById("words-next"),memoryCards=[],directoryTabs=[],selected=0;
 var directory=document.getElementById("words-directory"),directoryTitle=document.getElementById("words-directory-title"),directoryList=document.getElementById("words-directory-list");
 function showMemory(n,animate,direction){
   if(!memoryCards.length)return;
@@ -733,20 +723,15 @@ function showMemory(n,animate,direction){
   memoryCards.forEach(function(card,i){
     card.hidden=i!==selected;
     card.classList.remove("words-slide-enter");
-    memoryTabs[i].setAttribute("aria-current",i===selected?"true":"false");
     directoryTabs[i].setAttribute("aria-current",i===selected?"true":"false");
   });
-  var focusedTab=memoryTabs.indexOf(document.activeElement)!==-1;
-  var count=memoryCards.length, visible=count>2?[(selected+count-1)%count,selected,(selected+1)%count]:count===2?[selected,(selected+1)%count]:[selected];
-  tabs.replaceChildren.apply(tabs,visible.map(function(i){return memoryTabs[i]}));
-  if(focusedTab)memoryTabs[selected].focus({preventScroll:true});
   var active=memoryCards[selected];
   if(animate&&selected!==previous&&document.documentElement.dataset.motion==="on"){
     active.style.setProperty("--words-slide-offset",(direction|| (selected>previous?1:-1))>0?"10px":"-10px");
     active.classList.add("words-slide-enter");
   }
   counter.textContent="Testimonial "+(selected+1)+" of "+memoryCards.length;
-  if(animate)announcement.textContent=memoryTabs[selected].textContent+", "+(selected+1)+" of "+memoryCards.length;
+  if(animate)announcement.textContent=directoryTabs[selected].textContent+", "+(selected+1)+" of "+memoryCards.length;
 }
 function initMemories(){
   memoryCards.forEach(function(card,i){
@@ -754,20 +739,17 @@ function initMemories(){
     var name=card.querySelector("footer strong").textContent;
     card.setAttribute("aria-roledescription","slide");
     card.setAttribute("aria-label",name+", "+(i+1)+" of "+memoryCards.length);
-    var tab=node("button","words-slide-tab",name);
-    tab.type="button";tab.dir="auto";
-    tab.setAttribute("aria-controls",card.id);
-    tab.addEventListener("click",function(){showMemory(i,true)});
-    tabs.appendChild(tab);memoryTabs.push(tab);grid.appendChild(card);
+    grid.appendChild(card);
     var choice=node("button","",name);choice.type="button";choice.dir="auto";choice.setAttribute("aria-controls",card.id);
-    choice.addEventListener("click",function(){directory.open=false;showMemory(i,true);memoryTabs[selected].focus({preventScroll:true})});
+    choice.addEventListener("click",function(){directory.open=false;showMemory(i,true);grid.focus({preventScroll:true})});
     directoryList.appendChild(choice);directoryTabs.push(choice);
   });
   showMemory(0,false);
   collection.hidden=false;
   var multiple=memoryCards.length>1;
-  nav.hidden=counter.hidden=directory.hidden=!multiple;
-  directoryTitle.textContent="Browse all "+memoryCards.length+" testimonials";
+  prev.hidden=next.hidden=counter.hidden=directory.hidden=!multiple;
+  body.classList.toggle("words-single",!multiple);
+  directoryTitle.textContent="Show all "+memoryCards.length+" testimonials";
   if(!multiple)return;
   grid.tabIndex=0;
   grid.setAttribute("role","group");
@@ -775,7 +757,7 @@ function initMemories(){
   prev.addEventListener("click",function(){showMemory(selected-1,true,-1)});
   next.addEventListener("click",function(){showMemory(selected+1,true,1)});
   carousel.addEventListener("keydown",function(event){
-    if(event.target!==grid&&!event.target.closest(".words-slide-arrow,.words-slide-tab"))return;
+    if(event.target!==grid&&!event.target.closest(".words-slide-arrow"))return;
     if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
     if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();var step=event.key==="ArrowRight"?1:-1;showMemory(selected+step,true,step)}
     else if(event.key==="Home"||event.key==="End"){event.preventDefault();showMemory(event.key==="Home"?0:memoryCards.length-1,true)}
