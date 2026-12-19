@@ -427,15 +427,15 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 #words .words-directory summary::-webkit-details-marker{display:none}
 #words .words-directory summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 1px 3px 2px}
 #words .words-directory[open] summary::after{transform:rotate(225deg);margin:4px 1px 0 2px}
-#words .words-directory-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px;padding:12px;margin-top:8px;border:1px solid var(--tribute-line);border-radius:12px;background:var(--panel);text-align:left}
-#words .words-directory-list button{border:1px solid transparent;background:transparent;color:var(--ink);padding:9px 10px;border-radius:8px;font:inherit;font-size:.86rem;cursor:pointer;overflow-wrap:anywhere;text-align:start}
+#words .words-directory-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px;padding:12px;margin-top:8px;border:1px solid var(--tribute-line);border-radius:12px;background:var(--panel);text-align:center}
+#words .words-directory-list button{border:1px solid transparent;background:transparent;color:var(--ink);padding:9px 10px;border-radius:8px;font:inherit;font-size:.86rem;cursor:pointer;overflow-wrap:anywhere;text-align:center}
 #words .words-directory-list button:hover,#words .words-directory-list button[aria-current="true"]{background:var(--tribute-cream);color:var(--tribute-accent);border-color:var(--tribute-line)}
 #words .words-directory summary:focus-visible,#words .words-directory-list button:focus-visible,#words .words-next-footer:focus-visible{outline:2px solid var(--tribute-accent);outline-offset:3px}
 #words .words-bottom-nav{display:flex;justify-content:flex-end;margin-top:14px}
 #words .words-next-footer{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--tribute-accent);border-radius:9px;background:var(--tribute-cream);color:var(--tribute-accent);font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}
 #words .words-next-footer:hover{background:var(--panel)}
 #words .words-carousel{max-width:880px;min-width:0;margin-inline:auto;position:relative}
-#words .words-carousel-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"prev names next";gap:12px;align-items:center;margin-bottom:14px}
+#words .words-carousel-nav{display:grid;grid-template-columns:132px minmax(0,1fr) 132px;grid-template-areas:"prev names next";gap:12px;align-items:center;margin-bottom:14px}
 #words #words-prev{grid-area:prev}
 #words #words-next{grid-area:next}
 #words .words-slide-tabs{grid-area:names}
@@ -444,8 +444,8 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 #words #words-next{background:var(--tribute-cream);border-color:var(--tribute-accent)}
 #words .words-slide-arrow svg{flex:none}
 #words .words-slide-arrow:hover{border-color:var(--tribute-accent);background:var(--tribute-cream)}
-#words .words-slide-tabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:5px 10px;min-width:0}
-#words .words-slide-tab{display:grid;justify-items:center;align-content:center;gap:6px;min-width:0;min-height:44px;padding:5px 8px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.82rem;line-height:1.35;text-align:center;cursor:pointer;overflow-wrap:anywhere}
+#words .words-slide-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:stretch;text-align:center;gap:5px 10px;min-width:0}
+#words .words-slide-tab{display:grid;justify-items:center;justify-content:center;align-content:center;gap:6px;width:100%;min-width:0;min-height:44px;padding:5px 8px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.82rem;line-height:1.35;text-align:center;cursor:pointer;overflow-wrap:anywhere}
 #words .words-slide-tab::before{content:"";display:block;width:8px;height:8px;border-radius:99px;background:var(--tribute-line)}
 #words .words-slide-tab{opacity:.58}
 :root[data-motion="on"] #words .words-slide-tab{transition:opacity .2s ease}
