@@ -430,18 +430,14 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 #words .words-directory-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px;padding:12px;margin-top:8px;border:1px solid var(--tribute-line);border-radius:12px;background:var(--panel);text-align:center}
 #words .words-directory-list button{border:1px solid transparent;background:transparent;color:var(--ink);padding:9px 10px;border-radius:8px;font:inherit;font-size:.86rem;cursor:pointer;overflow-wrap:anywhere;text-align:center}
 #words .words-directory-list button:hover,#words .words-directory-list button[aria-current="true"]{background:var(--tribute-cream);color:var(--tribute-accent);border-color:var(--tribute-line)}
-#words .words-directory summary:focus-visible,#words .words-directory-list button:focus-visible,#words .words-next-footer:focus-visible{outline:2px solid var(--tribute-accent);outline-offset:3px}
-#words .words-bottom-nav{display:flex;justify-content:flex-end;margin-top:14px}
-#words .words-next-footer{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--tribute-accent);border-radius:9px;background:var(--tribute-cream);color:var(--tribute-accent);font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}
-#words .words-next-footer:hover{background:var(--panel)}
+#words .words-directory summary:focus-visible,#words .words-directory-list button:focus-visible{outline:2px solid var(--tribute-accent);outline-offset:3px}
 #words .words-carousel{max-width:880px;min-width:0;margin-inline:auto;position:relative}
-#words .words-carousel-nav{display:grid;grid-template-columns:132px minmax(0,1fr) 132px;grid-template-areas:"prev names next";gap:12px;align-items:center;margin-bottom:14px}
+#words .words-carousel-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-areas:"prev names next";gap:12px;align-items:center;margin-bottom:14px}
 #words #words-prev{grid-area:prev}
 #words #words-next{grid-area:next}
 #words .words-slide-tabs{grid-area:names}
 #words .words-carousel [hidden],#words .words-slide-count[hidden]{display:none!important}
-#words .words-slide-arrow{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--tribute-line);border-radius:9px;background:var(--panel);color:var(--tribute-accent);cursor:pointer;padding:8px 10px;font:inherit;font-weight:700;font-size:.8rem;white-space:nowrap}
-#words #words-next{background:var(--tribute-cream);border-color:var(--tribute-accent)}
+#words .words-slide-arrow{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--tribute-line);border-radius:50%;background:var(--panel);color:var(--tribute-accent);cursor:pointer;padding:0}
 #words .words-slide-arrow svg{flex:none}
 #words .words-slide-arrow:hover{border-color:var(--tribute-accent);background:var(--tribute-cream)}
 #words .words-slide-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:stretch;text-align:center;gap:5px 10px;min-width:0}
@@ -473,7 +469,7 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 :root[data-motion="on"] #words .words-card.words-slide-enter{animation:words-slide-enter .34s ease-out}
 @keyframes words-slide-enter{from{opacity:.45;transform:translateX(var(--words-slide-offset,8px))}to{opacity:1;transform:translateX(0)}}
 @media(max-width:560px){
- #words .words-carousel-nav{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"names names" "prev next";gap:9px}
+ #words .words-carousel-nav{grid-template-columns:44px minmax(0,1fr) 44px;grid-template-areas:"prev names next";gap:5px}
  #words .words-directory{text-align:center}
  #words .words-directory-list{grid-template-columns:repeat(2,minmax(0,1fr))}
  #words .words-slide-tabs{gap:3px 5px}
@@ -644,12 +640,11 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
  <div class="words-carousel" id="words-carousel" role="region" aria-roledescription="carousel" aria-labelledby="words-collection-title">
   <details class="words-directory" id="words-directory" hidden><summary id="words-directory-title">Browse all testimonials</summary><div class="words-directory-list" id="words-directory-list" role="group" aria-label="Choose a testimonial"></div></details>
   <div class="words-carousel-nav" id="words-carousel-nav" hidden>
-   <button type="button" class="words-slide-arrow" id="words-prev" aria-controls="words-grid" aria-label="Previous testimonial"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Previous</span></button>
+   <button type="button" class="words-slide-arrow" id="words-prev" aria-controls="words-grid" aria-label="Previous testimonial"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
    <div class="words-slide-tabs" id="words-slide-tabs" role="group" aria-label="Select a memory"></div>
-   <button type="button" class="words-slide-arrow" id="words-next" aria-controls="words-grid" aria-label="Next testimonial"><span>Next testimonial</span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+   <button type="button" class="words-slide-arrow" id="words-next" aria-controls="words-grid" aria-label="Next testimonial"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
   </div>
   <div id="words-grid" class="words-grid"></div>
-  <div class="words-bottom-nav" id="words-bottom-nav" hidden><button type="button" class="words-next-footer" id="words-next-footer" aria-controls="words-grid">Read next testimonial <span aria-hidden="true">→</span></button></div>
   <span id="words-slide-announcement" class="words-slide-announcement" aria-live="polite" aria-atomic="true"></span>
  </div>
 </section><noscript><p class="words-note">Enable JavaScript to read submitted memories or share your own.</p></noscript></div></section>
@@ -730,7 +725,7 @@ var submissionsOpen=true; // Email delivery confirmed by the maintainer on 2026-
 var testing=!submissionsOpen&&new URLSearchParams(location.search).get("test-memory")==="1";
 var busy=false;
 var collection=document.getElementById("words-collection"),loadStatus=document.getElementById("words-load-status"),carousel=document.getElementById("words-carousel"),nav=document.getElementById("words-carousel-nav"),tabs=document.getElementById("words-slide-tabs"),counter=document.getElementById("words-slide-count"),announcement=document.getElementById("words-slide-announcement"),prev=document.getElementById("words-prev"),next=document.getElementById("words-next"),memoryCards=[],memoryTabs=[],directoryTabs=[],selected=0;
-var directory=document.getElementById("words-directory"),directoryTitle=document.getElementById("words-directory-title"),directoryList=document.getElementById("words-directory-list"),bottomNav=document.getElementById("words-bottom-nav"),nextFooter=document.getElementById("words-next-footer");
+var directory=document.getElementById("words-directory"),directoryTitle=document.getElementById("words-directory-title"),directoryList=document.getElementById("words-directory-list");
 function showMemory(n,animate,direction){
   if(!memoryCards.length)return;
   var previous=selected;
@@ -771,7 +766,7 @@ function initMemories(){
   showMemory(0,false);
   collection.hidden=false;
   var multiple=memoryCards.length>1;
-  nav.hidden=counter.hidden=directory.hidden=bottomNav.hidden=!multiple;
+  nav.hidden=counter.hidden=directory.hidden=!multiple;
   directoryTitle.textContent="Browse all "+memoryCards.length+" testimonials";
   if(!multiple)return;
   grid.tabIndex=0;
@@ -779,9 +774,8 @@ function initMemories(){
   grid.setAttribute("aria-label","Memory. Use left and right arrow keys to change memory.");
   prev.addEventListener("click",function(){showMemory(selected-1,true,-1)});
   next.addEventListener("click",function(){showMemory(selected+1,true,1)});
-  nextFooter.addEventListener("click",function(){showMemory(selected+1,true,1);grid.focus({preventScroll:true});grid.scrollIntoView({block:"start",behavior:document.documentElement.dataset.motion==="on"?"smooth":"auto"})});
   carousel.addEventListener("keydown",function(event){
-    if(event.target!==grid&&!event.target.closest(".words-slide-arrow,.words-slide-tab,.words-next-footer"))return;
+    if(event.target!==grid&&!event.target.closest(".words-slide-arrow,.words-slide-tab"))return;
     if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
     if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();var step=event.key==="ArrowRight"?1:-1;showMemory(selected+step,true,step)}
     else if(event.key==="Home"||event.key==="End"){event.preventDefault();showMemory(event.key==="Home"?0:memoryCards.length-1,true)}
