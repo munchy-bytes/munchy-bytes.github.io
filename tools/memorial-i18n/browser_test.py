@@ -30,16 +30,13 @@ try:
                 expect(page.locator("#words-form")).to_have_attribute("action", "#")
                 page.evaluate("document.fonts.ready")
                 switch = page.locator("#memorial-language-switch")
-                expect(switch).to_have_text("en/ع")
+                expect(switch).to_have_text("English" if lang == "ar" else "عربي")
                 expect(page.locator("#mb-bar .mb-settings #memorial-language-switch")).to_have_count(1)
                 if lang == "ar":
                     expect(page.locator("#mb-bar nav")).to_have_css("justify-content", "flex-start")
                     expect(page.locator("#mb-bar nav")).to_have_css("direction", "rtl")
                 expect(switch).to_have_attribute("hreflang", "en" if lang == "ar" else "ar")
                 assert switch.bounding_box()["width"] < 100
-                active = switch.locator(".memorial-lang-" + lang)
-                inactive = switch.locator(".memorial-lang-" + ("en" if lang == "ar" else "ar"))
-                assert active.evaluate("el=>getComputedStyle(el).backgroundColor") != inactive.evaluate("el=>getComputedStyle(el).backgroundColor")
                 research = page.locator("#research .publication-title, #research .publication-authors")
                 expect(research).to_have_count(6)
                 for entry in research.all():

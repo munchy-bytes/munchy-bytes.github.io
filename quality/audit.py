@@ -55,6 +55,11 @@ def check_page(page,file,theme):
     page.goto(url,wait_until='networkidle')
     page.add_script_tag(path=os.environ.get('AXE','node_modules/axe-core/axe.min.js'))
     if theme=='light':
+        if name in ('memorial.html','ar/memorial.html'):
+            switch=page.locator('#mb-bar .mb-settings #memorial-language-switch')
+            expected='English' if name.startswith('ar/') else 'عربي'
+            if switch.count()!=1 or switch.inner_text().strip()!=expected:
+                error(name+': incorrect destination-language button')
 
         if name=='ar/memorial.html':
             page.wait_for_selector('#words-grid .words-card footer',state='attached')

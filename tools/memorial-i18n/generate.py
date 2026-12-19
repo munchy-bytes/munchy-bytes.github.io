@@ -111,8 +111,8 @@ def build():
     result=result.replace('id="personal-remembrance" aria-labelledby="remembrance-title" lang="en"','id="personal-remembrance" aria-labelledby="remembrance-title" lang="ar"')
     result=result.replace('<link rel="canonical" href="https://munchy-bytes.github.io/memorial.html">','<link rel="canonical" href="https://munchy-bytes.github.io/ar/memorial.html">')
     result=result.replace('<meta property="og:url" content="https://munchy-bytes.github.io/memorial.html">','<meta property="og:url" content="https://munchy-bytes.github.io/ar/memorial.html">\n<meta property="og:locale" content="ar_LB">')
-    assert result.count('<a id="memorial-language-switch" class="memorial-language-switch" href="ar/memorial.html" hreflang="ar" aria-label="Read this memorial in Arabic" dir="ltr">')==1
-    result=result.replace('<a id="memorial-language-switch" class="memorial-language-switch" href="ar/memorial.html" hreflang="ar" aria-label="Read this memorial in Arabic" dir="ltr">','<a id="memorial-language-switch" class="memorial-language-switch" href="memorial.html" hreflang="en" aria-label="Read this memorial in English" dir="ltr">',1)
+    assert result.count('<a id="memorial-language-switch" class="memorial-language-switch" href="ar/memorial.html" hreflang="ar" lang="ar" dir="rtl">عربي</a>')==1
+    result=result.replace('<a id="memorial-language-switch" class="memorial-language-switch" href="ar/memorial.html" hreflang="ar" lang="ar" dir="rtl">عربي</a>','<a id="memorial-language-switch" class="memorial-language-switch" href="memorial.html" hreflang="en" lang="en" dir="ltr">English</a>',1)
     result=result.replace('id="words-prev"','id="words-prev"').replace('aria-label="الشهادة السابقة">‹','aria-label="الشهادة السابقة">›').replace('aria-label="الشهادة التالية">›','aria-label="الشهادة التالية">‹')
     # Translate the two archived screenshots as separate, clearly labelled text.
     # The exact image and source link are retained in the shared English template.
