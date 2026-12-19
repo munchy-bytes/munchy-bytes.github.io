@@ -28,7 +28,9 @@ try:
                 expect(page.locator("#words-grid .words-card")).to_have_count(count)
                 expect(page.locator("#words-next")).to_be_visible()
                 expect(page.locator("#words-form")).to_have_attribute("action", "#")
-                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"), f"{lang} {width}: horizontal overflow"
+                overflow = page.evaluate("""() => ({width: innerWidth, scroll: document.documentElement.scrollWidth, elements: [...document.querySelectorAll('body *')].map(el=>({tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'svg',l:Math.round(el.getBoundingClientRect().left),r:Math.round(el.getBoundingClientRect().right),w:Math.round(el.getBoundingClientRect().width)})).filter(el=>el.w>0&&(el.l<-2||el.r>innerWidth+2)).slice(0,30)})""")
+                print("Layout:", lang, width, json.dumps(overflow), flush=True)
+                assert overflow["scroll"] <= width + 2, f"{lang} {width}: horizontal overflow"
                 page.screenshot(path=OUT / f"{lang}-{width}-hero.png", animations="disabled")
                 page.locator("#words").scroll_into_view_if_needed()
                 if lang == "ar":

@@ -14,6 +14,14 @@ jobs:
           python-version: '3.12'
       - name: Check generated page
         run: python tools/memorial-i18n/generate.py --check
+      - uses: actions/checkout@v4
+        with:
+          repository: munchy-bytes/FreeDevCertifications
+          path: .preview-fdc
+      - name: Include cross-project CV thumbnail in isolated preview
+        run: |
+          mkdir -p docs/FreeDevCertifications/assets
+          find .preview-fdc -name ahmad-traboulsi-cv-preview.png -print -quit | xargs -r -I{} cp "{}" docs/FreeDevCertifications/assets/
       - name: Install browser test
         run: pip install playwright==1.51.0
       - name: Check responsive layouts and interactions
