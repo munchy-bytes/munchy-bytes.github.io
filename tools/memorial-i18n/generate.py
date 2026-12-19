@@ -110,6 +110,26 @@ def build():
     result=result.replace('<meta property="og:url" content="https://munchy-bytes.github.io/memorial.html">','<meta property="og:url" content="https://munchy-bytes.github.io/ar/memorial.html">\n<meta property="og:locale" content="ar_LB">')
     result=result.replace('<a id="memorial-language-switch" class="memorial-language-switch" href="ar/memorial.html" hreflang="ar" lang="ar" aria-label="Read this memorial in Arabic">العربية</a>','<a id="memorial-language-switch" class="memorial-language-switch" href="memorial.html" hreflang="en" lang="en" aria-label="Read this memorial in English">English</a>')
     result=result.replace('id="words-prev"','id="words-prev"').replace('aria-label="الشهادة السابقة">‹','aria-label="الشهادة السابقة">›').replace('aria-label="الشهادة التالية">›','aria-label="الشهادة التالية">‹')
+    # Translate the two archived screenshots as separate, clearly labelled text.
+    # The exact image and source link are retained in the shared English template.
+    archived=json.loads((HERE/'archived-ar.json').read_text())
+    def archived_block(key, collapsible=False):
+        item=archived[key]
+        assert item['source'] in result, f"Missing archived source for {key}"
+        title=html.escape(item['heading'])
+        paras=''.join('<p>'+html.escape(paragraph)+'</p>' for paragraph in item['paragraphs'])
+        if item.get('hashtags'):
+            paras+='<p lang="en" dir="ltr">'+html.escape(item['hashtags'])+'</p>'
+        quote='<blockquote>'+paras+'</blockquote>'
+        if collapsible:
+            return '<details class="archived-translation" id="menacomm-translation" lang="ar" dir="rtl"><summary>'+title+'</summary>'+quote+'</details>'
+        return '<div class="archived-translation" id="cv-translation" lang="ar" dir="rtl"><h4>'+title+'</h4>'+quote+'</div>'
+    cv_end='</figure>\n</div></section>\n<script>(function(){\n var documentPreview'
+    assert result.count(cv_end)==1
+    result=result.replace(cv_end,'</figure>'+archived_block('cv')+'\n</div></section>\n<script>(function(){\n var documentPreview',1)
+    conference_end='</figure>\n    </div>\n  </div>\n</section>\n<section class="mem-section" id="flairs"'
+    assert result.count(conference_end)==1
+    result=result.replace(conference_end,'</figure>\n    </div>'+archived_block('menacomm',True)+'\n  </div>\n</section>\n<section class="mem-section" id="flairs"',1)
     # Shared-header script creates a few English labels at DOMContentLoaded. Localize them without changing other sites.
     tail='<script>document.addEventListener("DOMContentLoaded",()=>{const f=document.querySelector(".mb-flower");if(f){f.href=location.pathname+"#main";f.title="في ذكرى أحمد";f.setAttribute("aria-label",f.title)}const s=document.querySelector(".mb-auto");if(s){s.title="استخدام مظهر النظام";s.setAttribute("aria-label",s.title)}const l=document.querySelector(".mb-settings label");if(l&&l.firstChild&&l.firstChild.nodeType===3)l.firstChild.textContent="الحركة";const nav=document.querySelector("#mb-explore a[href=\'/memorial.html\']");if(nav)nav.href=location.pathname});</script>'
     result=result.replace('</head>','<style>\n'+(HERE/'rtl.css').read_text()+'\n</style></head>',1).replace('</body></html>',tail+'</body></html>')

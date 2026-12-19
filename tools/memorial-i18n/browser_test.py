@@ -28,6 +28,23 @@ try:
                 expect(page.locator("#words-grid .words-card")).to_have_count(count)
                 expect(page.locator("#words-next")).to_be_visible()
                 expect(page.locator("#words-form")).to_have_attribute("action", "#")
+                page.evaluate("document.fonts.ready")
+                if lang == "ar":
+                    # Font is real and loaded from the local preview, not a fallback.
+                    result=page.evaluate("""async () => {
+                        const heading=await document.fonts.load('700 24px "Noto Kufi Arabic"', 'أحمد');
+                        const body=await document.fonts.load('400 16px "Noto Kufi Arabic"', 'أحمد');
+                        return {heading:heading.length,body:body.length,family:getComputedStyle(document.body).fontFamily};
+                    }""")
+                    assert result["heading"] and result["body"] and "Noto Kufi Arabic" in result["family"], result
+                    expect(page.locator(".hero-roles")).to_contain_text("خبير في هندسة البرمجيات")
+                    expect(page.locator("#teaching")).to_contain_text("نظرية المخططات")
+                    expect(page.locator("#research")).to_contain_text("كود المصدر")
+                    expect(page.locator("#cv-translation")).to_contain_text("عشر سنوات من الخبرة")
+                    expect(page.locator("#journey-cv img")).to_have_attribute("src", "/FreeDevCertifications/assets/ahmad-traboulsi-cv-preview.png")
+                    expect(page.locator(".conference-post img")).to_have_attribute("src", "assets/memorial/menacomm-hadi-tribute.jpg")
+                else:
+                    expect(page.locator("#cv-translation, #menacomm-translation")).to_have_count(0)
                 overflow = page.evaluate("""() => ({width: innerWidth, scroll: document.documentElement.scrollWidth, elements: [...document.querySelectorAll('body *')].map(el=>({tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'svg',l:Math.round(el.getBoundingClientRect().left),r:Math.round(el.getBoundingClientRect().right),w:Math.round(el.getBoundingClientRect().width)})).filter(el=>el.w>0&&(el.l<-2||el.r>innerWidth+2)).slice(0,30)})""")
                 print("Layout:", lang, width, json.dumps(overflow), flush=True)
                 assert overflow["scroll"] <= width + 2, f"{lang} {width}: horizontal overflow"
@@ -51,6 +68,14 @@ try:
                 page.locator("#encouragement-toggle").click()
                 expect(page.locator("#encouragement-toggle")).to_have_attribute("aria-expanded", "true")
                 page.locator("#encouragement-toggle").click()
+                if lang == "ar":
+                    page.locator("#cv-translation").scroll_into_view_if_needed()
+                    page.locator("#cv-translation").screenshot(path=OUT / f"{lang}-{width}-cv-translation.png", animations="disabled")
+                    page.locator("#menacomm-translation summary").click()
+                    expect(page.locator("#menacomm-translation")).to_have_attribute("open", "")
+                    expect(page.locator("#menacomm-translation")).to_contain_text("قريتي الجنوبية")
+                    page.locator("#menacomm-translation").screenshot(path=OUT / f"{lang}-{width}-menacomm-translation.png", animations="disabled")
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 2
                 page.locator("#legacy").scroll_into_view_if_needed()
                 page.screenshot(path=OUT / f"{lang}-{width}-legacy.png", animations="disabled")
                 page.goto(base + path + "#words", wait_until="domcontentloaded")
