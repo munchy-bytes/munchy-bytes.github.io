@@ -58,6 +58,10 @@ try:
                     assert result["heading"] and result["body"] and "Noto Kufi Arabic" in result["family"], result
                     expect(page.locator(".hero-roles")).to_contain_text("خبير في هندسة البرمجيات")
                     expect(page.locator("#teaching")).to_contain_text("نظرية المخططات")
+                    expect(page.locator("#student-achievements-title")).to_have_text("أثره في إنجازات طلابه")
+                    expect(page.locator("#student-achievements-title")).to_have_css("text-align", "right")
+                    expect(page.locator(".conference-post + figcaption a")).to_have_text("كلمة بعد تقديم البحث في المؤتمر على Linkedin")
+                    expect(page.locator("#menacomm-translation summary")).to_have_text("اقرأ ترجمة المنشور")
                     expect(page.locator("#research")).to_contain_text("كود المصدر")
                     expect(page.locator("#cv-translation")).to_contain_text("عشر سنوات من الخبرة")
                     expect(page.locator("#journey-cv img")).to_have_attribute("src", "/FreeDevCertifications/assets/ahmad-traboulsi-cv-preview.png")

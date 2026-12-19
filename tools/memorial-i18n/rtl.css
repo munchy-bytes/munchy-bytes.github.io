@@ -53,3 +53,5 @@ html[lang="ar"] .archived-translation[open] summary{margin-bottom:14px}
 html[lang="ar"] .archived-translation summary:focus-visible{outline:2px solid var(--tribute-accent);outline-offset:4px}
 html[lang="ar"] .words-card blockquote[lang="en"]{font-family:Arial,sans-serif}
 html[lang="ar"] button,html[lang="ar"] select,html[lang="ar"] input,html[lang="ar"] textarea{font-family:inherit}
+
+html[lang="ar"] #student-achievements-title{text-align:right}
