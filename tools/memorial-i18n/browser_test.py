@@ -40,7 +40,7 @@ try:
 
                 expect(page.locator("#mb-bar .mb-settings #memorial-language-switch")).to_have_count(1)
                 if lang == "ar":
-                    expect(page.locator("#mb-bar nav")).to_have_css("justify-content", "flex-start")
+                    expect(page.locator("#mb-bar nav")).to_have_css("justify-content", "center")
                     expect(page.locator("#mb-bar nav")).to_have_css("direction", "rtl")
                 expect(switch).to_have_attribute("hreflang", "en" if lang == "ar" else "ar")
                 assert switch.bounding_box()["width"] < 100

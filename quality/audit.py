@@ -62,6 +62,8 @@ def check_page(page,file,theme):
                 error(name+': incorrect destination-language button')
             elif not switch.evaluate("""el=>{const s=getComputedStyle(el);return s.borderTopStyle==='solid' && s.borderTopWidth==='1px' && s.height==='38px'}"""):
                 error(name+': missing language-button border or wrong control height')
+            if page.locator('#mb-bar nav').evaluate('el=>getComputedStyle(el).justifyContent')!='center':
+                error(name+': navigation links not centered')
             padding=page.locator('#mb-bar').evaluate("el=>[getComputedStyle(el).paddingLeft,getComputedStyle(el).paddingRight].map(parseFloat)")
             if any(value>25 for value in padding):error(name+': excessive header gutter')
             arabic=name.startswith('ar/')
