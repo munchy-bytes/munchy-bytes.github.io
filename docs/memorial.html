@@ -130,7 +130,23 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 .student-achievements h3{font-family:var(--tribute-serif);font-weight:400;font-size:clamp(1.35rem,2.5vw,1.75rem);color:var(--ink);margin:0 0 16px}
 .achievement-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
 @media(max-width:1050px){.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.achievement-encouragement{margin:16px 0 0!important;font-size:.9rem;color:var(--muted);line-height:1.65}.achievement-encouragement a{font-weight:650;color:var(--tribute-accent);text-underline-offset:3px}
+.encouragement{margin:clamp(28px,4vw,42px) 0 0;text-align:left;padding:clamp(16px,2.7vw,26px);background:linear-gradient(140deg,var(--tribute-cream),var(--tribute-peach));border:1px solid var(--tribute-line);border-radius:14px}
+.encouragement h3{font-family:var(--tribute-serif);font-weight:400;font-size:clamp(1.45rem,2.7vw,1.9rem);color:var(--tribute-ink);margin:0 0 8px}
+.encouragement .encouragement-intro{font-size:.9rem;line-height:1.65;margin:0 0 17px;color:var(--tribute-sub)}
+.encouragement-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:stretch}
+.encouragement-item{margin:0;min-width:0;display:flex;flex-direction:column;padding:10px;background:var(--panel);border:1px solid var(--tribute-line);border-radius:11px;box-shadow:0 3px 9px #5430180c}
+.encouragement-item[hidden],.encouragement-toggle[hidden]{display:none!important}
+.encouragement-item figcaption{font-size:.74rem;font-weight:650;line-height:1.4;color:var(--tribute-accent);margin:0 0 8px}
+.encouragement-preview{display:block;cursor:zoom-in;border-radius:6px;overflow:hidden;background:#fff;line-height:0;margin:auto 0}
+.encouragement-preview img{display:block;width:100%;height:auto;object-fit:contain}
+.encouragement-preview:focus-visible,.encouragement-toggle:focus-visible{outline:2px solid var(--tribute-accent);outline-offset:3px}
+.encouragement-actions{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;margin-top:17px}
+.encouragement-toggle{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 16px;border-radius:9px;border:1px solid var(--tribute-line);background:var(--panel);color:var(--tribute-accent);font:inherit;font-weight:700;font-size:.86rem;cursor:pointer}
+.encouragement-toggle:hover{border-color:var(--tribute-accent)}.encouragement-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.encouragement .encouragement-source{font-size:.76rem;color:var(--tribute-sub);margin:0;text-align:center;line-height:1.5}
+.encouragement-source a{color:var(--tribute-accent)}
+@media(max-width:900px){.encouragement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.encouragement-grid{grid-template-columns:minmax(0,1fr)}.encouragement-item{padding:8px}.encouragement-preview{margin:0}}
 .achievement-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--tribute-line);border-radius:12px;background:var(--panel)}
 .achievement-preview{display:block;aspect-ratio:1/1;overflow:hidden;background:#f3f2ef;border-bottom:1px solid var(--tribute-line);line-height:0}
 .achievement-preview img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
@@ -579,7 +595,98 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 <div class="achievement-info"><h4>Yala Tour</h4><p>Final year project</p><p class="achievement-credit">Nour Salloum</p><p class="achievement-source"><time datetime="2024-06-27">June 27, 2024</time> · Source: <a class="source-link" href="https://www.linkedin.com/posts/nour-salloum_excited-to-share-my-final-year-project-ugcPost-7212074623058722818-F0wm/" target="_blank" rel="noopener noreferrer">LinkedIn post ↗</a></p><details class="achievement-post"><summary>Read post summary</summary><div class="achievement-post-body"><p>Nour celebrated completing Yala Tour, a mobile application designed to help people explore Lebanon and discover local attractions. The project gave her practical experience developing mobile apps and integrating several technologies.</p><p><strong>Technology:</strong> Android Studio, Java, Firebase Authentication, Firestore, Google Maps API and Cloud Messaging.</p><p><strong>Project features:</strong> social posts and interaction, creating and joining trips, reviews and ratings of tourism sites, location tracking and real-time notifications.</p><p>She expressed pride in her work and hoped the app would contribute to local tourism in Lebanon. She thanked those who guided her, particularly Dr. Ahmad Traboulsi.</p><p><strong>Ahmad’s reply:</strong> “Congrats Nour &amp; I wish you the best of luck!”</p></div></details></div>
 </article>
 </div>
-<p class="achievement-encouragement">Ahmad’s encouragement extended beyond the classroom. His <a href="https://www.linkedin.com/in/ahmad-traboulsi/recent-activity/comments" target="_blank" rel="noopener noreferrer">LinkedIn comments</a> offer another glimpse of how he celebrated the achievements of his students and colleagues.</p></section>
+</section>
+<section class="encouragement" id="encouragement" aria-labelledby="encouragement-title">
+<h3 id="encouragement-title">A Legacy of Encouragement</h3>
+<p class="encouragement-intro">Ahmad celebrated the achievements of his students, friends and colleagues with genuine encouragement. These are some of the words he left behind.</p>
+<div class="encouragement-grid" id="encouragement-gallery">
+<figure class="encouragement-item">
+<figcaption>On Zahraa Swaidan’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-20.png" data-caption="Ahmad’s comment on Zahraa Swaidan’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Zahraa Swaidan’s post"><img src="assets/memorial/encouragement/comment-20.png" alt="Ahmad Traboulsi: Good job. You deserve all the credit! And i am looking forward to more projects done by you." width="486" height="149" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="encouragement-item">
+<figcaption>On Hassan Shahrour’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-18.png" data-caption="Ahmad’s comment on Hassan Shahrour’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Hassan Shahrour’s post"><img src="assets/memorial/encouragement/comment-18.png" alt="Ahmad Traboulsi: At the first glance someone would think you are just browsing Linkedin. The attention to details is amazing!!" width="486" height="129" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="encouragement-item">
+<figcaption>On Hadi Fadlallah’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-29.png" data-caption="Ahmad’s comment on Hadi Fadlallah’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Hadi Fadlallah’s post"><img src="assets/memorial/encouragement/comment-29.png" alt="Ahmad Traboulsi: Congrats to all my students mentioned in this list, Especially COMP-420 students." width="486" height="129" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="encouragement-item">
+<figcaption>On Nour Salloum’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-16.png" data-caption="Ahmad’s comment on Nour Salloum’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Nour Salloum’s post"><img src="assets/memorial/encouragement/comment-16.png" alt="Ahmad Traboulsi: Congrats Nour &amp; I wish you the best of luck!" width="486" height="109" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="encouragement-item">
+<figcaption>On Sophia Chen’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-33.png" data-caption="Ahmad’s comment on Sophia Chen’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Sophia Chen’s post"><img src="assets/memorial/encouragement/comment-33.png" alt="Ahmad Traboulsi: Sophia C. Never been prouder of my colleague and business co-founder. he pushes all of us forward." width="486" height="129" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="encouragement-item">
+<figcaption>On Ossama Noureddine’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-03.png" data-caption="Ahmad’s comment on Ossama Noureddine’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Ossama Noureddine’s post"><img src="assets/memorial/encouragement/comment-03.png" alt="Ahmad Traboulsi: Stay safe and keep going!" width="486" height="109" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="encouragement-item">
+<figcaption>On Hassan Shahrour’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-19.png" data-caption="Ahmad’s comment on Hassan Shahrour’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Hassan Shahrour’s post"><img src="assets/memorial/encouragement/comment-19.png" alt="Ahmad Traboulsi: You deserve all the credit guys. Kudos.." width="486" height="129" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="encouragement-item">
+<figcaption>On Hadi Soufan’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-15.png" data-caption="Ahmad’s comment on Hadi Soufan’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Hadi Soufan’s post"><img src="assets/memorial/encouragement/comment-15.png" alt="Ahmad Traboulsi: Congrats !!" width="486" height="109" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="encouragement-item">
+<figcaption>On Hadi Soufan’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-17.png" data-caption="Ahmad’s comment on Hadi Soufan’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Hadi Soufan’s post"><img src="assets/memorial/encouragement/comment-17.png" alt="Ahmad Traboulsi: Godspeed Hadi 💪🏻" width="486" height="109" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="encouragement-item">
+<figcaption>On Hiba Rezek’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-10.png" data-caption="Ahmad’s comment on Hiba Rezek’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Hiba Rezek’s post"><img src="assets/memorial/encouragement/comment-10.png" alt="Ahmad Traboulsi: Godspeed Hiba!" width="486" height="109" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="encouragement-item">
+<figcaption>On Hiba Rezek’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-14.png" data-caption="Ahmad’s comment on Hiba Rezek’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Hiba Rezek’s post"><img src="assets/memorial/encouragement/comment-14.png" alt="Ahmad Traboulsi: Congrats Hiba! Godspeed ✌🏻" width="486" height="129" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="encouragement-item">
+<figcaption>On Haidar Jomaa’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-11.png" data-caption="Ahmad’s comment on Haidar Jomaa’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Haidar Jomaa’s post"><img src="assets/memorial/encouragement/comment-11.png" alt="Ahmad Traboulsi: Welcome aboard. It is nice to have you with us!" width="486" height="109" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="encouragement-item">
+<figcaption>On Fouad Mehsen’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-13.png" data-caption="Ahmad’s comment on Fouad Mehsen’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Fouad Mehsen’s post"><img src="assets/memorial/encouragement/comment-13.png" alt="Ahmad Traboulsi: Good luck with your new role!" width="486" height="109" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="encouragement-item">
+<figcaption>On Lynn El Moussaoui’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-30.png" data-caption="Ahmad’s comment on Lynn El Moussaoui’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Lynn El Moussaoui’s post"><img src="assets/memorial/encouragement/comment-30.png" alt="Ahmad Traboulsi: Welcome on board" width="486" height="109" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="encouragement-item">
+<figcaption>On Hadi Fadlallah’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-37.png" data-caption="Ahmad’s comment on Hadi Fadlallah’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Hadi Fadlallah’s post"><img src="assets/memorial/encouragement/comment-37.png" alt="Ahmad Traboulsi: Way to go bro .. 👍👍👍👍" width="486" height="109" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="encouragement-item">
+<figcaption>On Hadi Fadlallah’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-31.png" data-caption="Ahmad’s comment on Hadi Fadlallah’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Hadi Fadlallah’s post"><img src="assets/memorial/encouragement/comment-31.png" alt="Ahmad Traboulsi: Congrats Bro!" width="486" height="109" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="encouragement-item">
+<figcaption>On Hadi Fadlallah’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-27.png" data-caption="Ahmad’s comment on Hadi Fadlallah’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Hadi Fadlallah’s post"><img src="assets/memorial/encouragement/comment-27.png" alt="Ahmad Traboulsi: Insightful!" width="486" height="109" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="encouragement-item">
+<figcaption>On Hadi Fadlallah’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-28.png" data-caption="Ahmad’s comment on Hadi Fadlallah’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Hadi Fadlallah’s post"><img src="assets/memorial/encouragement/comment-28.png" alt="Ahmad Traboulsi: Godspeed" width="486" height="109" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="encouragement-item">
+<figcaption>On Ossama Noureddine’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-01.png" data-caption="Ahmad’s comment on Ossama Noureddine’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Ossama Noureddine’s post"><img src="assets/memorial/encouragement/comment-01.png" alt="Ahmad Traboulsi: Godspeed !" width="486" height="109" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="encouragement-item">
+<figcaption>On Ossama Noureddine’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-02.png" data-caption="Ahmad’s comment on Ossama Noureddine’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Ossama Noureddine’s post"><img src="assets/memorial/encouragement/comment-02.png" alt="Ahmad Traboulsi: Best of luck" width="486" height="109" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="encouragement-item">
+<figcaption>On Sophia Chen’s post</figcaption>
+<a class="memory-link encouragement-preview" href="assets/memorial/encouragement/comment-32.png" data-caption="Ahmad’s comment on Sophia Chen’s post" data-show-caption="true" aria-label="Enlarge Ahmad’s comment on Sophia Chen’s post"><img src="assets/memorial/encouragement/comment-32.png" alt="Ahmad Traboulsi: Love this" width="486" height="109" loading="lazy" decoding="async"></a>
+</figure>
+</div>
+<div class="encouragement-actions"><button type="button" id="encouragement-toggle" class="encouragement-toggle" aria-expanded="false" aria-controls="encouragement-gallery" hidden><span id="encouragement-toggle-label">Show more comments</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><p class="encouragement-source">Captured December 19, 2026 · Source: <a class="source-link" href="https://www.linkedin.com/in/ahmad-traboulsi/recent-activity/comments/" target="_blank" rel="noopener noreferrer">Ahmad’s LinkedIn comments ↗</a></p></div>
+</section>
 <article id="usal-teaching-gap" class="usal-teaching-gap" aria-labelledby="usal-teaching-gap-title">
  <div class="usal-gap-copy"><h3 id="usal-teaching-gap-title">The gap he left</h3>
  <p>I still remember seeing USAL’s announcement seeking instructors for <strong>Web Development</strong> and <strong>Application Development</strong>, the two courses Ahmad had been teaching.</p>
@@ -749,9 +856,10 @@ t.addEventListener("click",function(){setTheme(effectiveTheme()==="dark"?"light"
 function applyMotion(){root.dataset.motion=m.value==="system"?(mq.matches?"off":"on"):m.value}
 m.value=read("mb-hub-motion");if(!m.value)m.value="system";applyMotion();m.addEventListener("change",function(){save("mb-hub-motion",m.value);applyMotion()});if(mq.addEventListener)mq.addEventListener("change",applyMotion);else mq.addListener(applyMotion);
 var milestones=Array.from(document.querySelectorAll(".milestone"));milestones.forEach(function(item){item.addEventListener("toggle",function(){if(item.open)milestones.forEach(function(other){if(other!==item)other.open=false})})});
+var encouragementGallery=document.getElementById("encouragement-gallery"),encouragementToggle=document.getElementById("encouragement-toggle");if(encouragementGallery&&encouragementToggle){var encouragementItems=Array.from(encouragementGallery.querySelectorAll(".encouragement-item")),encouragementExpanded=false,encouragementSmall=matchMedia("(max-width:580px)"),encouragementMedium=matchMedia("(max-width:900px)");function syncEncouragement(){var limit=encouragementSmall.matches?2:encouragementMedium.matches?4:6;encouragementItems.forEach(function(item,index){item.hidden=!encouragementExpanded&&index>=limit});encouragementToggle.hidden=encouragementItems.length<=limit;encouragementToggle.setAttribute("aria-expanded",String(encouragementExpanded));document.getElementById("encouragement-toggle-label").textContent=encouragementExpanded?"Show fewer comments":"Show "+(encouragementItems.length-limit)+" more comments"}encouragementToggle.addEventListener("click",function(){encouragementExpanded=!encouragementExpanded;syncEncouragement();if(!encouragementExpanded)encouragementToggle.scrollIntoView({block:"nearest"})});[encouragementSmall,encouragementMedium].forEach(function(media){if(media.addEventListener)media.addEventListener("change",syncEncouragement);else media.addListener(syncEncouragement)});syncEncouragement()}
 var d=document.getElementById("memorial-lightbox"),large=document.getElementById("memorial-lightbox-image"),opener,active=[],i=0;
 function show(n){if(!active.length)return;i=(n+active.length)%active.length;var a=active[i];large.src=a.href;var img=a.querySelector("img");large.alt=(img&&img.alt)||a.dataset.caption||"Memorial image";var caption=document.getElementById("memorial-lightbox-caption");caption.textContent=a.dataset.showCaption==="true"?a.dataset.caption:"";caption.hidden=!caption.textContent;large.classList.remove("memorial-reveal");if(root.dataset.motion==="on"){void large.offsetWidth;large.classList.add("memorial-reveal")}}
-document.querySelectorAll(".memory-link").forEach(function(a){var img=a.querySelector("img");function unavailable(){var fig=a.closest(".memory-frame");if(fig){fig.hidden=true;var album=fig.closest(".album");if(album)album.classList.toggle("sparse",album.querySelectorAll("figure:not([hidden])").length===1)}}if(img){img.addEventListener("error",unavailable);if(img.complete&&!img.naturalWidth)unavailable();}a.addEventListener("click",function(e){if(!d.showModal)return;e.preventDefault();opener=a;var scope=a.closest(".album");active=(scope?Array.from(scope.querySelectorAll(".memory-link")):[a]).filter(function(x){var preview=x.querySelector("img");return !x.closest("[hidden]")&&(!preview||preview.naturalWidth)});i=active.indexOf(a);if(i<0)return;d.querySelector(".memorial-lightbox-controls").hidden=active.length<2;show(i);d.showModal()})});
+document.querySelectorAll(".memory-link").forEach(function(a){var img=a.querySelector("img");function unavailable(){var fig=a.closest(".memory-frame");if(fig){fig.hidden=true;var album=fig.closest(".album");if(album)album.classList.toggle("sparse",album.querySelectorAll("figure:not([hidden])").length===1)}}if(img){img.addEventListener("error",unavailable);if(img.complete&&!img.naturalWidth)unavailable();}a.addEventListener("click",function(e){if(!d.showModal)return;e.preventDefault();opener=a;var scope=a.closest(".album,.encouragement-grid");active=(scope?Array.from(scope.querySelectorAll(".memory-link")):[a]).filter(function(x){var preview=x.querySelector("img");return !x.closest("[hidden]")&&(!preview||preview.naturalWidth)});i=active.indexOf(a);if(i<0)return;d.querySelector(".memorial-lightbox-controls").hidden=active.length<2;show(i);d.showModal()})});
 document.addEventListener("click",function(e){var a=e.target.closest(".words-screenshot");if(!a||!d.showModal)return;var shots;try{shots=JSON.parse(a.dataset.screenshots)}catch(error){return}if(!Array.isArray(shots)||!shots.length)return;e.preventDefault();opener=a;active=shots.map(function(s){var entry=document.createElement("a");entry.href=s.path;entry.dataset.caption=s.caption;entry.dataset.showCaption="true";return entry});d.querySelector(".memorial-lightbox-controls").hidden=active.length<2;show(0);d.showModal()});
 d.querySelector(".memorial-lightbox-close").addEventListener("click",function(){d.close()});document.getElementById("memorial-prev").addEventListener("click",function(){show(i-1)});document.getElementById("memorial-next").addEventListener("click",function(){show(i+1)});d.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();show(i+(e.key==="ArrowLeft"?-1:1))}});d.addEventListener("click",function(e){if(e.target===d)d.close()});d.addEventListener("close",function(){if(opener)opener.focus()});var signature=document.querySelector(".memorial-footer-signature");if(signature&&"IntersectionObserver" in window){var signatureObserver=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){signature.classList.add("signature-in-view");signatureObserver.disconnect()}},{threshold:.25});signatureObserver.observe(signature)}
 var sections=Array.from(document.querySelectorAll(".mem-section,.legacy")),nav=Array.from(document.querySelectorAll(".chapter-nav a")),bar=document.querySelector(".tribute-progress span"),queued=false;if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in-view");io.unobserve(e.target)}})},{threshold:.07});sections.forEach(function(s){io.observe(s)})}function update(){queued=false;var range=root.scrollHeight-innerHeight,y=window.scrollY||root.scrollTop;bar.style.transform="scaleX("+(range>0?Math.max(0,Math.min(1,y/range)):0)+")";var current="";sections.forEach(function(s){if(s.getBoundingClientRect().top<140)current=s.id});nav.forEach(function(a){if(a.hash==="#"+current)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")})}function request(){if(!queued){queued=true;requestAnimationFrame(update)}}addEventListener("scroll",request,{passive:true});addEventListener("resize",request);update();
