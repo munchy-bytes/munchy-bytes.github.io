@@ -50,7 +50,17 @@
     "source_url": "https://www.linkedin.com/posts/zahraaswaidan_dear-dr-ahmad-traboulsi-hope-youre-well-share-7255193700534730752-inw7",
     "date": "2024-10-24",
     "relationship": "USAL Graduate",
-    "direction": "ltr"
+    "direction": "ltr",
+    "screenshots": [
+      {
+        "path": "assets/memorial/testimonial-zahraa-swaidan.jpg",
+        "caption": "Zahraa Swaidan · original LinkedIn post text"
+      },
+      {
+        "path": "assets/memorial/testimonial-zahraa-swaidan-photo.jpg",
+        "caption": "Zahraa Swaidan · photograph from the original LinkedIn post"
+      }
+    ]
   },
   {
     "name": "Lynn El Moussaoui",
@@ -59,15 +69,31 @@
     "source": "LinkedIn post",
     "source_url": "https://www.linkedin.com/posts/lynn-el-moussaoui_yesterday-i-graduated-from-saint-joseph-university-ugcPost-7483780623757819904-W7T5/",
     "date": "2026-07-17",
-    "relationship": "Research collaborator · IEEE MENACOMM 2025 co-author"
+    "relationship": "Research collaborator · IEEE MENACOMM 2025 co-author",
+    "screenshots": [
+      {
+        "path": "assets/memorial/testimonial-lynn-el-moussaoui.jpg",
+        "caption": "Lynn El Moussaoui · LinkedIn post excerpt"
+      }
+    ]
   },
   {
     "name": "Saja Jalil",
     "language": "en",
-    "quote": "… not only taught us university courses but imparted life-changing lessons on courage, justice, and the importance of standing with the vulnerable.",
+    "quote": "Professors like Dr. Samer Srour, Dr. Ahmad Traboulsi, Dr. Wael Ayoub, and many others not only taught us university courses but imparted life-changing lessons on courage, justice, and the importance of standing with the vulnerable.\n\nThey taught us the power of fighting for what is right and supporting the oppressed—lessons far deeper than textbooks could ever provide.",
     "source": "LinkedIn post",
     "source_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7256984285654454272/",
     "date": "2024-10-29",
-    "relationship": "Tribute to Dr. Ahmad and fellow Lebanese professors"
+    "relationship": "Tribute to Dr. Ahmad and fellow Lebanese professors",
+    "screenshots": [
+      {
+        "path": "assets/memorial/testimonial-saja-jalil.jpg",
+        "caption": "Saja Jalil · LinkedIn post excerpt"
+      },
+      {
+        "path": "assets/memorial/testimonial-saja-jalil-photos.jpg",
+        "caption": "Saja Jalil · photographs from the original LinkedIn post"
+      }
+    ]
   }
 ]
