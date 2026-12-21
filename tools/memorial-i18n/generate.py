@@ -123,7 +123,7 @@ def build():
         title=html.escape(item['heading'])
         paras=''.join('<p>'+html.escape(paragraph)+'</p>' for paragraph in item['paragraphs'])
         if item.get('hashtags'):
-            paras+='<p lang="en" dir="ltr">'+html.escape(item['hashtags'])+'</p>'
+            paras+='<p lang="ar" dir="rtl">'+html.escape(item['hashtags'])+'</p>'
         quote='<blockquote>'+paras+'</blockquote>'
         if collapsible:
             return '<details class="archived-translation" id="menacomm-translation" lang="ar" dir="rtl"><summary>'+title+'</summary>'+quote+'</details>'

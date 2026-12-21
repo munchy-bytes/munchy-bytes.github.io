@@ -1,4 +1,5 @@
 // One public, cached aggregate response. Never substitute property totals for a project.
+// The community report is host-wide; never sum project visitors or countries.
 (() => {
   'use strict';
   const section = document.querySelector('[data-visitor-metrics]');
@@ -62,7 +63,7 @@
     const since = data.first_view || data.start_date;
     const stamp = data.through ? 'Through '+date(data.through) : 'Updated '+date(data.updated_at);
     status.textContent = [label,'Google Analytics',data.first_view?'First view '+date(since):'From '+date(since),stamp].join(' · ');
-    status.title = 'Measured traffic only. Countries exclude unknown locations. GitHub stars belong to this repository. Refreshed '+new Date(data.updated_at).toUTCString();
+    status.title = 'Measured traffic only. '+(scope === 'community' ? 'Each known country is counted once across the entire community. ' : 'Each known country is counted once within this project. ')+'Unknown locations are excluded. GitHub stars belong to this repository. Refreshed '+new Date(data.updated_at).toUTCString();
     section.hidden = status.hidden = false;
   }
   const controller = new AbortController();

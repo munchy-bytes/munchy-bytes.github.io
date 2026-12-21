@@ -49,3 +49,38 @@ test("privacy settings and consent labels follow Arabic or English without reset
  assert.deepEqual(ar.panel.children[1].children.map(button=>button.textContent),["سماح","رفض"]);assert.equal(ar.inserted.length,0);ar.decline();assert.equal(ar.storage.get(KEY),"denied");
  const switched=setup("/memorial.html",{[KEY]:ar.storage.get(KEY)});assert.equal(switched.panel.hidden,true);assert.equal(switched.inserted.length,0);
 });
+
+const metricsCode=fs.readFileSync(path.join(__dirname,"../docs/community/metrics.js"),"utf8");
+async function renderMetrics(scope,payload){
+ const nodes=Object.fromEntries(["visitors","page_views","countries"].map(key=>[key,{textContent:"",wrapper:{hidden:true},closest(){return this.wrapper}}]));
+ const status={hidden:true,textContent:""};
+ const star={hidden:true,querySelector:()=>({textContent:""})};
+ const section={hidden:true,dataset:{visitorMetrics:scope},querySelector(s){
+  if(s==="[data-github-stars-metric]")return star;
+  if(s==="[data-visitor-status]")return status;
+  return nodes[s.match(/data-metric="([^"]+)"/)?.[1]];
+ }};
+ const document={documentElement:{dataset:{}},querySelector:s=>s==="[data-visitor-metrics]"?section:null};
+ const ctx=vm.createContext({document,window:{},AbortController,setTimeout,clearTimeout,
+  fetch:async url=>({ok:true,json:async()=>url.includes("script.google.com")?payload:{}})});
+ vm.runInContext(metricsCode,ctx);
+ await new Promise(resolve=>setImmediate(resolve));
+ return {nodes,status,section};
+}
+test("community reach uses host-wide distinct countries, not the sum of overlapping projects",async()=>{
+ const report=(countries,visitors)=>({countries,visitors,page_views:100,start_date:"2026-12-12",updated_at:"2026-12-21T06:00:00Z"});
+ // Two projects both reach Lebanon; their country counts cannot be added.
+ const payload={version:2,reports:{community:report(3,20),FreeDevCertifications:report(2,15),
+  CommunityWriterPrograms:report(2,10),ProfileCompass:report(1,7)},...report(999,999)};
+ const home=await renderMetrics("community",payload);
+ assert.equal(home.nodes.countries.textContent,"3");
+ assert.equal(home.nodes.visitors.textContent,"20");
+ assert.match(home.status.title,/counted once across the entire community/);
+ const project=await renderMetrics("FreeDevCertifications",payload);
+ assert.equal(project.nodes.countries.textContent,"2");
+ assert.match(project.status.title,/counted once within this project/);
+ delete payload.reports.community;
+ const absent=await renderMetrics("community",payload);
+ assert.equal(absent.nodes.countries.wrapper.hidden,true);
+ assert.equal(absent.nodes.countries.textContent,"");
+});
