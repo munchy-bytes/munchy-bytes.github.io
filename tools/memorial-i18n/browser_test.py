@@ -119,7 +119,7 @@ try:
                         code = card.locator("textarea").input_value()
                         assert f'href="{memorial_url}"' in code and f'/{file_path}"' in code
                         assert ('وفاءً لذكرى أحمد طرابلسي' in code) == (lang == "ar")
-                        expect(card.locator("img")).to_have_attribute("height", "88" if design == "seal" and lang == "ar" else {"signature":"64","badge":"48","seal":"72"}[design])
+                        expect(card.locator("img")).to_have_attribute("height", {"signature":"64","badge":"48","seal":"72"}[design])
                         assert (ROOT / "docs" / file_path).is_file(), file_path
                         card.locator("img").scroll_into_view_if_needed()
                         expect(card.locator("img")).to_be_visible()

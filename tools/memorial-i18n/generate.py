@@ -122,9 +122,6 @@ def build():
     flair=flair.replace('assets/memorial/flairs/','assets/memorial/flairs/ar/')
     flair=flair.replace('https://munchy-bytes.github.io/memorial.html','https://munchy-bytes.github.io/ar/memorial.html')
     flair=flair.replace('alt="In loving memory of Ahmad Traboulsi"','alt="وفاءً لذكرى أحمد طرابلسي"')
-    # The Arabic portrait seal includes Ahmad's name below the portrait.
-    assert flair.count('width="116" height="72"')==2
-    flair=flair.replace('width="116" height="72"','width="116" height="88"')
     result=result[:flair_start]+flair+result[flair_end:]
     # Translate the two archived screenshots as separate, clearly labelled text.
     # The exact image and source link are retained in the shared English template.
