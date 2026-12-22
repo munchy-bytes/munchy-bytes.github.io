@@ -126,7 +126,7 @@ def build():
             paras+='<p lang="ar" dir="rtl">'+html.escape(item['hashtags'])+'</p>'
         quote='<blockquote>'+paras+'</blockquote>'
         if collapsible:
-            return '<details class="archived-translation" id="menacomm-translation" lang="ar" dir="rtl"><summary>'+title+'</summary>'+quote+'</details>'
+            return '<details class="archived-translation" id="'+key+'-translation" lang="ar" dir="rtl"><summary>'+title+'</summary>'+quote+'</details>'
         proverb=''
         if item.get('proverb'):
             proverb='<blockquote class="cv-proverb"><p>«'+html.escape(item['proverb'])+'»</p><cite>'+html.escape(item['proverb_attribution'])+'</cite></blockquote>'
@@ -134,9 +134,12 @@ def build():
     cv_end='</figure>\n</div></section>\n<script>(function(){\n var documentPreview'
     assert result.count(cv_end)==1
     result=result.replace(cv_end,'</figure>'+archived_block('cv')+'\n</div></section>\n<script>(function(){\n var documentPreview',1)
-    conference_end='</figure>\n    </div>\n  </div>\n</section>\n<section class="mem-section digital-footprint" id="digital-footprint"'
+    conference_end='</figure>\n    </div>\n    <figure class="conference-graduation">'
     assert result.count(conference_end)==1
-    result=result.replace(conference_end,'</figure>\n    </div>'+archived_block('menacomm',True)+'\n  </div>\n</section>\n<section class="mem-section digital-footprint" id="digital-footprint"',1)
+    result=result.replace(conference_end,'</figure>\n    </div>'+archived_block('menacomm',True)+'\n    <figure class="conference-graduation">',1)
+    graduation_end='</figure>\n  </div>\n</section>\n<section class="mem-section digital-footprint" id="digital-footprint"'
+    assert result.count(graduation_end)==1
+    result=result.replace(graduation_end,'</figure>'+archived_block('lynn-graduation',True)+'\n  </div>\n</section>\n<section class="mem-section digital-footprint" id="digital-footprint"',1)
     # Shared-header script creates a few English labels at DOMContentLoaded. Localize them without changing other sites.
     tail='<script>document.addEventListener("DOMContentLoaded",()=>{const f=document.querySelector(".mb-flower");if(f){f.href=location.pathname+"#main";f.title="في ذكرى أحمد";f.setAttribute("aria-label",f.title)}const s=document.querySelector(".mb-auto");if(s){s.title="استخدام مظهر النظام";s.setAttribute("aria-label",s.title)}const l=document.querySelector(".mb-settings label");if(l&&l.firstChild&&l.firstChild.nodeType===3)l.firstChild.textContent="الحركة";const nav=document.querySelector("#mb-explore a[href=\'/memorial.html\']");if(nav)nav.href=location.pathname});</script>'
     result=result.replace('</head>','<style>\n'+(HERE/'rtl.css').read_text()+'\n</style></head>',1).replace('</body></html>',tail+'</body></html>')

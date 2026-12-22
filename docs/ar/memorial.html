@@ -562,9 +562,10 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 /* No star ribbon on either memorial language: use equal desktop header gutters. */
 @media(min-width:1001px){#mb-bar{padding-inline:24px}}
 
-/* Ahmad’s lasting digital footprint: a restrained, four-card gallery. */
-.digital-footprint .footprint-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.45vw,17px);align-items:stretch}
-.digital-footprint .footprint-card{--footprint-tone:#a95823;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(2.7em,auto) 1fr;justify-items:center;align-items:center;row-gap:12px;min-width:0;padding:clamp(18px,2.4vw,28px) clamp(14px,1.8vw,22px);border:1px solid var(--line);border-color:color-mix(in srgb,var(--footprint-tone) 27%,var(--line));border-radius:16px;background:var(--panel);background:linear-gradient(160deg,color-mix(in srgb,var(--footprint-tone) 7%,var(--panel)),var(--panel) 74%);text-align:center;overflow-wrap:anywhere;box-shadow:0 4px 12px color-mix(in srgb,var(--footprint-tone) 5%,transparent)}
+/* Ahmad’s lasting digital footprint: a quiet editorial gallery. */
+.digital-footprint .footprint-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.8vw,20px);align-items:stretch}
+.digital-footprint .footprint-card{--footprint-tone:#a95823;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) clamp(68px,9vw,100px);align-items:center;gap:clamp(14px,2.5vw,30px);min-width:0;min-height:154px;padding:clamp(20px,2.8vw,32px);border:1px solid var(--line);border-color:color-mix(in srgb,var(--footprint-tone) 24%,var(--line));border-radius:18px;background:var(--panel);background:linear-gradient(110deg,var(--panel) 40%,color-mix(in srgb,var(--footprint-tone) 7%,var(--panel)));text-align:start;box-shadow:0 3px 12px color-mix(in srgb,var(--footprint-tone) 4%,transparent)}
+html[lang="ar"] .digital-footprint .footprint-card{background:linear-gradient(250deg,var(--panel) 40%,color-mix(in srgb,var(--footprint-tone) 7%,var(--panel)))}
 .digital-footprint .footprint-teaching{--footprint-tone:#407b70}
 .digital-footprint .footprint-research{--footprint-tone:#75618f}
 .digital-footprint .footprint-editorial{--footprint-tone:#8f7040}
@@ -573,19 +574,30 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 :root[data-theme="dark"] .digital-footprint .footprint-teaching{--footprint-tone:#8dc6b7}
 :root[data-theme="dark"] .digital-footprint .footprint-research{--footprint-tone:#c7b3df}
 :root[data-theme="dark"] .digital-footprint .footprint-editorial{--footprint-tone:#ddbd82}
-.digital-footprint .footprint-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:17px;color:var(--footprint-tone);background:var(--panel);background:color-mix(in srgb,var(--footprint-tone) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--footprint-tone) 18%,transparent)}
-.digital-footprint .footprint-icon svg{display:block;width:27px;height:27px}
-.digital-footprint .footprint-card h3{font-family:var(--tribute-serif);font-weight:400;font-size:clamp(1.12rem,1.65vw,1.48rem);line-height:1.35;margin:0;color:var(--ink)}
-html[lang="ar"] .digital-footprint .footprint-card h3{font-weight:600;font-size:clamp(1rem,1.3vw,1.18rem);line-height:1.7}
-.digital-footprint .footprint-source{display:block;align-self:start;max-width:100%;font-size:.86rem;line-height:1.65;color:var(--muted);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--footprint-tone) 35%,transparent);text-underline-offset:4px;overflow-wrap:anywhere}
+.digital-footprint .footprint-icon{grid-column:2;grid-row:1;place-self:center;position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:50%;color:var(--footprint-tone);background:var(--panel);background:color-mix(in srgb,var(--footprint-tone) 8%,var(--panel));border:1px solid color-mix(in srgb,var(--footprint-tone) 26%,transparent)}
+.digital-footprint .footprint-icon::before{content:"";position:absolute;inset:7%;border:1px solid color-mix(in srgb,var(--footprint-tone) 17%,transparent);border-radius:50%;pointer-events:none}
+.digital-footprint .footprint-icon svg{display:block;width:42%;height:42%;stroke-width:1.4}
+.digital-footprint .footprint-copy{grid-column:1;grid-row:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.digital-footprint .footprint-card h3{font-family:var(--tribute-serif);font-weight:400;font-size:clamp(1.35rem,2vw,1.72rem);line-height:1.28;margin:0;color:var(--ink);text-wrap:pretty}
+html[lang="ar"] .digital-footprint .footprint-card h3{font-weight:600;font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.65}
+.digital-footprint .footprint-source{display:block;max-width:100%;font-size:.91rem;line-height:1.6;color:var(--muted);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--footprint-tone) 48%,transparent);text-underline-offset:4px;overflow-wrap:anywhere}
+.digital-footprint .footprint-source::after{content:"";position:absolute;inset:0;border-radius:18px}
 .digital-footprint .footprint-source:hover{color:var(--ink);text-decoration-color:var(--footprint-tone)}
-.digital-footprint .footprint-source:focus-visible{outline-color:var(--footprint-tone)}
-.digital-footprint .footprint-metric{display:block;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.25rem,3.8vw,3.1rem);line-height:1;color:var(--footprint-tone);font-weight:400;font-variant-numeric:tabular-nums;margin-block-end:7px}
-.digital-footprint .footprint-card:focus-within,.digital-footprint .footprint-card:hover{border-color:color-mix(in srgb,var(--footprint-tone) 58%,var(--line))}
+.digital-footprint .footprint-source:focus-visible{outline:2px solid var(--footprint-tone);outline-offset:4px;border-radius:3px}
+.digital-footprint .footprint-community .footprint-source{display:flex;align-items:center;flex-wrap:wrap;gap:6px 11px;text-decoration:none}
+.digital-footprint .footprint-community .footprint-source span{max-width:19ch;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--footprint-tone) 48%,transparent);text-underline-offset:4px}
+.digital-footprint .footprint-metric{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.45rem,3.6vw,3.2rem);line-height:1;color:var(--footprint-tone);font-weight:400;font-variant-numeric:tabular-nums;text-decoration:none}
+.digital-footprint .footprint-card:focus-within,.digital-footprint .footprint-card:hover{border-color:color-mix(in srgb,var(--footprint-tone) 58%,var(--line));box-shadow:0 5px 16px color-mix(in srgb,var(--footprint-tone) 8%,transparent)}
 :root[data-motion="on"] .digital-footprint .footprint-card{transition:border-color .25s ease,box-shadow .25s ease}
-:root[data-motion="on"] .digital-footprint .footprint-card:hover{box-shadow:0 6px 18px color-mix(in srgb,var(--footprint-tone) 10%,transparent)}
-@media(max-width:960px){.digital-footprint .footprint-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.digital-footprint .footprint-card{grid-template-rows:auto minmax(2.1em,auto) 1fr;padding:20px 18px}}
-@media(max-width:520px){.digital-footprint .footprint-grid{grid-template-columns:minmax(0,1fr);gap:10px}.digital-footprint .footprint-card{grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;justify-items:start;align-items:center;text-align:start;column-gap:15px;row-gap:5px;padding:16px 18px}.digital-footprint .footprint-icon{grid-column:1;grid-row:1/3;width:48px;height:48px;border-radius:15px}.digital-footprint .footprint-icon svg{width:25px;height:25px}.digital-footprint .footprint-card h3{grid-column:2;grid-row:1}.digital-footprint .footprint-source{grid-column:2;grid-row:2}.digital-footprint .footprint-metric{font-size:2.2rem;margin-block:2px 4px}}
+@media(max-width:740px){.digital-footprint .footprint-grid{grid-template-columns:minmax(0,1fr);gap:11px}.digital-footprint .footprint-card{grid-template-columns:minmax(0,1fr) 76px;min-height:128px;padding:20px;gap:18px}}
+@media(max-width:460px){.digital-footprint .footprint-card{grid-template-columns:minmax(0,1fr) 58px;min-height:108px;padding:16px;gap:12px;border-radius:14px}.digital-footprint .footprint-copy{gap:5px}.digital-footprint .footprint-card h3{font-size:1.25rem}html[lang="ar"] .digital-footprint .footprint-card h3{font-size:1.05rem}.digital-footprint .footprint-source{font-size:.85rem}.digital-footprint .footprint-metric{font-size:2.4rem}}
+/* A cropped original graduation post: only the passage about Ahmad. */
+.conference-graduation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.288fr);align-items:center;gap:clamp(16px,3vw,32px);margin:22px 0 0;padding-top:22px;border-top:1px solid var(--tribute-line)}
+.conference-graduation .memory-link{grid-column:2;grid-row:1;display:block;width:100%;padding:0;border:1px solid var(--tribute-line);border-radius:10px;background:white;overflow:hidden;cursor:zoom-in}
+.conference-graduation img{display:block;width:100%;height:auto}
+.conference-graduation figcaption{grid-column:1;grid-row:1;text-align:start;font-size:.91rem;line-height:1.65;margin:0;color:var(--tribute-sub)}
+.conference-graduation .source-link{font-size:inherit;color:var(--tribute-accent);text-underline-offset:3px}
+@media(max-width:740px){.conference-graduation{grid-template-columns:minmax(0,1fr);gap:9px;margin-top:18px;padding-top:18px}.conference-graduation .memory-link{grid-column:1;grid-row:1}.conference-graduation figcaption{grid-column:1;grid-row:2;text-align:center;font-size:.85rem}}
 </style><style>
 /* Locally served, OFL-licensed fonts. Latin text uses the fallback stack. */
 @font-face{font-family:"Noto Kufi Arabic";src:url("assets/fonts/noto-kufi-arabic-regular.woff2") format("woff2");font-style:normal;font-weight:400 500;font-display:swap}
@@ -902,6 +914,10 @@ html[lang="ar"] #words .words-name-row,html[lang="ar"] #words .words-source{dire
         <figcaption><a class="source-link" href="https://lnkd.in/p/dAEypvVe" target="_blank" rel="noopener noreferrer">كلمة بعد تقديم البحث في المؤتمر على Linkedin</a></figcaption>
       </figure>
     </div><details class="archived-translation" id="menacomm-translation" lang="ar" dir="rtl"><summary>اقرأ ترجمة المنشور</summary><blockquote><p>قبل أيام قليلة، قدّمت لين الموسوي في مؤتمر IEEE MENACOMM بحث «FedDQ» الذي عملنا عليه مع أحمد طرابلسي، صديقي وزميلي العزيز. للأسف، لم يكن أحمد بيننا ليرى أول بحث له بصفته المؤلف الأول، وهو إنجاز كان يعتزّ به كثيراً وشهادة على تفانيه ونبوغه. استُشهد في تشرين الأول الماضي وهو يدافع عن أرضنا في وجه أكبر عدوان همجي شهدته بلادنا منذ تأسيسها. كانت شجاعته وإيثاره لا مثيل لهما، ونشعر بغيابه بشدّة.</p><p>لم أتخيّل يوماً أنني سأكون وحدي عند الإعلان عن قبول هذا البحث، لكن هكذا هي الحياة. تعلّمنا أن الحفاظ على القيم والمبادئ والكرامة ليس أمراً سهلاً ولا مجرّد ترديد للشعارات، بل يتطلّب تضحيات كبيرة.</p><p>ولعلّ من مفارقات القدر أن أحمد استُشهد في قريتي الجنوبية. يأتي هذا البحث تكريماً لعقل أحمد الاستثنائي وروحه التي لم تلن.</p><p lang="ar" dir="rtl">#في_الذاكرة #بطل</p></blockquote></details>
+    <figure class="conference-graduation">
+      <a class="memory-link" href="assets/memorial/lynn-graduation-tribute.png" data-caption="منشور تخرّج لين الموسوي على LinkedIn" data-show-caption="true" aria-label="تكبير المقتطف من منشور تخرّج لين الموسوي"><img src="assets/memorial/lynn-graduation-tribute.png" width="560" height="132" alt="مقتطف من منشور تخرّج لين تستذكر فيه تعاونها مع أحمد في بحث FedDQ والتزامها بإبقاء ذكراه حيّة." loading="lazy" decoding="async"></a>
+      <figcaption><a class="source-link" href="https://www.linkedin.com/posts/lynn-el-moussaoui_yesterday-i-graduated-from-saint-joseph-university-activity-7483780627142725632-6E2_" target="_blank" rel="noopener noreferrer">منشور تخرّج لين الموسوي على LinkedIn</a></figcaption>
+    </figure><details class="archived-translation" id="lynn-graduation-translation" lang="ar" dir="rtl"><summary>اقرأ ترجمة المقتطف من منشور التخرّج</summary><blockquote><p>خلال هذه المسيرة، قدّمتُ بحثاً في مؤتمر IEEE MENACOMM 2025 في الجامعة اللبنانية الأميركية – جبيل، بعنوان FedDQ: An Intelligent Federated Data Quality Assessment for Wireless Sensor Networks. كُتب هذا البحث بالتعاون مع الدكتور أحمد طرابلسي، الذي رحل خلال اعتداءات عام 2024. سأبقى ممتنّةً له على كلّ ما قدّمه، وسأسعى دائماً إلى إبقاء ذكراه حيّة.</p></blockquote></details>
   </div>
 </section>
 <section class="mem-section digital-footprint" id="digital-footprint" aria-labelledby="digital-footprint-title">
@@ -909,23 +925,31 @@ html[lang="ar"] #words .words-name-row,html[lang="ar"] #words .words-source{dire
   <div class="footprint-grid">
     <article class="footprint-card footprint-community">
       <span class="footprint-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 5.5H16a2 2 0 0 1 2 2v5.4a2 2 0 0 1-2 2H9l-3.5 3v-3h-2a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2Z"/><path d="M20.5 10.5a2 2 0 0 1 2 2v4.4a2 2 0 0 1-2 2h-2v2.5l-3-2.5h-4a2 2 0 0 1-2-2M6 9h7.5M6 11.7h5"/></svg></span>
-      <h3>مساعدة الآخرين على التعلّم</h3>
-      <a class="footprint-source" href="https://stackoverflow.com/users/ahmad-tr" target="_blank" rel="noopener noreferrer"><strong class="footprint-metric" dir="ltr">44K</strong><span>الوصول التقديري على Stack Overflow</span></a>
+      <div class="footprint-copy">
+        <h3>مساعدة الآخرين على التعلّم</h3>
+        <a class="footprint-source" href="https://stackoverflow.com/users/ahmad-tr" target="_blank" rel="noopener noreferrer"><strong class="footprint-metric" dir="ltr">44K</strong><span>الوصول التقديري على Stack Overflow</span></a>
+      </div>
     </article>
     <article class="footprint-card footprint-teaching">
       <span class="footprint-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/><path d="M4 3.5h3m10 17h3" opacity=".55"/></svg></span>
-      <h3>التعليم من خلال البرمجة</h3>
-      <a class="footprint-source" href="https://github.com/Ahmad-Traboulsi/VISTest" target="_blank" rel="noopener noreferrer">مشروعه الأصلي للعرض البصري للمخططات</a>
+      <div class="footprint-copy">
+        <h3>التعليم من خلال البرمجة</h3>
+        <a class="footprint-source" href="https://github.com/Ahmad-Traboulsi/VISTest" target="_blank" rel="noopener noreferrer">مشروعه الأصلي للعرض البصري للمخططات</a>
+      </div>
     </article>
     <article class="footprint-card footprint-research">
       <span class="footprint-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v5l-5.8 9.2A2.4 2.4 0 0 0 6.2 21h11.6a2.4 2.4 0 0 0 2-3.8L14 8V3M7.5 14h9"/><circle cx="10" cy="17" r=".75"/><circle cx="14.5" cy="18.2" r=".75"/><path d="M19 4.5v4m-2-2h4"/></svg></span>
-      <h3>البحث العلمي في التطبيق</h3>
-      <a class="footprint-source" href="https://github.com/Ahmad-Traboulsi/FedDQ" target="_blank" rel="noopener noreferrer">تنفيذه الأصلي لمشروع FedDQ</a>
+      <div class="footprint-copy">
+        <h3>البحث العلمي في التطبيق</h3>
+        <a class="footprint-source" href="https://github.com/Ahmad-Traboulsi/FedDQ" target="_blank" rel="noopener noreferrer">تنفيذه الأصلي لمشروع FedDQ</a>
+      </div>
     </article>
     <article class="footprint-card footprint-editorial">
       <span class="footprint-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.5C9 4.5 5.8 4.3 2.5 5.5v13c3.3-1.2 6.5-1 9.5 1 3-2 6.2-2.2 9.5-1v-13C18.2 4.3 15 4.5 12 6.5Zm0 0v13M5.5 9c1.2-.2 2.7 0 4 .7M5.5 12.5c1.2-.2 2.7 0 4 .7M14.5 9.7c1.3-.7 2.8-.9 4-.7M14.5 13.2c1.3-.7 2.8-.9 4-.7"/></svg></span>
-      <h3>العطاء المعرفي</h3>
-      <a class="footprint-source" href="https://medium.com/munchy-bytes/about" target="_blank" rel="noopener noreferrer">شريك مؤسّس ومحرّر في Tech Blog</a>
+      <div class="footprint-copy">
+        <h3>العطاء المعرفي</h3>
+        <a class="footprint-source" href="https://medium.com/munchy-bytes/about" target="_blank" rel="noopener noreferrer">شريك مؤسّس ومحرّر في Tech Blog</a>
+      </div>
     </article>
   </div>
 </section>
