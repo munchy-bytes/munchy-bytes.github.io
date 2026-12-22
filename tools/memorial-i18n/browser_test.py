@@ -98,10 +98,8 @@ try:
                 expect(footprint).to_have_css("direction", "rtl" if lang == "ar" else "ltr")
                 assert footprint.locator(".footprint-grid").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length") == (2 if width > 740 else 1)
                 expect(footprint.locator(".footprint-copy")).to_have_count(4)
-                graduation = page.locator(".conference-graduation")
-                expect(graduation.locator("img")).to_have_attribute("src", "assets/memorial/lynn-graduation-tribute.png")
-                expect(graduation.locator("figcaption a")).to_have_attribute("href", "https://www.linkedin.com/posts/lynn-el-moussaoui_yesterday-i-graduated-from-saint-joseph-university-activity-7483780627142725632-6E2_")
-                expect(page.locator("#lynn-graduation-translation")).to_have_count(1 if lang == "ar" else 0)
+                expect(page.locator(".conference-graduation, #lynn-graduation-translation")).to_have_count(0)
+                expect(page.locator("#research-legacy .conference-media figure")).to_have_count(3)
                 for card in footprint.locator(".footprint-card").all():
                     assert card.evaluate("el=>el.scrollWidth <= el.clientWidth + 1"), "Digital footprint card overflow"
                 footprint.screenshot(path=OUT / f"{lang}-{width}-footprint.png", animations="disabled")
