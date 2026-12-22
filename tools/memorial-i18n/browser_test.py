@@ -90,6 +90,10 @@ try:
                 expect(footprint.locator("h2")).to_have_text("آثار رقمية باقية" if lang == "ar" else "A Lasting Digital Footprint")
                 expect(footprint.locator(".footprint-card")).to_have_count(4)
                 expect(footprint.locator("a")).to_have_count(4)
+                expect(footprint.locator(".footprint-icon svg")).to_have_count(4)
+                for icon in footprint.locator(".footprint-icon").all():
+                    expect(icon).to_be_visible()
+                    expect(icon).to_have_attribute("aria-hidden", "true")
                 expect(page.locator('.chapter-nav a[href$="#digital-footprint"]')).to_have_count(1)
                 expect(footprint).to_have_css("direction", "rtl" if lang == "ar" else "ltr")
                 assert footprint.locator(".footprint-grid").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length") == (4 if width > 960 else 2 if width > 520 else 1)
