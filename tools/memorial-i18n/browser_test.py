@@ -87,12 +87,12 @@ try:
                 else:
                     expect(page.locator("#cv-translation, #menacomm-translation")).to_have_count(0)
                 footprint = page.locator("#digital-footprint")
-                expect(footprint.locator("h2")).to_have_text("أثرٌ رقميّ باقٍ" if lang == "ar" else "A Lasting Digital Footprint")
+                expect(footprint.locator("h2")).to_have_text("آثار رقمية باقية" if lang == "ar" else "A Lasting Digital Footprint")
                 expect(footprint.locator(".footprint-card")).to_have_count(4)
-                expect(footprint.locator("a")).to_have_count(10)
+                expect(footprint.locator("a")).to_have_count(4)
                 expect(page.locator('.chapter-nav a[href$="#digital-footprint"]')).to_have_count(1)
                 expect(footprint).to_have_css("direction", "rtl" if lang == "ar" else "ltr")
-                assert footprint.locator(".footprint-grid").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length") == (2 if width > 660 else 1)
+                assert footprint.locator(".footprint-grid").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length") == (4 if width > 960 else 2 if width > 520 else 1)
                 for card in footprint.locator(".footprint-card").all():
                     assert card.evaluate("el=>el.scrollWidth <= el.clientWidth + 1"), "Digital footprint card overflow"
                 footprint.screenshot(path=OUT / f"{lang}-{width}-footprint.png", animations="disabled")

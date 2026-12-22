@@ -562,33 +562,18 @@ html{scroll-padding-top:75px}body{overflow-wrap:break-word}.site-header .header-
 /* No star ribbon on either memorial language: use equal desktop header gutters. */
 @media(min-width:1001px){#mb-bar{padding-inline:24px}}
 
-/* A compact archive of Ahmad's own public contributions. */
-.digital-footprint .footprint-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
-.digital-footprint .footprint-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:clamp(18px,2.7vw,30px);border:1px solid var(--line);border-radius:14px;background:var(--panel);text-align:start;overflow-wrap:anywhere}
+/* Ahmad's lasting digital footprint. */
+.digital-footprint .footprint-subtitle{font-size:.88rem;color:var(--muted);margin:6px 0 0;line-height:1.6}
+html[lang="ar"] .digital-footprint .footprint-subtitle{display:none}
+.digital-footprint .footprint-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.digital-footprint .footprint-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;min-width:0;min-height:158px;padding:clamp(16px,2.3vw,25px);border:1px solid var(--line);border-radius:14px;background:var(--panel);text-align:start;overflow-wrap:anywhere}
 .digital-footprint .footprint-community{background:linear-gradient(145deg,var(--tribute-cream),var(--panel) 85%);border-color:var(--tribute-line)}
-.digital-footprint .footprint-platform{display:flex;align-items:center;gap:8px;font-size:.76rem;font-weight:700;color:var(--muted)}
-.digital-footprint .footprint-platform-dot{width:9px;height:9px;flex:none;border-radius:50%;background:var(--accent)}
-.digital-footprint .footprint-teaching .footprint-platform-dot{background:#749a89}
-.digital-footprint .footprint-research .footprint-platform-dot{background:#8b83ac}
-.digital-footprint .footprint-editorial .footprint-platform-dot{background:#b48255}
-.digital-footprint .footprint-card h3{font-family:var(--tribute-serif);font-weight:400;font-size:clamp(1.38rem,2.45vw,1.9rem);line-height:1.32;margin:0;color:var(--ink)}
-.digital-footprint .footprint-card p{font-size:.88rem;line-height:1.7;color:var(--muted);margin:0}
-.digital-footprint .footprint-card .footprint-note{font-size:.74rem;line-height:1.52}
-.digital-footprint .footprint-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 0;border-block:1px solid var(--tribute-line)}
-.digital-footprint .footprint-metrics>div{padding:0 12px;text-align:center;min-width:0}
-.digital-footprint .footprint-metrics>div+div{border-inline-start:1px solid var(--tribute-line)}
-.digital-footprint .footprint-metrics strong{display:block;font-family:var(--tribute-serif);font-size:clamp(1.6rem,3.35vw,2.7rem);line-height:1.18;color:var(--tribute-accent);font-weight:400;font-variant-numeric:tabular-nums}
-.digital-footprint .footprint-metrics span{display:block;font-size:.73rem;color:var(--muted);line-height:1.45;margin-block-start:4px}
-.digital-footprint .footprint-links{display:flex;flex-wrap:wrap;align-items:center;gap:5px 16px;margin-block-start:auto}
-.digital-footprint .footprint-card a{font-size:.86rem;font-weight:650;color:var(--accent);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;line-height:1.6}
-.digital-footprint .footprint-card a:hover{color:var(--ink)}
-.digital-footprint .footprint-card a span{display:inline-block;white-space:nowrap}
-.digital-footprint .footprint-moments{display:grid;gap:13px;border-inline-start:1px solid var(--tribute-line);margin-inline-start:4px;padding-inline-start:18px}
-.digital-footprint .footprint-moments>div{position:relative;display:grid;gap:5px}
-.digital-footprint .footprint-moments>div:before{content:"";position:absolute;inset-inline-start:-23px;top:.55rem;width:8px;height:8px;border-radius:50%;background:var(--accent);border:2px solid var(--panel)}
-.digital-footprint .footprint-moments time{font-size:.77rem;font-weight:750;color:var(--accent)}
-.digital-footprint .footprint-remembrance{display:grid;gap:6px;border-block-start:1px solid var(--line);margin-block-start:4px;padding-block-start:12px}
-@media(max-width:660px){.digital-footprint .footprint-grid{grid-template-columns:minmax(0,1fr);gap:12px}.digital-footprint .footprint-metrics>div{padding-inline:5px}.digital-footprint .footprint-links{gap:7px 12px}.digital-footprint .footprint-card{padding:18px;gap:10px}}
+.digital-footprint .footprint-card h3{font-family:var(--tribute-serif);font-weight:400;font-size:clamp(1.18rem,1.7vw,1.5rem);line-height:1.35;margin:0;color:var(--ink)}
+.digital-footprint .footprint-source{display:block;font-size:.88rem;line-height:1.68;color:var(--muted);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;overflow-wrap:anywhere}
+.digital-footprint .footprint-source:hover{color:var(--accent);text-decoration-color:currentColor}
+.digital-footprint .footprint-metric{display:block;font-family:var(--tribute-serif);font-size:clamp(2.1rem,3.5vw,2.9rem);line-height:1.13;color:var(--tribute-accent);font-weight:400;font-variant-numeric:tabular-nums;margin-block-end:4px}
+@media(max-width:960px){.digital-footprint .footprint-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.digital-footprint .footprint-card{min-height:132px}}
+@media(max-width:520px){.digital-footprint .footprint-grid{grid-template-columns:minmax(0,1fr);gap:10px}.digital-footprint .footprint-card{min-height:0;padding:17px 19px;gap:6px}}
 </style><style>
 /* Locally served, OFL-licensed fonts. Latin text uses the fallback stack. */
 @font-face{font-family:"Noto Kufi Arabic";src:url("assets/fonts/noto-kufi-arabic-regular.woff2") format("woff2");font-style:normal;font-weight:400 500;font-display:swap}
@@ -908,58 +893,23 @@ html[lang="ar"] #words .words-name-row,html[lang="ar"] #words .words-source{dire
   </div>
 </section>
 <section class="mem-section digital-footprint" id="digital-footprint" aria-labelledby="digital-footprint-title">
-  <div class="section-head"><div class="heading-rule"><span></span><h2 id="digital-footprint-title">أثرٌ رقميّ باقٍ</h2><span></span></div></div>
+  <div class="section-head"><div class="heading-rule"><span></span><h2 id="digital-footprint-title">آثار رقمية باقية</h2><span></span></div><p class="footprint-subtitle" lang="ar" dir="rtl">آثار رقمية باقية</p></div>
   <div class="footprint-grid">
     <article class="footprint-card footprint-community">
-      <div class="footprint-platform"><span class="footprint-platform-dot" aria-hidden="true"></span>Stack Overflow</div>
       <h3>مساعدة الآخرين على التعلّم</h3>
-      <p>شارك أحمد، باسم Ahmad.Tr، خبرته العملية في SQL Server وSSIS و.NET، وساعد المطوّرين على حلّ المشكلات التي يواجهونها في عملهم.</p>
-      <div class="footprint-metrics">
-        <div><strong dir="ltr">44K</strong><span>الوصول التقديري</span></div>
-        <div><strong>18</strong><span>إجابات</span></div>
-        <div><strong>756</strong><span>نقاط السمعة</span></div>
-      </div>
-      <p class="footprint-note">بيانات الحساب في كانون الأول 2026</p>
-      <p>في تشرين الثاني 2018، أجاب أحمد عن سؤال لهادي فضل الله حول المقارنة بين SSIS وOracle Data Integrator، وأحاله إلى بحث علمي منشور.</p>
-      <div class="footprint-links">
-        <a href="https://stackoverflow.com/questions/53378568/ssis-vs-oracle-data-integrator/53387774" target="_blank" rel="noopener noreferrer">نقاشهما في عام 2018 <span aria-hidden="true">↗</span></a>
-        <a href="https://stackoverflow.com/users/ahmad-tr" target="_blank" rel="noopener noreferrer">حسابه على Stack Overflow <span aria-hidden="true">↗</span></a>
-      </div>
+      <a class="footprint-source" href="https://stackoverflow.com/users/ahmad-tr" target="_blank" rel="noopener noreferrer"><strong class="footprint-metric" dir="ltr">44K</strong><span>الوصول التقديري على Stack Overflow</span></a>
     </article>
     <article class="footprint-card footprint-teaching">
-      <div class="footprint-platform"><span class="footprint-platform-dot" aria-hidden="true"></span>GitHub · Mathematics Stack Exchange</div>
-      <h3>من التعلّم إلى التعليم</h3>
-      <div class="footprint-moments">
-        <div><time datetime="2019-12-14">14 كانون الأول 2019</time><p>طرح أحمد سؤالاً عن رمز رياضي أثناء قراءته بحثاً علمياً حول قواعد بيانات المخططات.</p><a href="https://math.stackexchange.com/questions/3476399/what-does-the-notation-not-preceq-mean-for-graph-databases" target="_blank" rel="noopener noreferrer">سؤاله الأصلي <span aria-hidden="true">↗</span></a></div>
-        <div><time datetime="2024-05-09">9 أيار 2024</time><p>في يوم ورشته حول نظرية المخططات في جامعة USAL، أنشأ أحمد مشروع VISTest، وهو تطبيق يعتمد على Flask وArangoDB لإيجاد أقصر المسارات وعرضها بصرياً باستخدام Vis Network.</p><a href="https://github.com/Ahmad-Traboulsi/VISTest" target="_blank" rel="noopener noreferrer">استكشف الكود الأصلي <span aria-hidden="true">↗</span></a></div>
-      </div>
-      <p class="footprint-note">يتزامن تاريخ إنشاء المستودع مع تاريخ الورشة، لكن الغرض من إنشائه غير موثّق صراحةً.</p>
+      <h3>التعليم من خلال البرمجة</h3>
+      <a class="footprint-source" href="https://github.com/Ahmad-Traboulsi/VISTest" target="_blank" rel="noopener noreferrer">مشروعه الأصلي للعرض البصري للمخططات</a>
     </article>
     <article class="footprint-card footprint-research">
-      <div class="footprint-platform"><span class="footprint-platform-dot" aria-hidden="true"></span>GitHub · FedDQ</div>
       <h3>البحث العلمي في التطبيق</h3>
-      <p>في 3 تموز 2024، أضاف أحمد ستّ مساهمات (commits) إلى مستودع FedDQ، شملت كود المحاكاة ومجموعة البيانات والتوثيق والإعدادات. ونُشر البحث بعد رحيله في عام 2025.</p>
-      <div class="footprint-links">
-        <a href="https://github.com/Ahmad-Traboulsi/FedDQ" target="_blank" rel="noopener noreferrer">كود المصدر لبحث FedDQ <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/Ahmad-Traboulsi/FedDQ/commit/856305e2e49158d72e62e15f4258cdfc96c9f5ab" target="_blank" rel="noopener noreferrer">أول مساهمة له <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="footprint-remembrance">
-        <p>في منشورها بمناسبة تخرّجها في تموز 2026، استذكرت زميلته في البحث لين الموسوي عملهما المشترك، وعبّرت عن عزمها على إبقاء ذكراه حيّة.</p>
-        <a href="https://www.linkedin.com/posts/lynn-el-moussaoui_yesterday-i-graduated-from-saint-joseph-university-activity-7483780627142725632-6E2_" target="_blank" rel="noopener noreferrer">منشور لين بمناسبة تخرّجها <span aria-hidden="true">↗</span></a>
-      </div>
+      <a class="footprint-source" href="https://github.com/Ahmad-Traboulsi/FedDQ" target="_blank" rel="noopener noreferrer">تنفيذه الأصلي لمشروع FedDQ</a>
     </article>
     <article class="footprint-card footprint-editorial">
-      <div class="footprint-platform"><span class="footprint-platform-dot" aria-hidden="true"></span>Medium · Tech Blog</div>
       <h3>العطاء المعرفي</h3>
-      <p>لا تزال صفحة Tech Blog الأصلية تضمّ أحمد بين محرّريها وتشير إلى دوره كشريك مؤسّس، شاهدةً على مساهمته في بناء مساحة لتبادل المعرفة التقنية.</p>
-      <div class="footprint-links">
-        <a href="https://medium.com/munchy-bytes/about" target="_blank" rel="noopener noreferrer">فريق تحرير Tech Blog <span aria-hidden="true">↗</span></a>
-        <a href="https://medium.com/@ahmadtraboulsi91" target="_blank" rel="noopener noreferrer">حساب أحمد على Medium <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="footprint-remembrance">
-        <p>في أيار 2024، أعلن أحمد أيضاً حصوله على شارة Top Web Development Voice على LinkedIn تقديراً لمساهماته في المقالات التعاونية.</p>
-        <a href="https://www.linkedin.com/posts/ahmad-traboulsi_i-am-glad-to-share-that-i-earned-the-top-activity-7197900936499843073-SoiQ" target="_blank" rel="noopener noreferrer">إعلانه الأصلي <span aria-hidden="true">↗</span></a>
-      </div>
+      <a class="footprint-source" href="https://medium.com/munchy-bytes/about" target="_blank" rel="noopener noreferrer">شريك مؤسّس ومحرّر في Tech Blog</a>
     </article>
   </div>
 </section>
