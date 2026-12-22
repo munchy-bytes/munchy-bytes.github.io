@@ -114,6 +114,18 @@ def build():
     assert result.count('<a id="memorial-language-switch" class="memorial-language-switch" href="ar/memorial.html" hreflang="ar" lang="ar" dir="rtl">عربي</a>')==1
     result=result.replace('<a id="memorial-language-switch" class="memorial-language-switch" href="ar/memorial.html" hreflang="ar" lang="ar" dir="rtl">عربي</a>','<a id="memorial-language-switch" class="memorial-language-switch" href="memorial.html" hreflang="en" lang="en" dir="ltr">English</a>',1)
     result=result.replace('id="words-prev"','id="words-prev"').replace('aria-label="الشهادة السابقة">‹','aria-label="الشهادة السابقة">›').replace('aria-label="الشهادة التالية">›','aria-label="الشهادة التالية">‹')
+    # Localize only the memorial flair gallery; English assets stay unchanged.
+    flair_start=result.index('<section class="mem-section" id="flairs"')
+    flair_end=result.index('</section>',flair_start)+len('</section>')
+    flair=result[flair_start:flair_end]
+    flair=flair.replace('data-flair-appearance="light"','data-flair-appearance="light" data-flair-language="ar"',1)
+    flair=flair.replace('assets/memorial/flairs/','assets/memorial/flairs/ar/')
+    flair=flair.replace('https://munchy-bytes.github.io/memorial.html','https://munchy-bytes.github.io/ar/memorial.html')
+    flair=flair.replace('alt="In loving memory of Ahmad Traboulsi"','alt="وفاءً لذكرى أحمد طرابلسي"')
+    # The Arabic portrait seal includes Ahmad's name below the portrait.
+    assert flair.count('width="116" height="72"')==2
+    flair=flair.replace('width="116" height="72"','width="116" height="88"')
+    result=result[:flair_start]+flair+result[flair_end:]
     # Translate the two archived screenshots as separate, clearly labelled text.
     # The exact image and source link are retained in the shared English template.
     archived=json.loads((HERE/'archived-ar.json').read_text())

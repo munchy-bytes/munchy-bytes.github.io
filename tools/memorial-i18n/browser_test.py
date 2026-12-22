@@ -105,6 +105,29 @@ try:
                 for card in footprint.locator(".footprint-card").all():
                     assert card.evaluate("el=>el.scrollWidth <= el.clientWidth + 1"), "Digital footprint card overflow"
                 footprint.screenshot(path=OUT / f"{lang}-{width}-footprint.png", animations="disabled")
+                flairs = page.locator("#flairs")
+                expect(flairs.locator(".flair-choice")).to_have_count(3)
+                prefix = "assets/memorial/flairs/" + ("ar/" if lang == "ar" else "")
+                memorial_url = "https://munchy-bytes.github.io/" + ("ar/" if lang == "ar" else "") + "memorial.html"
+                for appearance in ("light", "dark", "light"):
+                    flairs.locator(f'input[name="flair-appearance"][value="{appearance}"]').check()
+                    expect(flairs).to_have_attribute("data-flair-appearance", appearance)
+                    suffix = "-dark" if appearance == "dark" else ""
+                    for design in ("signature", "badge", "seal"):
+                        card = flairs.locator(f'[data-flair-design="{design}"]')
+                        file_path = f"{prefix}{design}{suffix}.svg"
+                        expect(card.locator("img")).to_have_attribute("src", file_path)
+                        expect(card.locator(".flair-stage a")).to_have_attribute("href", file_path)
+                        code = card.locator("textarea").input_value()
+                        assert f'href="{memorial_url}"' in code and f'/{file_path}"' in code
+                        assert ('وفاءً لذكرى أحمد طرابلسي' in code) == (lang == "ar")
+                        expect(card.locator("img")).to_have_attribute("height", "88" if design == "seal" and lang == "ar" else {"signature":"64","badge":"48","seal":"72"}[design])
+                        assert (ROOT / "docs" / file_path).is_file(), file_path
+                        card.locator("img").scroll_into_view_if_needed()
+                        expect(card.locator("img")).to_be_visible()
+                        assert card.locator("img").evaluate("async el=>{await el.decode();return el.naturalWidth>0}"), file_path
+                    flairs.screenshot(path=OUT / f"{lang}-{width}-flairs-{appearance}.png", animations="disabled")
+
                 overflow = page.evaluate("""() => ({width: innerWidth, scroll: document.documentElement.scrollWidth, elements: [...document.querySelectorAll('body *')].map(el=>({tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'svg',l:Math.round(el.getBoundingClientRect().left),r:Math.round(el.getBoundingClientRect().right),w:Math.round(el.getBoundingClientRect().width)})).filter(el=>el.w>0&&(el.l<-2||el.r>innerWidth+2)).slice(0,30)})""")
                 print("Layout:", lang, width, json.dumps(overflow), flush=True)
                 assert overflow["scroll"] <= width + 2, f"{lang} {width}: horizontal overflow"

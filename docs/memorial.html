@@ -1011,6 +1011,7 @@ form.addEventListener("submit",async function(e){e.preventDefault();if(busy||!(s
 })();</script><script>(function(){
   const section=document.getElementById("flairs");
   const status=document.getElementById("flair-copy-status");
+  const assetRoot="assets/memorial/flairs/"+(section.dataset.flairLanguage==="ar"?"ar/":"");
   const choices=Array.from(section.querySelectorAll("[data-flair-design]")).map(card=>{
     const image=card.querySelector(".flair-stage img");
     const link=card.querySelector(".flair-stage a");
@@ -1025,10 +1026,10 @@ form.addEventListener("submit",async function(e){e.preventDefault();if(busy||!(s
     const suffix=appearance==="dark"?"-dark":"";
     choices.forEach(choice=>{
       const filename=choice.name+suffix+".svg";
-      const path="assets/memorial/flairs/"+filename;
+      const path=assetRoot+filename;
       choice.image.setAttribute("src",path);
       choice.link.setAttribute("href",path);
-      choice.field.value=choice.lightCode.replace("/flairs/"+choice.name+".svg","/flairs/"+filename);
+      choice.field.value=choice.lightCode.replace(assetRoot+choice.name+".svg",assetRoot+filename);
       clearTimeout(choice.timer);
       choice.button.textContent="Copy HTML";
     });
